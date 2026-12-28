@@ -43,4 +43,4 @@ cat Build/build1.framework.js.unityweb.part* > build1.framework.js.unityweb
 
 - Unity WebGL requires a modern browser with WebGL 2 and `DecompressionStream` support (Chrome 80+, Edge 80+, Firefox 113+, Safari 16.4+).
 - Progress/saves are kept in the browser's IndexedDB for this site.
-- This repository only hosts the playable build; it is not affiliated with PopCap, EA, or Unity.
+- This repository only hosts the playable build; it is not affiliated with PopCap, EA, the developers of PVZ Fusion, or Unity
