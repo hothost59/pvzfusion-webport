@@ -10,8 +10,8 @@ Download **[index.html](https://raw.githubusercontent.com/hothost59/pvzrh-webgl/
 
 - `index.html` is fully self-contained: CRT-terminal boot UI, styles, favicon, and the Unity loader are inlined.
 - The Unity build is **Gzip-compressed** (`*.unityweb` gzip streams with the UnityWeb marker) and split so every file stays under jsDelivr's 20 MB per-file limit:
-  - `build1.data.unityweb.part00` … `part33` (503,558,353 bytes total → 580,793,602 bytes raw)
-  - `build1.wasm.unityweb.part00` (10,320,911 bytes → 33,232,692 bytes raw)
+  - `build1.data.unityweb.part00` … `part33` (503,552,807 bytes total → 580,791,471 bytes raw)
+  - `build1.wasm.unityweb.part00` (10,322,946 bytes → 33,232,586 bytes raw)
   - `build1.framework.js.unityweb.part00` (86,861 bytes → 440,528 bytes raw)
   - `build1.loader.js` (inlined into `index.html`, not fetched)
 - At runtime the player fetches the chunks (5 parallel workers), joins them into the gzip streams, and decompresses them with the browser's native `DecompressionStream('gzip')`. The raw assets are passed to Unity as `Blob` URLs for `dataUrl` / `codeUrl` / `frameworkUrl`.
