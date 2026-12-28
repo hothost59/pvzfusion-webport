@@ -3,114 +3,209 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#0a0d08">
+<meta name="theme-color" content="#020503">
 <title>Plants vs. Zombies RH</title>
 <link rel="icon" href="data:image/x-icon;base64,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">
 <style>
 :root{
   color-scheme: dark;
-  --green:#8ed14b; --green-dark:#4c8f2b; --ink:#edf5e8;
-  --panel:rgba(8,14,6,.82);
+  --bg:#020503;
+  --term:#050c07;
+  --line:#12351c;
+  --green:#8dff7a;
+  --green-hi:#d2ffc8;
+  --green-dim:#5a9a64;
+  --green-faint:#2a5632;
+  --amber:#ffd166;
+  --red:#ff7a68;
+  --glow:0 0 7px rgba(125,255,110,.32);
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}
 body{
-  margin:0; display:flex; align-items:center; justify-content:center; overflow:hidden;
-  background:radial-gradient(1000px 620px at 50% -10%,#1b2a11 0%,#0b1007 55%,#040603 100%);
-  color:var(--ink); font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  margin:0;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:#000;color:var(--green);
+  font-family:ui-monospace,"SFMono-Regular","SF Mono",Menlo,Monaco,"Cascadia Mono","Segoe UI Mono","Roboto Mono",Consolas,"Liberation Mono",monospace;
   -webkit-tap-highlight-color:transparent;
 }
 #stage{
-  position:relative; width:min(100vw,calc(100vh * 16 / 9)); aspect-ratio:16/9;
-  background:#000; overflow:hidden; box-shadow:0 30px 90px rgba(0,0,0,.85);
+  position:relative;width:min(100vw,calc(100vh * 16 / 9));aspect-ratio:16/9;
+  background:#000;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.9);
 }
 #unity-canvas{display:block;width:100%;height:100%;background:#000;outline:none}
-#boot{
-  position:absolute; inset:0; z-index:10; display:flex; flex-direction:column;
-  align-items:center; justify-content:center; gap:clamp(10px,2.2vh,22px);
-  text-align:center; padding:clamp(14px,3vw,40px);
+
+/* ---- CRT terminal boot screen ---- */
+#term{
+  position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;
+  background:radial-gradient(120% 115% at 50% 0%,#0a1a0f 0%,#050d08 52%,#020503 100%);
+  transition:opacity .55s ease;
+}
+#term.hidden{opacity:0;pointer-events:none}
+#term::before{
+  content:"";position:absolute;inset:0;z-index:6;pointer-events:none;
   background:
-    radial-gradient(70% 60% at 50% 32%,rgba(72,120,36,.28) 0%,rgba(10,16,7,0) 70%),
-    linear-gradient(180deg,rgba(9,14,6,.94) 0%,rgba(6,10,4,.97) 100%);
-  transition:opacity .45s ease;
+    repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.24) 2px 3px),
+    radial-gradient(125% 135% at 50% 50%,rgba(0,0,0,0) 52%,rgba(0,0,0,.58) 100%);
 }
-#boot.hidden{opacity:0;pointer-events:none}
-.brand .title{
-  font-size:clamp(26px,4.6vw,58px); font-weight:900; letter-spacing:.01em; line-height:1.05;
-  color:#f4ffe9; text-shadow:0 3px 0 #233a13,0 10px 28px rgba(0,0,0,.7);
+
+.term-bar{
+  flex:0 0 auto;display:flex;align-items:center;gap:1ch;z-index:2;
+  padding:clamp(5px,.85vh,10px) clamp(12px,1.5vw,20px);
+  border-bottom:1px solid var(--line);background:rgba(8,22,13,.78);
+  font-size:clamp(9px,min(1.05vw,1.9vh),14px);letter-spacing:.04em;color:var(--green-dim);
+  user-select:none;white-space:nowrap;
 }
-.brand .title b{color:var(--green)}
-.brand .sub{
-  margin-top:.55em; font-size:clamp(10px,1.35vw,15px); letter-spacing:.32em;
-  text-transform:uppercase; color:#a9bd9b;
+.dots{display:flex;gap:.5em;margin-right:.6ch}
+.dots i{display:block;width:.72em;height:.72em;border-radius:50%;background:#5c2c27}
+.dots i:nth-child(2){background:#5c4c1e}
+.dots i:nth-child(3){background:#2a5a33}
+.term-title{flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis}
+.term-tag{color:var(--green-faint)}
+
+.term-body{
+  position:relative;z-index:2;flex:1;min-height:0;display:flex;flex-direction:column;
+  padding:clamp(10px,2.4vh,30px) clamp(16px,2.8vw,44px) clamp(8px,1.9vh,24px);
+  overflow-y:auto;scrollbar-width:none;
+  font-size:clamp(10px,min(1.42vw,2.5vh),19px);line-height:1.5;
+  text-shadow:var(--glow);
 }
-#play{
-  appearance:none; border:0; cursor:pointer; margin-top:clamp(4px,1vh,10px);
-  padding:clamp(11px,1.8vh,17px) clamp(34px,6vw,72px);
-  font:900 clamp(16px,2vw,24px)/1 "Trebuchet MS",sans-serif; letter-spacing:.04em;
-  color:#0d1a06; text-transform:uppercase;
-  background:linear-gradient(180deg,#a8e664 0%,#7ac943 45%,#55a32f 100%);
-  border-radius:12px; border-bottom:4px solid #2f6419;
-  box-shadow:0 12px 34px rgba(96,190,48,.28),inset 0 1px 0 rgba(255,255,255,.55);
-  transition:transform .12s ease,filter .12s ease;
+.term-body::-webkit-scrollbar{display:none}
+
+.banner{
+  display:flex;align-items:flex-start;gap:2.4em;margin:0 0 .35em;
+  user-select:none;flex:0 0 auto;
+  font-size:clamp(6px,min(2.15vw,3.85vh),34px);
 }
-#play:hover{filter:brightness(1.07);transform:translateY(-1px)}
-#play:active{transform:translateY(1px)}
-#play:disabled{opacity:.6;cursor:default}
+.banner pre{
+  margin:0;font:inherit;font-weight:700;font-size:1em;line-height:1.03;
+}
+.banner .pvz{color:var(--green);text-shadow:0 0 10px rgba(125,255,110,.5),0 0 30px rgba(125,255,110,.22)}
+.banner .rh{color:var(--amber);text-shadow:0 0 10px rgba(255,209,102,.42),0 0 30px rgba(255,209,102,.18)}
+
+.sub{
+  flex:0 0 auto;margin:0 0 clamp(8px,1.9vh,22px);
+  font-size:clamp(8px,min(1.1vw,2vh),15px);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--green-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.sub .amber{color:var(--amber)}
+.sub .sep{color:var(--green-faint);margin:0 .5ch}
+
+.log{
+  display:flex;flex-direction:column;gap:.16em;flex:0 0 auto;
+  max-height:9.8em;overflow-y:auto;scrollbar-width:none;margin:0 0 .5em;
+}
+.log::-webkit-scrollbar{display:none}
+.log:empty{display:none}
+.line{white-space:pre-wrap;word-break:break-word;color:var(--green-hi)}
+.line .tag{margin-right:1ch;color:var(--green-dim);white-space:pre}
+.line.cmd{color:var(--green)}
+.line.cmd .tag{color:var(--amber)}
+.line.ok .tag{color:var(--green)}
+.line.info{color:var(--green-dim)}
+.line.warn{color:var(--amber)}
+.line.warn .tag{color:var(--amber)}
+.line.fail{color:var(--red);text-shadow:0 0 7px rgba(255,122,104,.35)}
+.line.fail .tag{color:var(--red)}
+
+.progress{flex:0 0 auto;display:flex;flex-direction:column;gap:.3em;margin:.15em 0 .3em}
+.phead{display:flex;align-items:baseline;gap:1.2ch;font-size:.95em}
+.phase{color:var(--amber);letter-spacing:.06em}
+.phead .pct{margin-left:auto;color:var(--green-hi);font-variant-numeric:tabular-nums}
+.pbar{
+  display:block;white-space:pre;color:var(--green);
+  font-size:1.02em;letter-spacing:.04em;
+  text-shadow:0 0 9px rgba(125,255,110,.45);
+}
+.pdetail{color:var(--green-dim);font-size:.86em;font-variant-numeric:tabular-nums;white-space:pre-wrap}
+.assets{display:flex;flex-direction:column;gap:.1em;margin-top:.3em;font-size:.84em;color:var(--green-dim)}
+.arow{display:grid;grid-template-columns:19ch 18ch 4.5ch;gap:1.4ch;align-items:baseline;white-space:pre}
+.alabel{color:var(--green-dim);overflow:hidden;text-overflow:ellipsis}
+.abar{white-space:pre;color:var(--green);text-shadow:0 0 6px rgba(125,255,110,.3)}
+.aval{text-align:right;font-variant-numeric:tabular-nums;color:var(--green-dim)}
+
+.prompt{
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:0 1ch;flex:0 0 auto;
+  font-size:clamp(13px,min(1.9vw,3.3vh),28px);line-height:1.4;
+  margin-top:clamp(8px,1.6vh,18px);color:var(--green-hi);
+}
+.ps1{color:var(--green-dim);white-space:nowrap}
+#play,#retry{
+  appearance:none;border:0;margin:0 .2em;padding:.08em .72em;cursor:pointer;border-radius:4px;
+  background:var(--green);color:#031007;font:inherit;font-weight:800;letter-spacing:.02em;
+  box-shadow:0 0 22px rgba(125,255,110,.35);
+  transition:filter .12s ease,box-shadow .12s ease,transform .08s ease;
+}
+#play:hover,#play:focus-visible,#retry:hover,#retry:focus-visible{
+  filter:brightness(1.12);outline:2px solid var(--green-hi);outline-offset:2px;
+  box-shadow:0 0 28px rgba(125,255,110,.55);
+}
+#play:active,#retry:active{transform:translateY(1px)}
+.cursor{
+  display:inline-block;width:.6em;height:1.02em;background:var(--green);vertical-align:-.14em;
+  box-shadow:0 0 10px rgba(125,255,110,.55);animation:blink 1.1s steps(1) infinite;
+}
+@keyframes blink{50%{opacity:0}}
+
 .note{
-  max-width:min(560px,86%); font-size:clamp(10px,1.25vw,14px); line-height:1.6; color:#aab8a1;
+  flex:0 0 auto;margin-top:clamp(8px,1.6vh,18px);
+  font-size:clamp(9px,min(1.1vw,1.95vh),14px);line-height:1.7;color:var(--green-dim);
 }
-.note b{color:#d7e8cd}
-.progress{width:min(520px,80%);display:flex;flex-direction:column;align-items:center;gap:8px}
-.bar{
-  width:100%; height:10px; border-radius:999px; overflow:hidden;
-  background:rgba(255,255,255,.09); box-shadow:inset 0 1px 3px rgba(0,0,0,.6);
+.note .h{color:var(--green-faint);margin-right:.6ch}
+.note b{color:var(--green-hi);font-weight:700}
+.note kbd{
+  font:inherit;color:var(--green-hi);border:1px solid var(--green-faint);
+  border-radius:3px;padding:0 .45em;margin:0 .15em;
 }
-#bar{
-  width:0%; height:100%; border-radius:999px;
-  background:linear-gradient(90deg,#67b93a,#9be25a);
-  box-shadow:0 0 14px rgba(139,215,78,.55); transition:width .18s linear;
+
+.error{flex:0 0 auto;margin-top:.4em}
+.error .hint{color:var(--green-dim);font-size:.86em;line-height:1.55;margin-bottom:.2em}
+.error .prompt{margin-top:.1em;font-size:1em}
+
+.term-foot{
+  flex:0 0 auto;display:flex;justify-content:space-between;gap:2ch;z-index:2;
+  padding:clamp(6px,.85vh,9px) clamp(12px,1.5vw,20px);
+  border-top:1px solid var(--line);background:rgba(8,22,13,.78);
+  font-size:clamp(9px,min(1.02vw,1.85vh),13px);letter-spacing:.04em;color:var(--green-dim);
+  user-select:none;white-space:nowrap;overflow:hidden;
 }
-.status{font-size:clamp(11px,1.35vw,15px);font-weight:700;color:#dfeed6}
-.detail{font-size:clamp(9px,1.1vw,12px);color:#8fa184;font-variant-numeric:tabular-nums}
-#error{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:min(640px,88%)}
-#error-msg{font-size:clamp(11px,1.3vw,14px);line-height:1.55;color:#ffd9d3;word-break:break-word}
-#error-msg .hint{display:block;margin-top:6px;color:#c7a9a2;font-size:.92em}
-#retry{
-  appearance:none;border:0;cursor:pointer;border-radius:9px;padding:9px 22px;
-  font:800 13px/1 "Trebuchet MS",sans-serif;color:#2a110c;
-  background:linear-gradient(180deg,#ffb3a5,#ff8270);border-bottom:3px solid #a4473a;
-}
-.credits{position:absolute;bottom:clamp(7px,1.3vh,14px);display:flex;align-items:center;gap:8px;opacity:.5}
-.credits img{height:clamp(16px,2.2vw,24px);width:auto;filter:grayscale(1)}
-.credits span{font-size:clamp(8px,1vw,10px);letter-spacing:.12em;text-transform:uppercase}
+#foot-left{overflow:hidden;text-overflow:ellipsis}
+#foot-clock{font-variant-numeric:tabular-nums;flex:0 0 auto}
+
+/* ---- in-game overlays ---- */
 #fs{
-  position:absolute; right:12px; bottom:12px; z-index:20; display:grid; place-items:center;
-  width:42px; height:42px; border-radius:10px; cursor:pointer;
-  color:#e7f2df; background:rgba(8,14,6,.55); border:1px solid rgba(255,255,255,.16);
-  backdrop-filter:blur(6px); opacity:0; transition:opacity .2s ease,background .15s ease;
+  position:absolute;right:12px;bottom:12px;z-index:20;display:grid;place-items:center;
+  width:42px;height:42px;border-radius:10px;cursor:pointer;
+  color:var(--green);background:rgba(4,12,7,.62);border:1px solid var(--line);
+  backdrop-filter:blur(6px);opacity:0;transition:opacity .2s ease,background .15s ease;
 }
-#fs:hover{background:rgba(20,32,13,.8)}
+#fs:hover{background:rgba(16,40,22,.85)}
 #stage:hover #fs,#fs:focus-visible{opacity:1}
 #fs[hidden]{display:none}
 #warn{
-  position:absolute; top:0; left:0; right:0; z-index:30; display:none;
-  padding:6px 10px; pointer-events:none;
+  position:absolute;top:0;left:0;right:0;z-index:30;display:none;padding:6px 10px;pointer-events:none;
+  font-family:inherit;
 }
 #warn .msg{
-  pointer-events:auto; margin:4px auto; max-width:92%; padding:8px 12px; border-radius:8px;
-  font-size:13px; line-height:1.45; color:#241a04;
-  background:#ffe58a; box-shadow:0 6px 18px rgba(0,0,0,.45);
+  pointer-events:auto;margin:4px auto;max-width:92%;padding:8px 12px;border-radius:6px;
+  font-size:12px;line-height:1.45;color:#031007;background:var(--amber);
+  box-shadow:0 6px 18px rgba(0,0,0,.45);
 }
-#warn .msg.error{background:#ff7a68;color:#2b0b06}
-noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0a0d08;font-size:18px}
+#warn .msg.error{background:var(--red);color:#2b0b06}
+noscript{position:absolute;inset:0;display:grid;place-items:center;background:#020503;font-size:18px}
+
 @media (max-aspect-ratio: 4/3){
   #stage{width:100vw;height:100vh;aspect-ratio:auto}
+  .banner{font-size:clamp(6px,min(3.1vw,3.85vh),34px)}
+  .term-body{font-size:clamp(10px,min(2.35vw,2.5vh),19px)}
 }
 @media (max-width:640px){
-  .credits{display:none}
-  #fs{opacity:.9}
+  .term-tag{display:none}
+  .banner{gap:1.7em;font-size:clamp(6px,min(2.9vw,3.2vh),22px)}
+  .note .long{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .cursor{animation:none}
 }
 </style>
 </head>
@@ -124,33 +219,56 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
     </svg>
   </button>
 
-  <div id="boot">
-    <div class="brand">
-      <div class="title">Plants vs. Zombies <b>RH</b></div>
-      <div class="sub">Recovered WebGL build</div>
+  <div id="term">
+    <div class="term-bar">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="term-title">guest@pvz-rh: ~/pvz-rh</span>
+      <span class="term-tag">tty1</span>
     </div>
 
-    <button id="play">Play</button>
+    <div class="term-body">
+      <div class="banner" aria-hidden="true"><pre class="pvz">██████╗ ██╗   ██╗███████╗
+██╔══██╗██║   ██║╚══███╔╝
+██████╔╝██║   ██║  ███╔╝
+██╔═══╝ ╚██╗ ██╔╝ ███╔╝
+██║      ╚████╔╝ ███████╗
+╚═╝       ╚═══╝  ╚══════╝</pre><pre class="rh">██████╗ ██╗  ██╗
+██╔══██╗██║  ██║
+██████╔╝███████║
+██╔══██╗██╔══██║
+██║  ██║██║  ██║
+╚═╝  ╚═╝╚═╝  ╚═╝</pre></div>
+      <div class="sub">Plants vs. Zombies <span class="amber">RH</span><span class="sep">::</span>recovered webgl build</div>
 
-    <div class="note" id="note">
-      First launch streams about <b>610 MB</b> of game data from GitHub.<br>
-      It is cached, so future launches are much faster.
+      <div class="log" id="log" role="log" aria-live="polite"></div>
+
+      <div class="progress" id="prog" hidden>
+        <div class="phead"><span class="phase" id="p-phase">download</span><span class="pct" id="p-pct">0%</span></div>
+        <span class="pbar" id="p-bar" aria-hidden="true"></span>
+        <div class="pdetail" id="detail"></div>
+        <div class="assets" id="p-assets" aria-hidden="true"></div>
+      </div>
+
+      <div class="prompt" id="prompt">
+        <span class="ps1">guest@pvz-rh:~$</span><button id="play" type="button">./play</button><span class="cursor" aria-hidden="true"></span>
+      </div>
+
+      <div class="note" id="note">
+        <span class="h">#</span>click <b>./play</b> or press <kbd>enter</kbd> to boot<br>
+        <span class="h">#</span>first run streams <b>514 MB</b> of gzip chunks via jsDelivr <span class="long">(fallback: raw.github)</span> &middot; cached afterwards
+      </div>
+
+      <div class="error" id="error" hidden>
+        <div class="hint" id="error-hint"></div>
+        <div class="prompt">
+          <span class="ps1">guest@pvz-rh:~$</span><button id="retry" type="button">./retry</button><span class="cursor" aria-hidden="true"></span>
+        </div>
+      </div>
     </div>
 
-    <div class="progress" id="prog" hidden>
-      <div class="bar"><div id="bar"></div></div>
-      <div class="status" id="status">Preparing&hellip;</div>
-      <div class="detail" id="detail"></div>
-    </div>
-
-    <div id="error" hidden>
-      <div id="error-msg"></div>
-      <button id="retry">Retry</button>
-    </div>
-
-    <div class="credits">
-      <img src="data:image/png;base64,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" alt="Unity">
-      <span>Powered by Unity</span>
+    <div class="term-foot">
+      <span id="foot-left"></span>
+      <span id="foot-clock"></span>
     </div>
   </div>
 
@@ -158,63 +276,202 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
 </div>
 
 <script>
-function createUnityInstance(t,n,c){function d(e,t){if(!d.aborted&&n.showBanner)return"error"==t&&(d.aborted=!0),n.showBanner(e,t);switch(t){case"error":console.error(e);break;case"warning":console.warn(e);break;default:console.log(e)}}function r(e){var t=e.reason||e.error,n=t?t.toString():e.message||e.reason||"",r=t&&t.stack?t.stack.toString():"";(n+="\n"+(r=r.startsWith(n)?r.substring(n.length):r).trim())&&l.stackTraceRegExp&&l.stackTraceRegExp.test(n)&&D(n,e.filename||t&&(t.fileName||t.sourceURL)||"",e.lineno||t&&(t.lineNumber||t.line)||0)}function e(e,t,n){var r=e[t];void 0!==r&&r||(console.warn('Config option "'+t+'" is missing or empty. Falling back to default value: "'+n+'". Consider updating your WebGL template to include the missing config option.'),e[t]=n)}c=c||function(){};var o,l={canvas:t,webglContextAttributes:{preserveDrawingBuffer:!1,powerPreference:2},cacheControl:function(e){return e==l.dataUrl||e.match(/\.bundle/)?"must-revalidate":"no-store"},streamingAssetsUrl:"StreamingAssets",downloadProgress:{},deinitializers:[],intervals:{},setInterval:function(e,t){e=window.setInterval(e,t);return this.intervals[e]=!0,e},clearInterval:function(e){delete this.intervals[e],window.clearInterval(e)},preRun:[],postRun:[],print:function(e){console.log(e)},printErr:function(e){console.error(e),"string"==typeof e&&-1!=e.indexOf("wasm streaming compile failed")&&(-1!=e.toLowerCase().indexOf("mime")?d('HTTP Response Header "Content-Type" configured incorrectly on the server for file '+l.codeUrl+' , should be "application/wasm". Startup time performance will suffer.',"warning"):d('WebAssembly streaming compilation failed! This can happen for example if "Content-Encoding" HTTP header is incorrectly enabled on the server for file '+l.codeUrl+", but the file is not pre-compressed on disk (or vice versa). Check the Network tab in browser Devtools to debug server header configuration.","warning"))},locateFile:function(e){return e},disabledCanvasEvents:["contextmenu","dragstart"]};for(o in e(n,"companyName","Unity"),e(n,"productName","WebGL Player"),e(n,"productVersion","1.0"),n)l[o]=n[o];l.streamingAssetsUrl=new URL(l.streamingAssetsUrl,document.URL).href;var a=l.disabledCanvasEvents.slice();function i(e){e.preventDefault()}a.forEach(function(e){t.addEventListener(e,i)}),window.addEventListener("error",r),window.addEventListener("unhandledrejection",r);var s="",u="";function h(e){document.webkitCurrentFullScreenElement===t?t.style.width&&(s=t.style.width,u=t.style.height,t.style.width="100%",t.style.height="100%"):s&&(t.style.width=s,t.style.height=u,u=s="")}document.addEventListener("webkitfullscreenchange",h),l.deinitializers.push(function(){for(var e in l.disableAccessToMediaDevices(),a.forEach(function(e){t.removeEventListener(e,i)}),window.removeEventListener("error",r),window.removeEventListener("unhandledrejection",r),document.removeEventListener("webkitfullscreenchange",h),l.intervals)window.clearInterval(e);l.intervals={}}),l.QuitCleanup=function(){for(var e=0;e<l.deinitializers.length;e++)l.deinitializers[e]();l.deinitializers=[],"function"==typeof l.onQuit&&l.onQuit()};var f,p,m,g,b,v,w,y,S,C={Module:l,SetFullscreen:function(){if(l.SetFullscreen)return l.SetFullscreen.apply(l,arguments);l.print("Failed to set Fullscreen mode: Player not loaded yet.")},SendMessage:function(){if(l.SendMessage)return l.SendMessage.apply(l,arguments);l.print("Failed to execute SendMessage: Player not loaded yet.")},Quit:function(){return new Promise(function(e,t){l.shouldQuit=!0,l.onQuit=e})},GetMemoryInfo:function(){var e=l._getMemInfo();return{totalWASMHeapSize:l.HEAPU32[e>>2],usedWASMHeapSize:l.HEAPU32[1+(e>>2)],totalJSHeapSize:l.HEAPF64[1+(e>>3)],usedJSHeapSize:l.HEAPF64[2+(e>>3)]}}};function k(e,t,n){-1==e.indexOf("fullscreen error")&&(l.startupErrorHandler?l.startupErrorHandler(e,t,n):l.errorHandler&&l.errorHandler(e,t,n)||(console.log("Invoking error handler due to\n"+e),"function"==typeof dump&&dump("Invoking error handler due to\n"+e),k.didShowErrorMessage||(-1!=(e="An error occurred running the Unity content on this page. See your browser JavaScript console for more info. The error was:\n"+e).indexOf("DISABLE_EXCEPTION_CATCHING")?e="An exception has occurred, but exception handling has been disabled in this build. If you are the developer of this content, enable exceptions in your project WebGL player settings to be able to catch the exception or see the stack trace.":-1!=e.indexOf("Cannot enlarge memory arrays")?e="Out of memory. If you are the developer of this content, try allocating more memory to your WebGL build in the WebGL player settings.":-1==e.indexOf("Invalid array buffer length")&&-1==e.indexOf("Invalid typed array length")&&-1==e.indexOf("out of memory")&&-1==e.indexOf("could not allocate memory")||(e="The browser could not allocate enough memory for the WebGL content. If you are the developer of this content, try allocating less memory to your WebGL build in the WebGL player settings."),alert(e),k.didShowErrorMessage=!0)))}function x(e,t){var n="(wasm-function\\[)(\\d+)(\\])",r=new RegExp(n);return e.replace(new RegExp(n,"g"),function(e){e=e.match(r);return e[1]+(t[e[2]]?t[e[2]]+"@":"")+e[2]+e[3]})}function D(r,o,a){l.symbols?k(x(r,l.symbols),o,a):l.symbolsUrl?R("symbolsUrl").then(function(e){for(var t="",n=0;n<e.length;n++)t+=String.fromCharCode(e[n]);l.symbols=JSON.parse(t),k(x(r,l.symbols),o,a)}).catch(function(e){k(r,o,a)}):k(r,o,a)}function P(e,t){if("symbolsUrl"!=e){var n=l.downloadProgress[e],r=(n=n||(l.downloadProgress[e]={started:!1,finished:!1,lengthComputable:!1,total:0,loaded:0}),"object"!=typeof t||"progress"!=t.type&&"load"!=t.type||(n.started||(n.started=!0,n.lengthComputable=t.lengthComputable),n.total=t.total,n.loaded=t.loaded,"load"==t.type&&(n.finished=!0)),0),o=0,a=0,i=0,s=0;for(e in l.downloadProgress){if(!(n=l.downloadProgress[e]).started)return;a++,n.lengthComputable?(r+=n.loaded,o+=n.total,i++):n.finished||s++}c(.9*(a?(a-s-(o?i*(o-r)/o:0))/a:0))}}function U(){var e=this;this.isConnected=this.connect().then(function(){return e.cleanUpCache()}),this.isConnected.catch(function(e){e="Error when initializing cache: "+e,console.log("[UnityCache] "+e)})}function E(e){console.log("[UnityCache] "+e)}function T(e){return T.link=T.link||document.createElement("a"),T.link.href=e,T.link.href}l.SystemInfo=function(){var e,t,n,r,o=navigator.userAgent+" ",a=[["Firefox","Firefox"],["OPR","Opera"],["Edg","Edge"],["SamsungBrowser","Samsung Browser"],["Trident","Internet Explorer"],["MSIE","Internet Explorer"],["Chrome","Chrome"],["CriOS","Chrome on iOS Safari"],["FxiOS","Firefox on iOS Safari"],["Safari","Safari"]];function i(e,t,n){return(e=RegExp(e,"i").exec(t))&&e[n]}for(var s=0;s<a.length;++s)if(t=i(a[s][0]+"[/ ](.*?)[ \\)]",o,1)){e=a[s][1];break}"Safari"==e&&(t=i("Version/(.*?) ",o,1)),"Internet Explorer"==e&&(t=i("rv:(.*?)\\)? ",o,1)||t);for(var c=[["Windows (.*?)[;)]","Windows"],["Android ([0-9_.]+)","Android"],["iPhone OS ([0-9_.]+)","iPhoneOS"],["iPad.*? OS ([0-9_.]+)","iPadOS"],["FreeBSD( )","FreeBSD"],["OpenBSD( )","OpenBSD"],["Linux|X11()","Linux"],["Mac OS X ([0-9_\\.]+)","MacOS"],["bot|google|baidu|bing|msn|teoma|slurp|yandex","Search Bot"]],d=0;d<c.length;++d)if(l=i(c[d][0],o,1)){n=c[d][1],l=l.replace(/_/g,".");break}var u,l={"NT 5.0":"2000","NT 5.1":"XP","NT 5.2":"Server 2003","NT 6.0":"Vista","NT 6.1":"7","NT 6.2":"8","NT 6.3":"8.1","NT 10.0":"10"}[l]||l,h=((h=document.createElement("canvas"))&&(u=(f=h.getContext("webgl2"))?2:0,f||(f=h&&h.getContext("webgl"))&&(u=1),f&&(r=f.getExtension("WEBGL_debug_renderer_info")&&f.getParameter(37446)||f.getParameter(7937))),"undefined"!=typeof SharedArrayBuffer),f="object"==typeof WebAssembly&&"function"==typeof WebAssembly.compile;return{width:screen.width,height:screen.height,userAgent:o.trim(),browser:e||"Unknown browser",browserVersion:t||"Unknown version",mobile:/Mobile|Android|iP(ad|hone)/.test(navigator.appVersion),os:n||"Unknown OS",osVersion:l||"Unknown OS Version",gpu:r||"Unknown GPU",language:navigator.userLanguage||navigator.language,hasWebGL:u,hasCursorLock:!!document.body.requestPointerLock,hasFullscreen:!!document.body.requestFullscreen||!!document.body.webkitRequestFullscreen,hasThreads:h,hasWasm:f,hasWasmThreads:!1}}(),l.abortHandler=function(e){return D(e,"",0),!0},Error.stackTraceLimit=Math.max(Error.stackTraceLimit||0,50),l.readBodyWithProgress=function(a,i,s){var e=a.body?a.body.getReader():void 0,c=void 0!==a.headers.get("Content-Length"),d=function(e,t){if(!t)return 0;var t=e.headers.get("Content-Encoding"),n=parseInt(e.headers.get("Content-Length")),r=536870912;switch(t){case"br":return Math.min(Math.round(2*n),r);case"gzip":return Math.min(Math.round(1.6*n),r);default:return n}}(a,c),u=new Uint8Array(d),l=[],h=0,f=0;return c||console.warn("[UnityCache] Response is served without Content-Length header. Please reconfigure server to include valid Content-Length for better download performance."),function o(){return void 0===e?a.arrayBuffer().then(function(e){var t=new Uint8Array(e);return i({type:"progress",response:a,total:e.length,loaded:0,lengthComputable:c,chunk:s?t:null}),t}):e.read().then(function(e){if(e.done){if(h===d)return u;if(h<d)return u.slice(0,h);for(var t=new Uint8Array(h),n=(t.set(u,0),f),r=0;r<l.length;++r)t.set(l[r],n),n+=l[r].length;return t}return h+e.value.length<=u.length?(u.set(e.value,h),f=h+e.value.length):l.push(e.value),h+=e.value.length,i({type:"progress",response:a,total:Math.max(d,h),loaded:h,lengthComputable:c,chunk:s?e.value:null}),o()})}().then(function(e){return i({type:"load",response:a,total:e.length,loaded:e.length,lengthComputable:c,chunk:null}),a.parsedBody=e,a})},l.fetchWithProgress=function(e,t){var n=function(){};return t&&t.onProgress&&(n=t.onProgress),fetch(e,t).then(function(e){return l.readBodyWithProgress(e,n,t.enableStreamingDownload)})},l.UnityCache=(f={name:"UnityCache",version:4},p={name:"RequestMetaDataStore",version:1},m="RequestStore",g="WebAssembly",b=window.indexedDB||window.mozIndexedDB||window.webkitIndexedDB||window.msIndexedDB,v=null,U.getInstance=function(){return v=v||new U},U.destroyInstance=function(){return v?v.close().then(function(){v=null}):Promise.resolve()},U.prototype.clearCache=function(){var r=this;return this.isConnected.then(function(){return r.execute(p.name,"clear",[])}).then(function(){return r.cache.keys()}).then(function e(t){var n;return 0===t.length?Promise.resolve():(n=t.pop(),r.cache.delete(n).then(function(){return e(t)}))})},U.UnityCacheDatabase=f,U.RequestMetaDataStore=p,U.MaximumCacheSize=1073741824,U.prototype.loadRequest=function(e){var t=this;return t.isConnected.then(function(){return Promise.all([t.cache.match(e),t.loadRequestMetaData(e)])}).then(function(e){if(void 0!==e[0]&&void 0!==e[1])return{response:e[0],metaData:e[1]}})},U.prototype.loadRequestMetaData=function(e){e="string"==typeof e?e:e.url;return this.execute(p.name,"get",[e])},U.prototype.updateRequestMetaData=function(e){return this.execute(p.name,"put",[e])},U.prototype.storeRequest=function(e,t){var n=this;return n.isConnected.then(function(){return n.cache.put(e,t)})},U.prototype.close=function(){return this.isConnected.then(function(){this.database&&(this.database.close(),this.database=null),this.cache&&(this.cache=null)}.bind(this))},U.prototype.connect=function(){var o=this;return void 0===b?Promise.reject(new Error("Could not connect to cache: IndexedDB is not supported.")):void 0===window.caches?Promise.reject(new Error("Could not connect to cache: Cache API is not supported.")):new Promise(function(t,n){try{function r(){o.openDBTimeout&&(clearTimeout(o.openDBTimeout),o.openDBTimeout=null)}o.openDBTimeout=setTimeout(function(){void 0===o.database&&n(new Error("Could not connect to cache: Database timeout."))},2e4);var e=b.open(f.name,f.version);e.onupgradeneeded=o.upgradeDatabase.bind(o),e.onsuccess=function(e){r(),o.database=e.target.result,t()},e.onerror=function(e){r(),o.database=null,n(new Error("Could not connect to database."))}}catch(e){r(),o.database=null,o.cache=null,n(new Error("Could not connect to cache: Could not connect to database."))}}).then(function(){var e=f.name+"_"+l.companyName+"_"+l.productName;return caches.open(e)}).then(function(e){o.cache=e})},U.prototype.upgradeDatabase=function(e){var t,e=e.target.result;e.objectStoreNames.contains(p.name)||(t=e.createObjectStore(p.name,{keyPath:"url"}),["accessedAt","updatedAt"].forEach(function(e){t.createIndex(e,e)})),e.objectStoreNames.contains(m)&&e.deleteObjectStore(m),e.objectStoreNames.contains(g)&&e.deleteObjectStore(g)},U.prototype.execute=function(a,i,s){return this.isConnected.then(function(){return new Promise(function(t,n){try{var e,r,o;null===this.database?n(new Error("indexedDB access denied")):(e=-1!=["put","delete","clear"].indexOf(i)?"readwrite":"readonly",r=this.database.transaction([a],e).objectStore(a),"openKeyCursor"==i&&(r=r.index(s[0]),s=s.slice(1)),(o=r[i].apply(r,s)).onsuccess=function(e){t(e.target.result)},o.onerror=function(e){n(e)})}catch(e){n(e)}}.bind(this))}.bind(this))},U.prototype.getMetaDataEntries=function(){var r=this,o=0,a=[];return new Promise(function(t,n){var e=r.database.transaction([p.name],"readonly").objectStore(p.name).openCursor();e.onsuccess=function(e){e=e.target.result;e?(o+=e.value.size,a.push(e.value),e.continue()):t({metaDataEntries:a,cacheSize:o})},e.onerror=function(e){n(e)}})},U.prototype.cleanUpCache=function(){var i=this;return this.getMetaDataEntries().then(function(e){for(var t=e.metaDataEntries,n=e.cacheSize,r=[],o=[],a=0;a<t.length;++a)t[a].version==l.productVersion?o.push(t[a]):(r.push(t[a]),n-=t[a].size);o.sort(function(e,t){return e.accessedAt-t.accessedAt});for(a=0;a<o.length&&!(n<U.MaximumCacheSize);++a)r.push(o[a]),n-=o[a].size;return function e(){var t;return 0===r.length?Promise.resolve():(t=r.pop(),i.cache.delete(t.url).then(function(e){if(e)return r=t.url,new Promise(function(e,t){var n=i.database.transaction([p.name],"readwrite");n.objectStore(p.name).delete(r),n.oncomplete=e,n.onerror=t});var r}).then(e))}()})},U),l.cachedFetch=(w=l.UnityCache,y=l.fetchWithProgress,S=l.readBodyWithProgress,function(o,a){var e,t,i=w.getInstance(),s=T("string"==typeof o?o:o.url),c={enabled:(e=s,(!(t=a)||!t.method||"GET"===t.method)&&((!t||-1!=["must-revalidate","immutable"].indexOf(t.control))&&!!e.match("^https?://")))};function d(n,r){return fetch(n,r).then(function(e){var t;return!c.enabled||c.revalidated?e:304===e.status?(c.revalidated=!0,i.updateRequestMetaData(c.metaData).then(function(){E("'"+c.metaData.url+"' successfully revalidated and served from the indexedDB cache")}).catch(function(e){E("'"+c.metaData.url+"' successfully revalidated but not stored in the indexedDB cache due to the error: "+e)}),S(c.response,r.onProgress,r.enableStreamingDownload)):200==e.status?(c.response=e,c.metaData.updatedAt=c.metaData.accessedAt,c.revalidated=!0,t=e.clone(),S(e,r.onProgress,r.enableStreamingDownload).then(function(e){return c.metaData.size=e.parsedBody.length,Promise.all([i.storeRequest(n,t),i.updateRequestMetaData(c.metaData)]).then(function(){E("'"+s+"' successfully downloaded and stored in the indexedDB cache")}).catch(function(e){E("'"+s+"' successfully downloaded but not stored in the indexedDB cache due to the error: "+e)}),e})):(E("'"+s+"' request failed with status: "+e.status+" "+e.statusText),S(e,r.onProgress,r.enableStreamingDownload))})}return a&&(c.control=a.control,c.companyName=a.companyName,c.productName=a.productName,c.productVersion=a.productVersion),c.revalidated=!1,c.metaData={url:s,accessedAt:Date.now(),version:c.productVersion},c.response=null,c.enabled?i.loadRequest(s).then(function(e){var n,r,t;return e?(n=e.response,r=e.metaData,c.response=n,c.metaData.size=r.size,c.metaData.updatedAt=r.updatedAt,"immutable"==c.control?(c.revalidated=!0,i.updateRequestMetaData(r).then(function(){E("'"+c.metaData.url+"' served from the indexedDB cache without revalidation")}),S(n,a.onProgress,a.enableStreamingDownload)):(e=s,(t=window.location.href.match(/^[a-z]+:\/\/[^\/]+/))&&!e.lastIndexOf(t[0],0)||!n.headers.get("Last-Modified")&&!n.headers.get("ETag")?(e=(a=a||{}).headers||{},a.headers=e,n.headers.get("Last-Modified")?(e["If-Modified-Since"]=n.headers.get("Last-Modified"),e["Cache-Control"]="no-cache"):n.headers.get("ETag")&&(e["If-None-Match"]=n.headers.get("ETag"),e["Cache-Control"]="no-cache"),d(o,a)):fetch(s,{method:"HEAD"}).then(function(t){return c.revalidated=["Last-Modified","ETag"].every(function(e){return!n.headers.get(e)||n.headers.get(e)==t.headers.get(e)}),c.revalidated?(i.updateRequestMetaData(r).then(function(){E("'"+c.metaData.url+"' successfully revalidated and served from the indexedDB cache")}),S(c.response,a.onProgress,a.enableStreamingDownload)):d(o,a)}))):d(o,a)}).catch(function(e){return E("Failed to load '"+c.metaData.url+"' from indexedDB cache due to the error: "+e),y(o,a)}):y(o,a)});var L={};function R(n){P(n);var e=l.cacheControl(l[n]),t=l.companyName&&l.productName?l.cachedFetch:l.fetchWithProgress,r=l[n],r=/file:\/\//.exec(r)?"same-origin":void 0;return t(l[n],{method:"GET",companyName:l.companyName,productName:l.productName,productVersion:l.productVersion,control:e,mode:r,onProgress:function(e){P(n,e)}}).then(function(e){return i=e.parsedBody,s=l[n],new Promise(function(e,t){try{for(var n in L){var r,o,a;if(L[n].hasUnityMarker(i))return s&&console.log('You can reduce startup time if you configure your web server to add "Content-Encoding: '+n+'" response header when serving "'+s+'" file.'),(r=L[n]).worker||(o=URL.createObjectURL(new Blob(["this.require = ",r.require.toString(),"; this.decompress = ",r.decompress.toString(),"; this.onmessage = ",function(e){e={id:e.data.id,decompressed:this.decompress(e.data.compressed)};postMessage(e,e.decompressed?[e.decompressed.buffer]:[])}.toString(),"; postMessage({ ready: true });"],{type:"application/javascript"})),r.worker=new Worker(o),r.worker.onmessage=function(e){e.data.ready?URL.revokeObjectURL(o):(this.callbacks[e.data.id](e.data.decompressed),delete this.callbacks[e.data.id])},r.worker.callbacks={},r.worker.nextCallbackId=0),a=r.worker.nextCallbackId++,r.worker.callbacks[a]=e,void r.worker.postMessage({id:a,compressed:i},[i.buffer])}e(i)}catch(e){t(e)}});var i,s}).catch(function(e){var t="Failed to download file "+l[n];"file:"==location.protocol?d(t+". Loading web pages via a file:// URL without a web server is not supported by this browser. Please use a local development web server to host Unity content, or use the Unity Build and Run option.","error"):console.error(t)})}function I(){Promise.all([R("frameworkUrl").then(function(e){var s=URL.createObjectURL(new Blob([e],{type:"application/javascript"}));return new Promise(function(a,e){var i=document.createElement("script");i.src=s,i.onload=function(){if("undefined"==typeof unityFramework||!unityFramework){var e,t=[["br","br"],["gz","gzip"]];for(e in t){var n,r=t[e];if(l.frameworkUrl.endsWith("."+r[0]))return n="Unable to parse "+l.frameworkUrl+"!","file:"==location.protocol?void d(n+" Loading pre-compressed (brotli or gzip) content via a file:// URL without a web server is not supported by this browser. Please use a local development web server to host compressed Unity content, or use the Unity Build and Run option.","error"):(n+=' This can happen if build compression was enabled but web server hosting the content was misconfigured to not serve the file with HTTP Response Header "Content-Encoding: '+r[1]+'" present. Check browser Console and Devtools Network tab to debug.',"br"==r[0]&&"http:"==location.protocol&&(r=-1!=["localhost","127.0.0.1"].indexOf(location.hostname)?"":"Migrate your server to use HTTPS.",n=/Firefox/.test(navigator.userAgent)?"Unable to parse "+l.frameworkUrl+'!<br>If using custom web server, verify that web server is sending .br files with HTTP Response Header "Content-Encoding: br". Brotli compression may not be supported in Firefox over HTTP connections. '+r+' See <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1670675">https://bugzilla.mozilla.org/show_bug.cgi?id=1670675</a> for more information.':"Unable to parse "+l.frameworkUrl+'!<br>If using custom web server, verify that web server is sending .br files with HTTP Response Header "Content-Encoding: br". Brotli compression may not be supported over HTTP connections. Migrate your server to use HTTPS.'),void d(n,"error"))}d("Unable to parse "+l.frameworkUrl+"! The file is corrupt, or compression was misconfigured? (check Content-Encoding HTTP Response Header on web server)","error")}var o=unityFramework;unityFramework=null,i.onload=null,URL.revokeObjectURL(s),a(o)},i.onerror=function(e){d("Unable to load file "+l.frameworkUrl+"! Check that the file exists on the remote server. (also check browser Console and Devtools Network tab to debug)","error")},document.body.appendChild(i),l.deinitializers.push(function(){document.body.removeChild(i)})})}),R("codeUrl")]).then(function(e){l.wasmBinary=e[1],e[0](l)});var e=R("dataUrl");l.preRun.push(function(){l.addRunDependency("dataUrl"),e.then(function(e){var t=new DataView(e.buffer,e.byteOffset,e.byteLength),n=0,r="UnityWebData1.0\0";if(!String.fromCharCode.apply(null,e.subarray(n,n+r.length))==r)throw"unknown data format";var o=t.getUint32(n+=r.length,!0);for(n+=4;n<o;){var a=t.getUint32(n,!0),i=(n+=4,t.getUint32(n,!0)),s=(n+=4,t.getUint32(n,!0)),c=(n+=4,String.fromCharCode.apply(null,e.subarray(n,n+s)));n+=s;for(var d=0,u=c.indexOf("/",d)+1;0<u;d=u,u=c.indexOf("/",d)+1)l.FS_createPath(c.substring(0,d),c.substring(d,u-1),!0,!0);l.FS_createDataFile(c,null,e.subarray(a,a+i),!0,!0,!0)}l.removeRunDependency("dataUrl")})})}return new Promise(function(e,t){var n;l.SystemInfo.hasWebGL?1==l.SystemInfo.hasWebGL?(n='Your browser does not support graphics API "WebGL 2" which is required for this content.',"Safari"==l.SystemInfo.browser&&parseInt(l.SystemInfo.browserVersion)<15&&(l.SystemInfo.mobile||1<navigator.maxTouchPoints?n+="\nUpgrade to iOS 15 or later.":n+="\nUpgrade to Safari 15 or later."),t(n)):l.SystemInfo.hasWasm?(l.startupErrorHandler=t,c(0),l.postRun.push(function(){c(1),delete l.startupErrorHandler,e(C)}),I()):t("Your browser does not support WebAssembly."):t("Your browser does not support WebGL.")})}
+function createUnityInstance(t,n,l){function c(e,t){if(!c.aborted&&n.showBanner)return"error"==t&&(c.aborted=!0),n.showBanner(e,t);switch(t){case"error":console.error(e);break;case"warning":console.warn(e);break;default:console.log(e)}}function r(e){var t=e.reason||e.error,n=t?t.toString():e.message||e.reason||"",r=t&&t.stack?t.stack.toString():"";(n+="\n"+(r=r.startsWith(n)?r.substring(n.length):r).trim())&&u.stackTraceRegExp&&u.stackTraceRegExp.test(n)&&C(n,e.filename||t&&(t.fileName||t.sourceURL)||"",e.lineno||t&&(t.lineNumber||t.line)||0)}function e(e,t,n){var r=e[t];void 0!==r&&r||(console.warn('Config option "'+t+'" is missing or empty. Falling back to default value: "'+n+'". Consider updating your WebGL template to include the missing config option.'),e[t]=n)}l=l||function(){};var o,u={canvas:t,webglContextAttributes:{preserveDrawingBuffer:!1,powerPreference:2},cacheControl:function(e){return e==u.dataUrl||e.match(/\.bundle/)?"must-revalidate":"no-store"},streamingAssetsUrl:"StreamingAssets",downloadProgress:{},deinitializers:[],intervals:{},setInterval:function(e,t){e=window.setInterval(e,t);return this.intervals[e]=!0,e},clearInterval:function(e){delete this.intervals[e],window.clearInterval(e)},preRun:[],postRun:[],print:function(e){console.log(e)},printErr:function(e){console.error(e),"string"==typeof e&&-1!=e.indexOf("wasm streaming compile failed")&&(-1!=e.toLowerCase().indexOf("mime")?c('HTTP Response Header "Content-Type" configured incorrectly on the server for file '+u.codeUrl+' , should be "application/wasm". Startup time performance will suffer.',"warning"):c('WebAssembly streaming compilation failed! This can happen for example if "Content-Encoding" HTTP header is incorrectly enabled on the server for file '+u.codeUrl+", but the file is not pre-compressed on disk (or vice versa). Check the Network tab in browser Devtools to debug server header configuration.","warning"))},locateFile:function(e){return e},disabledCanvasEvents:["contextmenu","dragstart"]};for(o in e(n,"companyName","Unity"),e(n,"productName","WebGL Player"),e(n,"productVersion","1.0"),n)u[o]=n[o];u.streamingAssetsUrl=new URL(u.streamingAssetsUrl,document.URL).href;var a=u.disabledCanvasEvents.slice();function i(e){e.preventDefault()}a.forEach(function(e){t.addEventListener(e,i)}),window.addEventListener("error",r),window.addEventListener("unhandledrejection",r);var s="",d="";function f(e){document.webkitCurrentFullScreenElement===t?t.style.width&&(s=t.style.width,d=t.style.height,t.style.width="100%",t.style.height="100%"):s&&(t.style.width=s,t.style.height=d,d=s="")}document.addEventListener("webkitfullscreenchange",f),u.deinitializers.push(function(){for(var e in u.disableAccessToMediaDevices(),a.forEach(function(e){t.removeEventListener(e,i)}),window.removeEventListener("error",r),window.removeEventListener("unhandledrejection",r),document.removeEventListener("webkitfullscreenchange",f),u.intervals)window.clearInterval(e);u.intervals={}}),u.QuitCleanup=function(){for(var e=0;e<u.deinitializers.length;e++)u.deinitializers[e]();u.deinitializers=[],"function"==typeof u.onQuit&&u.onQuit()};var h,m,b,p,g,w,v,y,k,x={Module:u,SetFullscreen:function(){if(u.SetFullscreen)return u.SetFullscreen.apply(u,arguments);u.print("Failed to set Fullscreen mode: Player not loaded yet.")},SendMessage:function(){if(u.SendMessage)return u.SendMessage.apply(u,arguments);u.print("Failed to execute SendMessage: Player not loaded yet.")},Quit:function(){return new Promise(function(e,t){u.shouldQuit=!0,u.onQuit=e})},GetMemoryInfo:function(){var e=u._getMemInfo();return{totalWASMHeapSize:u.HEAPU32[e>>2],usedWASMHeapSize:u.HEAPU32[1+(e>>2)],totalJSHeapSize:u.HEAPF64[1+(e>>3)],usedJSHeapSize:u.HEAPF64[2+(e>>3)]}}};function _(e,t,n){-1==e.indexOf("fullscreen error")&&(u.startupErrorHandler?u.startupErrorHandler(e,t,n):u.errorHandler&&u.errorHandler(e,t,n)||(console.log("Invoking error handler due to\n"+e),"function"==typeof dump&&dump("Invoking error handler due to\n"+e),_.didShowErrorMessage||(-1!=(e="An error occurred running the Unity content on this page. See your browser JavaScript console for more info. The error was:\n"+e).indexOf("DISABLE_EXCEPTION_CATCHING")?e="An exception has occurred, but exception handling has been disabled in this build. If you are the developer of this content, enable exceptions in your project WebGL player settings to be able to catch the exception or see the stack trace.":-1!=e.indexOf("Cannot enlarge memory arrays")?e="Out of memory. If you are the developer of this content, try allocating more memory to your WebGL build in the WebGL player settings.":-1==e.indexOf("Invalid array buffer length")&&-1==e.indexOf("Invalid typed array length")&&-1==e.indexOf("out of memory")&&-1==e.indexOf("could not allocate memory")||(e="The browser could not allocate enough memory for the WebGL content. If you are the developer of this content, try allocating less memory to your WebGL build in the WebGL player settings."),alert(e),_.didShowErrorMessage=!0)))}function S(e,t){var n="(wasm-function\\[)(\\d+)(\\])",r=new RegExp(n);return e.replace(new RegExp(n,"g"),function(e){e=e.match(r);return e[1]+(t[e[2]]?t[e[2]]+"@":"")+e[2]+e[3]})}function C(r,o,a){u.symbols?_(S(r,u.symbols),o,a):u.symbolsUrl?R("symbolsUrl").then(function(e){for(var t="",n=0;n<e.length;n++)t+=String.fromCharCode(e[n]);u.symbols=JSON.parse(t),_(S(r,u.symbols),o,a)}).catch(function(e){_(r,o,a)}):_(r,o,a)}function E(e,t){if("symbolsUrl"!=e){var n=u.downloadProgress[e],r=(n=n||(u.downloadProgress[e]={started:!1,finished:!1,lengthComputable:!1,total:0,loaded:0}),"object"!=typeof t||"progress"!=t.type&&"load"!=t.type||(n.started||(n.started=!0,n.lengthComputable=t.lengthComputable),n.total=t.total,n.loaded=t.loaded,"load"==t.type&&(n.finished=!0)),0),o=0,a=0,i=0,s=0;for(e in u.downloadProgress){if(!(n=u.downloadProgress[e]).started)return;a++,n.lengthComputable?(r+=n.loaded,o+=n.total,i++):n.finished||s++}l(.9*(a?(a-s-(o?i*(o-r)/o:0))/a:0))}}function U(){var e=this;this.isConnected=this.connect().then(function(){return e.cleanUpCache()}),this.isConnected.catch(function(e){e="Error when initializing cache: "+e,console.log("[UnityCache] "+e)})}function D(e){console.log("[UnityCache] "+e)}function B(e){return B.link=B.link||document.createElement("a"),B.link.href=e,B.link.href}u.SystemInfo=function(){var e,t,n,r,o=navigator.userAgent+" ",a=[["Firefox","Firefox"],["OPR","Opera"],["Edg","Edge"],["SamsungBrowser","Samsung Browser"],["Trident","Internet Explorer"],["MSIE","Internet Explorer"],["Chrome","Chrome"],["CriOS","Chrome on iOS Safari"],["FxiOS","Firefox on iOS Safari"],["Safari","Safari"]];function i(e,t,n){return(e=RegExp(e,"i").exec(t))&&e[n]}for(var s=0;s<a.length;++s)if(t=i(a[s][0]+"[/ ](.*?)[ \\)]",o,1)){e=a[s][1];break}"Safari"==e&&(t=i("Version/(.*?) ",o,1)),"Internet Explorer"==e&&(t=i("rv:(.*?)\\)? ",o,1)||t);for(var l=[["Windows (.*?)[;)]","Windows"],["Android ([0-9_.]+)","Android"],["iPhone OS ([0-9_.]+)","iPhoneOS"],["iPad.*? OS ([0-9_.]+)","iPadOS"],["FreeBSD( )","FreeBSD"],["OpenBSD( )","OpenBSD"],["Linux|X11()","Linux"],["Mac OS X ([0-9_\\.]+)","MacOS"],["bot|google|baidu|bing|msn|teoma|slurp|yandex","Search Bot"]],c=0;c<l.length;++c)if(u=i(l[c][0],o,1)){n=l[c][1],u=u.replace(/_/g,".");break}var d,u={"NT 5.0":"2000","NT 5.1":"XP","NT 5.2":"Server 2003","NT 6.0":"Vista","NT 6.1":"7","NT 6.2":"8","NT 6.3":"8.1","NT 10.0":"10"}[u]||u,f=((f=document.createElement("canvas"))&&(d=(h=f.getContext("webgl2"))?2:0,h||(h=f&&f.getContext("webgl"))&&(d=1),h&&(r=h.getExtension("WEBGL_debug_renderer_info")&&h.getParameter(37446)||h.getParameter(7937))),"undefined"!=typeof SharedArrayBuffer),h="object"==typeof WebAssembly&&"function"==typeof WebAssembly.compile;return{width:screen.width,height:screen.height,userAgent:o.trim(),browser:e||"Unknown browser",browserVersion:t||"Unknown version",mobile:/Mobile|Android|iP(ad|hone)/.test(navigator.appVersion),os:n||"Unknown OS",osVersion:u||"Unknown OS Version",gpu:r||"Unknown GPU",language:navigator.userLanguage||navigator.language,hasWebGL:d,hasCursorLock:!!document.body.requestPointerLock,hasFullscreen:!!document.body.requestFullscreen||!!document.body.webkitRequestFullscreen,hasThreads:f,hasWasm:h,hasWasmThreads:!1}}(),u.abortHandler=function(e){return C(e,"",0),!0},Error.stackTraceLimit=Math.max(Error.stackTraceLimit||0,50),u.readBodyWithProgress=function(a,i,s){var e=a.body?a.body.getReader():void 0,l=void 0!==a.headers.get("Content-Length"),c=function(e,t){if(!t)return 0;var t=e.headers.get("Content-Encoding"),n=parseInt(e.headers.get("Content-Length")),r=536870912;switch(t){case"br":return Math.min(Math.round(2*n),r);case"gzip":return Math.min(Math.round(1.6*n),r);default:return n}}(a,l),d=new Uint8Array(c),u=[],f=0,h=0;return l||console.warn("[UnityCache] Response is served without Content-Length header. Please reconfigure server to include valid Content-Length for better download performance."),function o(){return void 0===e?a.arrayBuffer().then(function(e){var t=new Uint8Array(e);return i({type:"progress",response:a,total:e.length,loaded:0,lengthComputable:l,chunk:s?t:null}),t}):e.read().then(function(e){if(e.done){if(f===c)return d;if(f<c)return d.slice(0,f);for(var t=new Uint8Array(f),n=(t.set(d,0),h),r=0;r<u.length;++r)t.set(u[r],n),n+=u[r].length;return t}return f+e.value.length<=d.length?(d.set(e.value,f),h=f+e.value.length):u.push(e.value),f+=e.value.length,i({type:"progress",response:a,total:Math.max(c,f),loaded:f,lengthComputable:l,chunk:s?e.value:null}),o()})}().then(function(e){return i({type:"load",response:a,total:e.length,loaded:e.length,lengthComputable:l,chunk:null}),a.parsedBody=e,a})},u.fetchWithProgress=function(e,t){var n=function(){};return t&&t.onProgress&&(n=t.onProgress),fetch(e,t).then(function(e){return u.readBodyWithProgress(e,n,t.enableStreamingDownload)})},u.UnityCache=(h={name:"UnityCache",version:4},m={name:"RequestMetaDataStore",version:1},b="RequestStore",p="WebAssembly",g=window.indexedDB||window.mozIndexedDB||window.webkitIndexedDB||window.msIndexedDB,w=null,U.getInstance=function(){return w=w||new U},U.destroyInstance=function(){return w?w.close().then(function(){w=null}):Promise.resolve()},U.prototype.clearCache=function(){var r=this;return this.isConnected.then(function(){return r.execute(m.name,"clear",[])}).then(function(){return r.cache.keys()}).then(function e(t){var n;return 0===t.length?Promise.resolve():(n=t.pop(),r.cache.delete(n).then(function(){return e(t)}))})},U.UnityCacheDatabase=h,U.RequestMetaDataStore=m,U.MaximumCacheSize=1073741824,U.prototype.loadRequest=function(e){var t=this;return t.isConnected.then(function(){return Promise.all([t.cache.match(e),t.loadRequestMetaData(e)])}).then(function(e){if(void 0!==e[0]&&void 0!==e[1])return{response:e[0],metaData:e[1]}})},U.prototype.loadRequestMetaData=function(e){e="string"==typeof e?e:e.url;return this.execute(m.name,"get",[e])},U.prototype.updateRequestMetaData=function(e){return this.execute(m.name,"put",[e])},U.prototype.storeRequest=function(e,t){var n=this;return n.isConnected.then(function(){return n.cache.put(e,t)})},U.prototype.close=function(){return this.isConnected.then(function(){this.database&&(this.database.close(),this.database=null),this.cache&&(this.cache=null)}.bind(this))},U.prototype.connect=function(){var o=this;return void 0===g?Promise.reject(new Error("Could not connect to cache: IndexedDB is not supported.")):void 0===window.caches?Promise.reject(new Error("Could not connect to cache: Cache API is not supported.")):new Promise(function(t,n){try{function r(){o.openDBTimeout&&(clearTimeout(o.openDBTimeout),o.openDBTimeout=null)}o.openDBTimeout=setTimeout(function(){void 0===o.database&&n(new Error("Could not connect to cache: Database timeout."))},2e4);var e=g.open(h.name,h.version);e.onupgradeneeded=o.upgradeDatabase.bind(o),e.onsuccess=function(e){r(),o.database=e.target.result,t()},e.onerror=function(e){r(),o.database=null,n(new Error("Could not connect to database."))}}catch(e){r(),o.database=null,o.cache=null,n(new Error("Could not connect to cache: Could not connect to database."))}}).then(function(){var e=h.name+"_"+u.companyName+"_"+u.productName;return caches.open(e)}).then(function(e){o.cache=e})},U.prototype.upgradeDatabase=function(e){var t,e=e.target.result;e.objectStoreNames.contains(m.name)||(t=e.createObjectStore(m.name,{keyPath:"url"}),["accessedAt","updatedAt"].forEach(function(e){t.createIndex(e,e)})),e.objectStoreNames.contains(b)&&e.deleteObjectStore(b),e.objectStoreNames.contains(p)&&e.deleteObjectStore(p)},U.prototype.execute=function(a,i,s){return this.isConnected.then(function(){return new Promise(function(t,n){try{var e,r,o;null===this.database?n(new Error("indexedDB access denied")):(e=-1!=["put","delete","clear"].indexOf(i)?"readwrite":"readonly",r=this.database.transaction([a],e).objectStore(a),"openKeyCursor"==i&&(r=r.index(s[0]),s=s.slice(1)),(o=r[i].apply(r,s)).onsuccess=function(e){t(e.target.result)},o.onerror=function(e){n(e)})}catch(e){n(e)}}.bind(this))}.bind(this))},U.prototype.getMetaDataEntries=function(){var r=this,o=0,a=[];return new Promise(function(t,n){var e=r.database.transaction([m.name],"readonly").objectStore(m.name).openCursor();e.onsuccess=function(e){e=e.target.result;e?(o+=e.value.size,a.push(e.value),e.continue()):t({metaDataEntries:a,cacheSize:o})},e.onerror=function(e){n(e)}})},U.prototype.cleanUpCache=function(){var i=this;return this.getMetaDataEntries().then(function(e){for(var t=e.metaDataEntries,n=e.cacheSize,r=[],o=[],a=0;a<t.length;++a)t[a].version==u.productVersion?o.push(t[a]):(r.push(t[a]),n-=t[a].size);o.sort(function(e,t){return e.accessedAt-t.accessedAt});for(a=0;a<o.length&&!(n<U.MaximumCacheSize);++a)r.push(o[a]),n-=o[a].size;return function e(){var t;return 0===r.length?Promise.resolve():(t=r.pop(),i.cache.delete(t.url).then(function(e){if(e)return r=t.url,new Promise(function(e,t){var n=i.database.transaction([m.name],"readwrite");n.objectStore(m.name).delete(r),n.oncomplete=e,n.onerror=t});var r}).then(e))}()})},U),u.cachedFetch=(v=u.UnityCache,y=u.fetchWithProgress,k=u.readBodyWithProgress,function(o,a){var e,t,i=v.getInstance(),s=B("string"==typeof o?o:o.url),l={enabled:(e=s,(!(t=a)||!t.method||"GET"===t.method)&&((!t||-1!=["must-revalidate","immutable"].indexOf(t.control))&&!!e.match("^https?://")))};function c(n,r){return fetch(n,r).then(function(e){var t;return!l.enabled||l.revalidated?e:304===e.status?(l.revalidated=!0,i.updateRequestMetaData(l.metaData).then(function(){D("'"+l.metaData.url+"' successfully revalidated and served from the indexedDB cache")}).catch(function(e){D("'"+l.metaData.url+"' successfully revalidated but not stored in the indexedDB cache due to the error: "+e)}),k(l.response,r.onProgress,r.enableStreamingDownload)):200==e.status?(l.response=e,l.metaData.updatedAt=l.metaData.accessedAt,l.revalidated=!0,t=e.clone(),k(e,r.onProgress,r.enableStreamingDownload).then(function(e){return l.metaData.size=e.parsedBody.length,Promise.all([i.storeRequest(n,t),i.updateRequestMetaData(l.metaData)]).then(function(){D("'"+s+"' successfully downloaded and stored in the indexedDB cache")}).catch(function(e){D("'"+s+"' successfully downloaded but not stored in the indexedDB cache due to the error: "+e)}),e})):(D("'"+s+"' request failed with status: "+e.status+" "+e.statusText),k(e,r.onProgress,r.enableStreamingDownload))})}return a&&(l.control=a.control,l.companyName=a.companyName,l.productName=a.productName,l.productVersion=a.productVersion),l.revalidated=!1,l.metaData={url:s,accessedAt:Date.now(),version:l.productVersion},l.response=null,l.enabled?i.loadRequest(s).then(function(e){var n,r,t;return e?(n=e.response,r=e.metaData,l.response=n,l.metaData.size=r.size,l.metaData.updatedAt=r.updatedAt,"immutable"==l.control?(l.revalidated=!0,i.updateRequestMetaData(r).then(function(){D("'"+l.metaData.url+"' served from the indexedDB cache without revalidation")}),k(n,a.onProgress,a.enableStreamingDownload)):(e=s,(t=window.location.href.match(/^[a-z]+:\/\/[^\/]+/))&&!e.lastIndexOf(t[0],0)||!n.headers.get("Last-Modified")&&!n.headers.get("ETag")?(e=(a=a||{}).headers||{},a.headers=e,n.headers.get("Last-Modified")?(e["If-Modified-Since"]=n.headers.get("Last-Modified"),e["Cache-Control"]="no-cache"):n.headers.get("ETag")&&(e["If-None-Match"]=n.headers.get("ETag"),e["Cache-Control"]="no-cache"),c(o,a)):fetch(s,{method:"HEAD"}).then(function(t){return l.revalidated=["Last-Modified","ETag"].every(function(e){return!n.headers.get(e)||n.headers.get(e)==t.headers.get(e)}),l.revalidated?(i.updateRequestMetaData(r).then(function(){D("'"+l.metaData.url+"' successfully revalidated and served from the indexedDB cache")}),k(l.response,a.onProgress,a.enableStreamingDownload)):c(o,a)}))):c(o,a)}).catch(function(e){return D("Failed to load '"+l.metaData.url+"' from indexedDB cache due to the error: "+e),y(o,a)}):y(o,a)});var A={gzip:{require:function(e){var t,n={"inflate.js":function(e,t,n){"use strict";var u=e("./zlib/inflate"),f=e("./utils/common"),h=e("./utils/strings"),m=e("./zlib/constants"),r=e("./zlib/messages"),o=e("./zlib/zstream"),a=e("./zlib/gzheader"),b=Object.prototype.toString;function i(e){if(!(this instanceof i))return new i(e);this.options=f.assign({chunkSize:16384,windowBits:0,to:""},e||{});var t=this.options;if(t.raw&&0<=t.windowBits&&t.windowBits<16&&(t.windowBits=-t.windowBits,0===t.windowBits&&(t.windowBits=-15)),!(0<=t.windowBits&&t.windowBits<16)||e&&e.windowBits||(t.windowBits+=32),15<t.windowBits&&t.windowBits<48&&0==(15&t.windowBits)&&(t.windowBits|=15),this.err=0,this.msg="",this.ended=!1,this.chunks=[],this.strm=new o,this.strm.avail_out=0,(e=u.inflateInit2(this.strm,t.windowBits))!==m.Z_OK)throw new Error(r[e]);this.header=new a,u.inflateGetHeader(this.strm,this.header)}function s(e,t){if((t=new i(t)).push(e,!0),t.err)throw t.msg||r[t.err];return t.result}i.prototype.push=function(e,t){var n,r,o,a,i,s=this.strm,l=this.options.chunkSize,c=this.options.dictionary,d=!1;if(this.ended)return!1;r=t===~~t?t:!0===t?m.Z_FINISH:m.Z_NO_FLUSH,"string"==typeof e?s.input=h.binstring2buf(e):"[object ArrayBuffer]"===b.call(e)?s.input=new Uint8Array(e):s.input=e,s.next_in=0,s.avail_in=s.input.length;do{if(0===s.avail_out&&(s.output=new f.Buf8(l),s.next_out=0,s.avail_out=l),(n=u.inflate(s,m.Z_NO_FLUSH))===m.Z_NEED_DICT&&c&&(i="string"==typeof c?h.string2buf(c):"[object ArrayBuffer]"===b.call(c)?new Uint8Array(c):c,n=u.inflateSetDictionary(this.strm,i)),n===m.Z_BUF_ERROR&&!0===d&&(n=m.Z_OK,d=!1),n!==m.Z_STREAM_END&&n!==m.Z_OK)return this.onEnd(n),!(this.ended=!0)}while(!s.next_out||0!==s.avail_out&&n!==m.Z_STREAM_END&&(0!==s.avail_in||r!==m.Z_FINISH&&r!==m.Z_SYNC_FLUSH)||("string"===this.options.to?(i=h.utf8border(s.output,s.next_out),o=s.next_out-i,a=h.buf2string(s.output,i),s.next_out=o,s.avail_out=l-o,o&&f.arraySet(s.output,s.output,i,o,0),this.onData(a)):this.onData(f.shrinkBuf(s.output,s.next_out))),0===s.avail_in&&0===s.avail_out&&(d=!0),(0<s.avail_in||0===s.avail_out)&&n!==m.Z_STREAM_END);return(r=n===m.Z_STREAM_END?m.Z_FINISH:r)===m.Z_FINISH?(n=u.inflateEnd(this.strm),this.onEnd(n),this.ended=!0,n===m.Z_OK):r!==m.Z_SYNC_FLUSH||(this.onEnd(m.Z_OK),!(s.avail_out=0))},i.prototype.onData=function(e){this.chunks.push(e)},i.prototype.onEnd=function(e){e===m.Z_OK&&("string"===this.options.to?this.result=this.chunks.join(""):this.result=f.flattenChunks(this.chunks)),this.chunks=[],this.err=e,this.msg=this.strm.msg},n.Inflate=i,n.inflate=s,n.inflateRaw=function(e,t){return(t=t||{}).raw=!0,s(e,t)},n.ungzip=s},"utils/common.js":function(e,t,n){"use strict";var r="undefined"!=typeof Uint8Array&&"undefined"!=typeof Uint16Array&&"undefined"!=typeof Int32Array,o=(n.assign=function(e){for(var t=Array.prototype.slice.call(arguments,1);t.length;){var n=t.shift();if(n){if("object"!=typeof n)throw new TypeError(n+"must be non-object");for(var r in n)n.hasOwnProperty(r)&&(e[r]=n[r])}}return e},n.shrinkBuf=function(e,t){if(e.length!==t){if(e.subarray)return e.subarray(0,t);e.length=t}return e},{arraySet:function(e,t,n,r,o){if(t.subarray&&e.subarray)e.set(t.subarray(n,n+r),o);else for(var a=0;a<r;a++)e[o+a]=t[n+a]},flattenChunks:function(e){for(var t,n,r,o=0,a=0,i=e.length;a<i;a++)o+=e[a].length;for(r=new Uint8Array(o),a=t=0,i=e.length;a<i;a++)n=e[a],r.set(n,t),t+=n.length;return r}}),a={arraySet:function(e,t,n,r,o){for(var a=0;a<r;a++)e[o+a]=t[n+a]},flattenChunks:function(e){return[].concat.apply([],e)}};n.setTyped=function(e){e?(n.Buf8=Uint8Array,n.Buf16=Uint16Array,n.Buf32=Int32Array,n.assign(n,o)):(n.Buf8=Array,n.Buf16=Array,n.Buf32=Array,n.assign(n,a))},n.setTyped(r)},"utils/strings.js":function(e,t,n){"use strict";var l=e("./common"),o=!0,a=!0;try{String.fromCharCode.apply(null,[0])}catch(e){o=!1}try{String.fromCharCode.apply(null,new Uint8Array(1))}catch(e){a=!1}for(var c=new l.Buf8(256),r=0;r<256;r++)c[r]=252<=r?6:248<=r?5:240<=r?4:224<=r?3:192<=r?2:1;function d(e,t){if(t<65537&&(e.subarray&&a||!e.subarray&&o))return String.fromCharCode.apply(null,l.shrinkBuf(e,t));for(var n="",r=0;r<t;r++)n+=String.fromCharCode(e[r]);return n}c[254]=c[254]=1,n.string2buf=function(e){for(var t,n,r,o,a=e.length,i=0,s=0;s<a;s++)55296==(64512&(n=e.charCodeAt(s)))&&s+1<a&&56320==(64512&(r=e.charCodeAt(s+1)))&&(n=65536+(n-55296<<10)+(r-56320),s++),i+=n<128?1:n<2048?2:n<65536?3:4;for(t=new l.Buf8(i),s=o=0;o<i;s++)55296==(64512&(n=e.charCodeAt(s)))&&s+1<a&&56320==(64512&(r=e.charCodeAt(s+1)))&&(n=65536+(n-55296<<10)+(r-56320),s++),n<128?t[o++]=n:(n<2048?t[o++]=192|n>>>6:(n<65536?t[o++]=224|n>>>12:(t[o++]=240|n>>>18,t[o++]=128|n>>>12&63),t[o++]=128|n>>>6&63),t[o++]=128|63&n);return t},n.buf2binstring=function(e){return d(e,e.length)},n.binstring2buf=function(e){for(var t=new l.Buf8(e.length),n=0,r=t.length;n<r;n++)t[n]=e.charCodeAt(n);return t},n.buf2string=function(e,t){for(var n,r,o=t||e.length,a=new Array(2*o),i=0,s=0;s<o;)if((n=e[s++])<128)a[i++]=n;else if(4<(r=c[n]))a[i++]=65533,s+=r-1;else{for(n&=2===r?31:3===r?15:7;1<r&&s<o;)n=n<<6|63&e[s++],r--;1<r?a[i++]=65533:n<65536?a[i++]=n:(n-=65536,a[i++]=55296|n>>10&1023,a[i++]=56320|1023&n)}return d(a,i)},n.utf8border=function(e,t){for(var n=(t=(t=t||e.length)>e.length?e.length:t)-1;0<=n&&128==(192&e[n]);)n--;return!(n<0)&&0!==n&&n+c[e[n]]>t?n:t}},"zlib/inflate.js":function(e,t,n){"use strict";var R=e("../utils/common"),T=e("./adler32"),P=e("./crc32"),I=e("./inffast"),L=e("./inftrees"),O=0,z=-2,N=1,r=852,o=592;function M(e){return(e>>>24&255)+(e>>>8&65280)+((65280&e)<<8)+((255&e)<<24)}function a(){this.mode=0,this.last=!1,this.wrap=0,this.havedict=!1,this.flags=0,this.dmax=0,this.check=0,this.total=0,this.head=null,this.wbits=0,this.wsize=0,this.whave=0,this.wnext=0,this.window=null,this.hold=0,this.bits=0,this.length=0,this.offset=0,this.extra=0,this.lencode=null,this.distcode=null,this.lenbits=0,this.distbits=0,this.ncode=0,this.nlen=0,this.ndist=0,this.have=0,this.next=null,this.lens=new R.Buf16(320),this.work=new R.Buf16(288),this.lendyn=null,this.distdyn=null,this.sane=0,this.back=0,this.was=0}function i(e){var t;return e&&e.state?(t=e.state,e.total_in=e.total_out=t.total=0,e.msg="",t.wrap&&(e.adler=1&t.wrap),t.mode=N,t.last=0,t.havedict=0,t.dmax=32768,t.head=null,t.hold=0,t.bits=0,t.lencode=t.lendyn=new R.Buf32(r),t.distcode=t.distdyn=new R.Buf32(o),t.sane=1,t.back=-1,O):z}function s(e){var t;return e&&e.state?((t=e.state).wsize=0,t.whave=0,t.wnext=0,i(e)):z}function l(e,t){var n,r;return!e||!e.state||(r=e.state,t<0?(n=0,t=-t):(n=1+(t>>4),t<48&&(t&=15)),t&&(t<8||15<t))?z:(null!==r.window&&r.wbits!==t&&(r.window=null),r.wrap=n,r.wbits=t,s(e))}function c(e,t){var n;return e?(n=new a,(e.state=n).window=null,(n=l(e,t))!==O&&(e.state=null),n):z}var F,H,Z=!0;function j(e,t,n,r){var o;return null===(e=e.state).window&&(e.wsize=1<<e.wbits,e.wnext=0,e.whave=0,e.window=new R.Buf8(e.wsize)),r>=e.wsize?(R.arraySet(e.window,t,n-e.wsize,e.wsize,0),e.wnext=0,e.whave=e.wsize):(r<(o=e.wsize-e.wnext)&&(o=r),R.arraySet(e.window,t,n-r,o,e.wnext),(r-=o)?(R.arraySet(e.window,t,n-r,r,0),e.wnext=r,e.whave=e.wsize):(e.wnext+=o,e.wnext===e.wsize&&(e.wnext=0),e.whave<e.wsize&&(e.whave+=o))),0}n.inflateReset=s,n.inflateReset2=l,n.inflateResetKeep=i,n.inflateInit=function(e){return c(e,15)},n.inflateInit2=c,n.inflate=function(e,t){var n,r,o,a,i,s,l,c,d,u,f,h,m,b,p,g,w,v,y,k,x,_,S,C,E=0,U=new R.Buf8(4),D=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];if(!e||!e.state||!e.output||!e.input&&0!==e.avail_in)return z;12===(n=e.state).mode&&(n.mode=13),i=e.next_out,o=e.output,l=e.avail_out,a=e.next_in,r=e.input,s=e.avail_in,c=n.hold,d=n.bits,u=s,f=l,_=O;e:for(;;)switch(n.mode){case N:if(0===n.wrap)n.mode=13;else{for(;d<16;){if(0===s)break e;s--,c+=r[a++]<<d,d+=8}if(2&n.wrap&&35615===c)U[n.check=0]=255&c,U[1]=c>>>8&255,n.check=P(n.check,U,2,0),d=c=0,n.mode=2;else if(n.flags=0,n.head&&(n.head.done=!1),!(1&n.wrap)||(((255&c)<<8)+(c>>8))%31)e.msg="incorrect header check",n.mode=30;else if(8!=(15&c))e.msg="unknown compression method",n.mode=30;else{if(d-=4,x=8+(15&(c>>>=4)),0===n.wbits)n.wbits=x;else if(x>n.wbits){e.msg="invalid window size",n.mode=30;break}n.dmax=1<<x,e.adler=n.check=1,n.mode=512&c?10:12,d=c=0}}break;case 2:for(;d<16;){if(0===s)break e;s--,c+=r[a++]<<d,d+=8}if(n.flags=c,8!=(255&n.flags)){e.msg="unknown compression method",n.mode=30;break}if(57344&n.flags){e.msg="unknown header flags set",n.mode=30;break}n.head&&(n.head.text=c>>8&1),512&n.flags&&(U[0]=255&c,U[1]=c>>>8&255,n.check=P(n.check,U,2,0)),d=c=0,n.mode=3;case 3:for(;d<32;){if(0===s)break e;s--,c+=r[a++]<<d,d+=8}n.head&&(n.head.time=c),512&n.flags&&(U[0]=255&c,U[1]=c>>>8&255,U[2]=c>>>16&255,U[3]=c>>>24&255,n.check=P(n.check,U,4,0)),d=c=0,n.mode=4;case 4:for(;d<16;){if(0===s)break e;s--,c+=r[a++]<<d,d+=8}n.head&&(n.head.xflags=255&c,n.head.os=c>>8),512&n.flags&&(U[0]=255&c,U[1]=c>>>8&255,n.check=P(n.check,U,2,0)),d=c=0,n.mode=5;case 5:if(1024&n.flags){for(;d<16;){if(0===s)break e;s--,c+=r[a++]<<d,d+=8}n.length=c,n.head&&(n.head.extra_len=c),512&n.flags&&(U[0]=255&c,U[1]=c>>>8&255,n.check=P(n.check,U,2,0)),d=c=0}else n.head&&(n.head.extra=null);n.mode=6;case 6:if(1024&n.flags&&((h=s<(h=n.length)?s:h)&&(n.head&&(x=n.head.extra_len-n.length,n.head.extra||(n.head.extra=new Array(n.head.extra_len)),R.arraySet(n.head.extra,r,a,h,x)),512&n.flags&&(n.check=P(n.check,r,h,a)),s-=h,a+=h,n.length-=h),n.length))break e;n.length=0,n.mode=7;case 7:if(2048&n.flags){if(0===s)break e;for(h=0;x=r[a+h++],n.head&&x&&n.length<65536&&(n.head.name+=String.fromCharCode(x)),x&&h<s;);if(512&n.flags&&(n.check=P(n.check,r,h,a)),s-=h,a+=h,x)break e}else n.head&&(n.head.name=null);n.length=0,n.mode=8;case 8:if(4096&n.flags){if(0===s)break e;for(h=0;x=r[a+h++],n.head&&x&&n.length<65536&&(n.head.comment+=String.fromCharCode(x)),x&&h<s;);if(512&n.flags&&(n.check=P(n.check,r,h,a)),s-=h,a+=h,x)break e}else n.head&&(n.head.comment=null);n.mode=9;case 9:if(512&n.flags){for(;d<16;){if(0===s)break e;s--,c+=r[a++]<<d,d+=8}if(c!==(65535&n.check)){e.msg="header crc mismatch",n.mode=30;break}d=c=0}n.head&&(n.head.hcrc=n.flags>>9&1,n.head.done=!0),e.adler=n.check=0,n.mode=12;break;case 10:for(;d<32;){if(0===s)break e;s--,c+=r[a++]<<d,d+=8}e.adler=n.check=M(c),d=c=0,n.mode=11;case 11:if(0===n.havedict)return e.next_out=i,e.avail_out=l,e.next_in=a,e.avail_in=s,n.hold=c,n.bits=d,2;e.adler=n.check=1,n.mode=12;case 12:if(5===t||6===t)break e;case 13:if(n.last)c>>>=7&d,d-=7&d,n.mode=27;else{for(;d<3;){if(0===s)break e;s--,c+=r[a++]<<d,d+=8}switch(n.last=1&c,--d,3&(c>>>=1)){case 0:n.mode=14;break;case 1:var B,B=A=void 0,A=n;if(Z){for(F=new R.Buf32(512),H=new R.Buf32(32),B=0;B<144;)A.lens[B++]=8;for(;B<256;)A.lens[B++]=9;for(;B<280;)A.lens[B++]=7;for(;B<288;)A.lens[B++]=8;for(L(1,A.lens,0,288,F,0,A.work,{bits:9}),B=0;B<32;)A.lens[B++]=5;L(2,A.lens,0,32,H,0,A.work,{bits:5}),Z=!1}if(A.lencode=F,A.lenbits=9,A.distcode=H,A.distbits=5,n.mode=20,6!==t)break;c>>>=2,d-=2;break e;case 2:n.mode=17;break;case 3:e.msg="invalid block type",n.mode=30}c>>>=2,d-=2}break;case 14:for(c>>>=7&d,d-=7&d;d<32;){if(0===s)break e;s--,c+=r[a++]<<d,d+=8}if((65535&c)!=(c>>>16^65535)){e.msg="invalid stored block lengths",n.mode=30;break}if(n.length=65535&c,d=c=0,n.mode=15,6===t)break e;case 15:n.mode=16;case 16:if(h=n.length){if(0===(h=l<(h=s<h?s:h)?l:h))break e;R.arraySet(o,r,a,h,i),s-=h,a+=h,l-=h,i+=h,n.length-=h}else n.mode=12;break;case 17:for(;d<14;){if(0===s)break e;s--,c+=r[a++]<<d,d+=8}if(n.nlen=257+(31&c),c>>>=5,d-=5,n.ndist=1+(31&c),c>>>=5,d-=5,n.ncode=4+(15&c),c>>>=4,d-=4,286<n.nlen||30<n.ndist){e.msg="too many length or distance symbols",n.mode=30;break}n.have=0,n.mode=18;case 18:for(;n.have<n.ncode;){for(;d<3;){if(0===s)break e;s--,c+=r[a++]<<d,d+=8}n.lens[D[n.have++]]=7&c,c>>>=3,d-=3}for(;n.have<19;)n.lens[D[n.have++]]=0;if(n.lencode=n.lendyn,n.lenbits=7,S={bits:n.lenbits},_=L(0,n.lens,0,19,n.lencode,0,n.work,S),n.lenbits=S.bits,_){e.msg="invalid code lengths set",n.mode=30;break}n.have=0,n.mode=19;case 19:for(;n.have<n.nlen+n.ndist;){for(;g=(E=n.lencode[c&(1<<n.lenbits)-1])>>>16&255,w=65535&E,!((p=E>>>24)<=d);){if(0===s)break e;s--,c+=r[a++]<<d,d+=8}if(w<16)c>>>=p,d-=p,n.lens[n.have++]=w;else{if(16===w){for(C=p+2;d<C;){if(0===s)break e;s--,c+=r[a++]<<d,d+=8}if(c>>>=p,d-=p,0===n.have){e.msg="invalid bit length repeat",n.mode=30;break}x=n.lens[n.have-1],h=3+(3&c),c>>>=2,d-=2}else if(17===w){for(C=p+3;d<C;){if(0===s)break e;s--,c+=r[a++]<<d,d+=8}x=0,h=3+(7&(c>>>=p)),c>>>=3,d=d-p-3}else{for(C=p+7;d<C;){if(0===s)break e;s--,c+=r[a++]<<d,d+=8}x=0,h=11+(127&(c>>>=p)),c>>>=7,d=d-p-7}if(n.have+h>n.nlen+n.ndist){e.msg="invalid bit length repeat",n.mode=30;break}for(;h--;)n.lens[n.have++]=x}}if(30===n.mode)break;if(0===n.lens[256]){e.msg="invalid code -- missing end-of-block",n.mode=30;break}if(n.lenbits=9,S={bits:n.lenbits},_=L(1,n.lens,0,n.nlen,n.lencode,0,n.work,S),n.lenbits=S.bits,_){e.msg="invalid literal/lengths set",n.mode=30;break}if(n.distbits=6,n.distcode=n.distdyn,S={bits:n.distbits},_=L(2,n.lens,n.nlen,n.ndist,n.distcode,0,n.work,S),n.distbits=S.bits,_){e.msg="invalid distances set",n.mode=30;break}if(n.mode=20,6===t)break e;case 20:n.mode=21;case 21:if(6<=s&&258<=l){e.next_out=i,e.avail_out=l,e.next_in=a,e.avail_in=s,n.hold=c,n.bits=d,I(e,f),i=e.next_out,o=e.output,l=e.avail_out,a=e.next_in,r=e.input,s=e.avail_in,c=n.hold,d=n.bits,12===n.mode&&(n.back=-1);break}for(n.back=0;g=(E=n.lencode[c&(1<<n.lenbits)-1])>>>16&255,w=65535&E,!((p=E>>>24)<=d);){if(0===s)break e;s--,c+=r[a++]<<d,d+=8}if(g&&0==(240&g)){for(v=p,y=g,k=w;g=(E=n.lencode[k+((c&(1<<v+y)-1)>>v)])>>>16&255,w=65535&E,!(v+(p=E>>>24)<=d);){if(0===s)break e;s--,c+=r[a++]<<d,d+=8}c>>>=v,d-=v,n.back+=v}if(c>>>=p,d-=p,n.back+=p,n.length=w,0===g){n.mode=26;break}if(32&g){n.back=-1,n.mode=12;break}if(64&g){e.msg="invalid literal/length code",n.mode=30;break}n.extra=15&g,n.mode=22;case 22:if(n.extra){for(C=n.extra;d<C;){if(0===s)break e;s--,c+=r[a++]<<d,d+=8}n.length+=c&(1<<n.extra)-1,c>>>=n.extra,d-=n.extra,n.back+=n.extra}n.was=n.length,n.mode=23;case 23:for(;g=(E=n.distcode[c&(1<<n.distbits)-1])>>>16&255,w=65535&E,!((p=E>>>24)<=d);){if(0===s)break e;s--,c+=r[a++]<<d,d+=8}if(0==(240&g)){for(v=p,y=g,k=w;g=(E=n.distcode[k+((c&(1<<v+y)-1)>>v)])>>>16&255,w=65535&E,!(v+(p=E>>>24)<=d);){if(0===s)break e;s--,c+=r[a++]<<d,d+=8}c>>>=v,d-=v,n.back+=v}if(c>>>=p,d-=p,n.back+=p,64&g){e.msg="invalid distance code",n.mode=30;break}n.offset=w,n.extra=15&g,n.mode=24;case 24:if(n.extra){for(C=n.extra;d<C;){if(0===s)break e;s--,c+=r[a++]<<d,d+=8}n.offset+=c&(1<<n.extra)-1,c>>>=n.extra,d-=n.extra,n.back+=n.extra}if(n.offset>n.dmax){e.msg="invalid distance too far back",n.mode=30;break}n.mode=25;case 25:if(0===l)break e;if(n.offset>(h=f-l)){if((h=n.offset-h)>n.whave&&n.sane){e.msg="invalid distance too far back",n.mode=30;break}m=h>n.wnext?(h-=n.wnext,n.wsize-h):n.wnext-h,h>n.length&&(h=n.length),b=n.window}else b=o,m=i-n.offset,h=n.length;for(l-=h=l<h?l:h,n.length-=h;o[i++]=b[m++],--h;);0===n.length&&(n.mode=21);break;case 26:if(0===l)break e;o[i++]=n.length,l--,n.mode=21;break;case 27:if(n.wrap){for(;d<32;){if(0===s)break e;s--,c|=r[a++]<<d,d+=8}if(f-=l,e.total_out+=f,n.total+=f,f&&(e.adler=n.check=(n.flags?P:T)(n.check,o,f,i-f)),f=l,(n.flags?c:M(c))!==n.check){e.msg="incorrect data check",n.mode=30;break}d=c=0}n.mode=28;case 28:if(n.wrap&&n.flags){for(;d<32;){if(0===s)break e;s--,c+=r[a++]<<d,d+=8}if(c!==(4294967295&n.total)){e.msg="incorrect length check",n.mode=30;break}d=c=0}n.mode=29;case 29:_=1;break e;case 30:_=-3;break e;case 31:return-4;default:return z}return e.next_out=i,e.avail_out=l,e.next_in=a,e.avail_in=s,n.hold=c,n.bits=d,(n.wsize||f!==e.avail_out&&n.mode<30&&(n.mode<27||4!==t))&&j(e,e.output,e.next_out,f-e.avail_out)?(n.mode=31,-4):(u-=e.avail_in,f-=e.avail_out,e.total_in+=u,e.total_out+=f,n.total+=f,n.wrap&&f&&(e.adler=n.check=(n.flags?P:T)(n.check,o,f,e.next_out-f)),e.data_type=n.bits+(n.last?64:0)+(12===n.mode?128:0)+(20===n.mode||15===n.mode?256:0),(0==u&&0===f||4===t)&&_===O?-5:_)},n.inflateEnd=function(e){var t;return e&&e.state?((t=e.state).window&&(t.window=null),e.state=null,O):z},n.inflateGetHeader=function(e,t){return e&&e.state&&0!=(2&(e=e.state).wrap)?((e.head=t).done=!1,O):z},n.inflateSetDictionary=function(e,t){var n,r=t.length;return!e||!e.state||0!==(n=e.state).wrap&&11!==n.mode?z:11===n.mode&&T(1,t,r,0)!==n.check?-3:j(e,t,r,r)?(n.mode=31,-4):(n.havedict=1,O)},n.inflateInfo="pako inflate (from Nodeca project)"},"zlib/constants.js":function(e,t,n){"use strict";t.exports={Z_NO_FLUSH:0,Z_PARTIAL_FLUSH:1,Z_SYNC_FLUSH:2,Z_FULL_FLUSH:3,Z_FINISH:4,Z_BLOCK:5,Z_TREES:6,Z_OK:0,Z_STREAM_END:1,Z_NEED_DICT:2,Z_ERRNO:-1,Z_STREAM_ERROR:-2,Z_DATA_ERROR:-3,Z_BUF_ERROR:-5,Z_NO_COMPRESSION:0,Z_BEST_SPEED:1,Z_BEST_COMPRESSION:9,Z_DEFAULT_COMPRESSION:-1,Z_FILTERED:1,Z_HUFFMAN_ONLY:2,Z_RLE:3,Z_FIXED:4,Z_DEFAULT_STRATEGY:0,Z_BINARY:0,Z_TEXT:1,Z_UNKNOWN:2,Z_DEFLATED:8}},"zlib/messages.js":function(e,t,n){"use strict";t.exports={2:"need dictionary",1:"stream end",0:"","-1":"file error","-2":"stream error","-3":"data error","-4":"insufficient memory","-5":"buffer error","-6":"incompatible version"}},"zlib/zstream.js":function(e,t,n){"use strict";t.exports=function(){this.input=null,this.next_in=0,this.avail_in=0,this.total_in=0,this.output=null,this.next_out=0,this.avail_out=0,this.total_out=0,this.msg="",this.state=null,this.data_type=2,this.adler=0}},"zlib/gzheader.js":function(e,t,n){"use strict";t.exports=function(){this.text=0,this.time=0,this.xflags=0,this.os=0,this.extra=null,this.extra_len=0,this.name="",this.comment="",this.hcrc=0,this.done=!1}},"zlib/adler32.js":function(e,t,n){"use strict";t.exports=function(e,t,n,r){for(var o=65535&e|0,a=e>>>16&65535|0,i=0;0!==n;){for(n-=i=2e3<n?2e3:n;a=a+(o=o+t[r++]|0)|0,--i;);o%=65521,a%=65521}return o|a<<16|0}},"zlib/crc32.js":function(e,t,n){"use strict";var s=function(){for(var e=[],t=0;t<256;t++){for(var n=t,r=0;r<8;r++)n=1&n?3988292384^n>>>1:n>>>1;e[t]=n}return e}();t.exports=function(e,t,n,r){var o=s,a=r+n;e^=-1;for(var i=r;i<a;i++)e=e>>>8^o[255&(e^t[i])];return-1^e}},"zlib/inffast.js":function(e,t,n){"use strict";t.exports=function(e,t){var n,r,o,a,i,s,l=e.state,c=e.next_in,d=e.input,u=c+(e.avail_in-5),f=e.next_out,h=e.output,m=f-(t-e.avail_out),b=f+(e.avail_out-257),p=l.dmax,g=l.wsize,w=l.whave,v=l.wnext,y=l.window,k=l.hold,x=l.bits,_=l.lencode,S=l.distcode,C=(1<<l.lenbits)-1,E=(1<<l.distbits)-1;e:do{for(x<15&&(k+=d[c++]<<x,x+=8,k+=d[c++]<<x,x+=8),n=_[k&C];;){if(k>>>=r=n>>>24,x-=r,0==(r=n>>>16&255))h[f++]=65535&n;else{if(!(16&r)){if(0==(64&r)){n=_[(65535&n)+(k&(1<<r)-1)];continue}if(32&r){l.mode=12;break e}e.msg="invalid literal/length code",l.mode=30;break e}for(o=65535&n,(r&=15)&&(x<r&&(k+=d[c++]<<x,x+=8),o+=k&(1<<r)-1,k>>>=r,x-=r),x<15&&(k+=d[c++]<<x,x+=8,k+=d[c++]<<x,x+=8),n=S[k&E];;){if(k>>>=r=n>>>24,x-=r,!(16&(r=n>>>16&255))){if(0==(64&r)){n=S[(65535&n)+(k&(1<<r)-1)];continue}e.msg="invalid distance code",l.mode=30;break e}if(a=65535&n,x<(r&=15)&&(k+=d[c++]<<x,(x+=8)<r&&(k+=d[c++]<<x,x+=8)),p<(a+=k&(1<<r)-1)){e.msg="invalid distance too far back",l.mode=30;break e}if(k>>>=r,x-=r,(r=f-m)<a){if(w<(r=a-r)&&l.sane){e.msg="invalid distance too far back",l.mode=30;break e}if(s=y,(i=0)===v){if(i+=g-r,r<o){for(o-=r;h[f++]=y[i++],--r;);i=f-a,s=h}}else if(v<r){if(i+=g+v-r,(r-=v)<o){for(o-=r;h[f++]=y[i++],--r;);if(i=0,v<o){for(o-=r=v;h[f++]=y[i++],--r;);i=f-a,s=h}}}else if(i+=v-r,r<o){for(o-=r;h[f++]=y[i++],--r;);i=f-a,s=h}for(;2<o;)h[f++]=s[i++],h[f++]=s[i++],h[f++]=s[i++],o-=3;o&&(h[f++]=s[i++],1<o&&(h[f++]=s[i++]))}else{for(i=f-a;h[f++]=h[i++],h[f++]=h[i++],h[f++]=h[i++],2<(o-=3););o&&(h[f++]=h[i++],1<o&&(h[f++]=h[i++]))}break}}break}}while(c<u&&f<b);k&=(1<<(x-=(o=x>>3)<<3))-1,e.next_in=c-=o,e.next_out=f,e.avail_in=c<u?u-c+5:5-(c-u),e.avail_out=f<b?b-f+257:257-(f-b),l.hold=k,l.bits=x}},"zlib/inftrees.js":function(e,t,n){"use strict";var I=e("../utils/common"),L=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258,0,0],O=[16,16,16,16,16,16,16,16,17,17,17,17,18,18,18,18,19,19,19,19,20,20,20,20,21,21,21,21,16,72,78],z=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577,0,0],N=[16,16,16,16,17,17,18,18,19,19,20,20,21,21,22,22,23,23,24,24,25,25,26,26,27,27,28,28,29,29,64,64];t.exports=function(e,t,n,r,o,a,i,s){for(var l,c,d,u,f,h,m,b,p,g=s.bits,w=0,v=0,y=0,k=0,x=0,_=0,S=0,C=0,E=0,U=0,D=null,B=0,A=new I.Buf16(16),R=new I.Buf16(16),T=null,P=0,w=0;w<=15;w++)A[w]=0;for(v=0;v<r;v++)A[t[n+v]]++;for(x=g,k=15;1<=k&&0===A[k];k--);if(k<x&&(x=k),0===k)o[a++]=20971520,o[a++]=20971520,s.bits=1;else{for(y=1;y<k&&0===A[y];y++);for(x<y&&(x=y),w=C=1;w<=15;w++)if((C=(C<<=1)-A[w])<0)return-1;if(0<C&&(0===e||1!==k))return-1;for(R[1]=0,w=1;w<15;w++)R[w+1]=R[w]+A[w];for(v=0;v<r;v++)0!==t[n+v]&&(i[R[t[n+v]]++]=v);if(h=0===e?(D=T=i,19):1===e?(D=L,B-=257,T=O,P-=257,256):(D=z,T=N,-1),w=y,f=a,S=v=U=0,d=-1,u=(E=1<<(_=x))-1,1===e&&852<E||2===e&&592<E)return 1;for(;;){for(p=i[v]<h?(b=0,i[v]):i[v]>h?(b=T[P+i[v]],D[B+i[v]]):(b=96,0),l=1<<(m=w-S),y=c=1<<_;o[f+(U>>S)+(c-=l)]=m<<24|b<<16|p|0,0!==c;);for(l=1<<w-1;U&l;)l>>=1;if(U=0!==l?(U&l-1)+l:0,v++,0==--A[w]){if(w===k)break;w=t[n+i[v]]}if(x<w&&(U&u)!==d){for(f+=y,C=1<<(_=w-(S=0===S?x:S));_+S<k&&!((C-=A[_+S])<=0);)_++,C<<=1;if(E+=1<<_,1===e&&852<E||2===e&&592<E)return 1;o[d=U&u]=x<<24|_<<16|f-a|0}}0!==U&&(o[f+U]=w-S<<24|64<<16|0),s.bits=x}return 0}}};for(t in n)n[t].folder=t.substring(0,t.lastIndexOf("/")+1);function r(e,t){var n=t.match(/^\//)?null:e?t.match(/^\.\.?\//)?o(e.folder+t):a(e,t):o(t);if(n)return n.exports||(n.parent=e,n(r.bind(null,n),n,n.exports={})),n.exports;throw"module not found: "+t}var o=function(e){var t=[];return(e=e.split("/").every(function(e){return".."==e?t.pop():"."==e||""==e||t.push(e)})?t.join("/"):null)?n[e]||n[e+".js"]||n[e+"/index.js"]:null},a=function(e,t){return e?o(e.folder+"node_modules/"+t)||a(e.parent,t):null};return r(null,e)},decompress:function(e){this.exports||(this.exports=this.require("inflate.js"));try{return this.exports.inflate(e)}catch(e){}},hasUnityMarker:function(e){var t=10,n="UnityWeb Compressed Content (gzip)";if(t>e.length||31!=e[0]||139!=e[1])return!1;var r=e[3];if(4&r){if(t+2>e.length)return!1;if((t+=2+e[t]+(e[t+1]<<8))>e.length)return!1}if(8&r){for(;t<e.length&&e[t];)t++;if(t+1>e.length)return!1;t++}return 16&r&&String.fromCharCode.apply(null,e.subarray(t,t+n.length+1))==n+"\0"}}};function R(n){E(n);var e=u.cacheControl(u[n]),t=u.companyName&&u.productName?u.cachedFetch:u.fetchWithProgress,r=u[n],r=/file:\/\//.exec(r)?"same-origin":void 0;return t(u[n],{method:"GET",companyName:u.companyName,productName:u.productName,productVersion:u.productVersion,control:e,mode:r,onProgress:function(e){E(n,e)}}).then(function(e){return i=e.parsedBody,s=u[n],new Promise(function(e,t){try{for(var n in A){var r,o,a;if(A[n].hasUnityMarker(i))return s&&console.log('You can reduce startup time if you configure your web server to add "Content-Encoding: '+n+'" response header when serving "'+s+'" file.'),(r=A[n]).worker||(o=URL.createObjectURL(new Blob(["this.require = ",r.require.toString(),"; this.decompress = ",r.decompress.toString(),"; this.onmessage = ",function(e){e={id:e.data.id,decompressed:this.decompress(e.data.compressed)};postMessage(e,e.decompressed?[e.decompressed.buffer]:[])}.toString(),"; postMessage({ ready: true });"],{type:"application/javascript"})),r.worker=new Worker(o),r.worker.onmessage=function(e){e.data.ready?URL.revokeObjectURL(o):(this.callbacks[e.data.id](e.data.decompressed),delete this.callbacks[e.data.id])},r.worker.callbacks={},r.worker.nextCallbackId=0),a=r.worker.nextCallbackId++,r.worker.callbacks[a]=e,void r.worker.postMessage({id:a,compressed:i},[i.buffer])}e(i)}catch(e){t(e)}});var i,s}).catch(function(e){var t="Failed to download file "+u[n];"file:"==location.protocol?c(t+". Loading web pages via a file:// URL without a web server is not supported by this browser. Please use a local development web server to host Unity content, or use the Unity Build and Run option.","error"):console.error(t)})}function T(){Promise.all([R("frameworkUrl").then(function(e){var s=URL.createObjectURL(new Blob([e],{type:"application/javascript"}));return new Promise(function(a,e){var i=document.createElement("script");i.src=s,i.onload=function(){if("undefined"==typeof unityFramework||!unityFramework){var e,t=[["br","br"],["gz","gzip"]];for(e in t){var n,r=t[e];if(u.frameworkUrl.endsWith("."+r[0]))return n="Unable to parse "+u.frameworkUrl+"!","file:"==location.protocol?void c(n+" Loading pre-compressed (brotli or gzip) content via a file:// URL without a web server is not supported by this browser. Please use a local development web server to host compressed Unity content, or use the Unity Build and Run option.","error"):(n+=' This can happen if build compression was enabled but web server hosting the content was misconfigured to not serve the file with HTTP Response Header "Content-Encoding: '+r[1]+'" present. Check browser Console and Devtools Network tab to debug.',"br"==r[0]&&"http:"==location.protocol&&(r=-1!=["localhost","127.0.0.1"].indexOf(location.hostname)?"":"Migrate your server to use HTTPS.",n=/Firefox/.test(navigator.userAgent)?"Unable to parse "+u.frameworkUrl+'!<br>If using custom web server, verify that web server is sending .br files with HTTP Response Header "Content-Encoding: br". Brotli compression may not be supported in Firefox over HTTP connections. '+r+' See <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1670675">https://bugzilla.mozilla.org/show_bug.cgi?id=1670675</a> for more information.':"Unable to parse "+u.frameworkUrl+'!<br>If using custom web server, verify that web server is sending .br files with HTTP Response Header "Content-Encoding: br". Brotli compression may not be supported over HTTP connections. Migrate your server to use HTTPS.'),void c(n,"error"))}c("Unable to parse "+u.frameworkUrl+"! The file is corrupt, or compression was misconfigured? (check Content-Encoding HTTP Response Header on web server)","error")}var o=unityFramework;unityFramework=null,i.onload=null,URL.revokeObjectURL(s),a(o)},i.onerror=function(e){c("Unable to load file "+u.frameworkUrl+"! Check that the file exists on the remote server. (also check browser Console and Devtools Network tab to debug)","error")},document.body.appendChild(i),u.deinitializers.push(function(){document.body.removeChild(i)})})}),R("codeUrl")]).then(function(e){u.wasmBinary=e[1],e[0](u)});var e=R("dataUrl");u.preRun.push(function(){u.addRunDependency("dataUrl"),e.then(function(e){var t=new DataView(e.buffer,e.byteOffset,e.byteLength),n=0,r="UnityWebData1.0\0";if(!String.fromCharCode.apply(null,e.subarray(n,n+r.length))==r)throw"unknown data format";var o=t.getUint32(n+=r.length,!0);for(n+=4;n<o;){var a=t.getUint32(n,!0),i=(n+=4,t.getUint32(n,!0)),s=(n+=4,t.getUint32(n,!0)),l=(n+=4,String.fromCharCode.apply(null,e.subarray(n,n+s)));n+=s;for(var c=0,d=l.indexOf("/",c)+1;0<d;c=d,d=l.indexOf("/",c)+1)u.FS_createPath(l.substring(0,c),l.substring(c,d-1),!0,!0);u.FS_createDataFile(l,null,e.subarray(a,a+i),!0,!0,!0)}u.removeRunDependency("dataUrl")})})}return new Promise(function(e,t){var n;u.SystemInfo.hasWebGL?1==u.SystemInfo.hasWebGL?(n='Your browser does not support graphics API "WebGL 2" which is required for this content.',"Safari"==u.SystemInfo.browser&&parseInt(u.SystemInfo.browserVersion)<15&&(u.SystemInfo.mobile||1<navigator.maxTouchPoints?n+="\nUpgrade to iOS 15 or later.":n+="\nUpgrade to Safari 15 or later."),t(n)):u.SystemInfo.hasWasm?(u.startupErrorHandler=t,l(0),u.postRun.push(function(){l(1),delete u.startupErrorHandler,e(x)}),T()):t("Your browser does not support WebAssembly."):t("Your browser does not support WebGL.")})}
 </script>
 <script>
 (function () {
   'use strict';
 
-  var REPO = 'hothost59/pvz-webgl';
-  var VERSION = 'v1';
+  var REPO = 'hothost59/pvzrh-webgl';
+  var REF = 'main';
   var CHUNK = 15000000;
-  var DATA = { name: 'devbuild1.data', size: 571331000, chunk: CHUNK, parts: 39, type: 'application/octet-stream' };
-  var WASM = { name: 'devbuild1.wasm', size: 37970610, chunk: CHUNK, parts: 3, type: 'application/wasm' };
-  var FRAMEWORK = { name: 'devbuild1.framework.js', size: 453682, chunk: 453682, parts: 1, type: 'application/javascript' };
+  var UNITY_GZ_FALLBACK = true;
+  var WORKERS = 5;
+
+  // Unity's Gzip build output (*.unityweb = gzip stream + UnityWeb marker) is
+  // split into CHUNK-byte parts: <name>.unityweb.partNN. The chunks are
+  // reassembled into the gzip Blob, decompressed with the browser's native
+  // DecompressionStream('gzip'), and handed to Unity as the raw files:
+  //   build1.data.unityweb -> build1.data, build1.wasm.unityweb -> build1.wasm,
+  //   build1.framework.js.unityweb -> build1.framework.js
+  var DATA = { key: 'data', name: 'build1.data.unityweb', outName: 'build1.data', size: 503558353, rawSize: 580793602, parts: 34, type: 'application/octet-stream' };
+  var WASM = { key: 'wasm', name: 'build1.wasm.unityweb', outName: 'build1.wasm', size: 10320911, rawSize: 33232692, parts: 1, type: 'application/wasm' };
+  var FRAMEWORK = { key: 'framework', name: 'build1.framework.js.unityweb', outName: 'build1.framework.js', size: 86861, rawSize: 440528, parts: 1, type: 'application/javascript' };
+  var SPECS = [DATA, WASM, FRAMEWORK];
 
   var params = new URLSearchParams(location.search);
   var mode = params.get('cdn');
   var bases = mode === 'local'
     ? ['./Build/']
     : mode === 'raw'
-      ? ['https://raw.githubusercontent.com/' + REPO + '/' + VERSION + '/Build/']
+      ? ['https://raw.githubusercontent.com/' + REPO + '/' + REF + '/Build/']
       : [
-          'https://cdn.jsdelivr.net/gh/' + REPO + '@' + VERSION + '/Build/',
-          'https://raw.githubusercontent.com/' + REPO + '/' + VERSION + '/Build/'
+          'https://cdn.jsdelivr.net/gh/' + REPO + '@' + REF + '/Build/',
+          'https://raw.githubusercontent.com/' + REPO + '/' + REF + '/Build/'
         ];
 
   var $ = function (id) { return document.getElementById(id); };
-  var boot = $('boot'), prog = $('prog'), bar = $('bar'), statusEl = $('status'),
-      detailEl = $('detail'), play = $('play'), note = $('note'), errorBox = $('error'),
-      errorMsg = $('error-msg'), retry = $('retry'), warn = $('warn'), fs = $('fs'),
-      canvas = $('unity-canvas');
+  var term = $('term'), logEl = $('log'), prog = $('prog'), phaseEl = $('p-phase'), pctEl = $('p-pct'),
+      pBar = $('p-bar'), detailEl = $('detail'), assetsEl = $('p-assets'), promptEl = $('prompt'),
+      play = $('play'), note = $('note'), errorBox = $('error'), errorHint = $('error-hint'),
+      retry = $('retry'), warn = $('warn'), fs = $('fs'), canvas = $('unity-canvas'),
+      footLeft = $('foot-left'), footClock = $('foot-clock');
 
-  var totalBytes = DATA.size + WASM.size + FRAMEWORK.size;
+  var downloadTotal = DATA.size + WASM.size + FRAMEWORK.size;
+  var rawTotal = DATA.rawSize + WASM.rawSize + FRAMEWORK.rawSize;
+  var totalParts = DATA.parts + WASM.parts + FRAMEWORK.parts;
+  var phase = 'idle';
+  var running = false;
   var partProgress = new Map();
+  var rawCounts = { framework: 0, wasm: 0, data: 0 };
+  var bootProgress = 0;
   var lastPaint = 0;
+  var runT0 = 0;
+  var clockTimer = null;
+
+  var sourceLabel = mode === 'local'
+    ? './Build/  (cdn=local)'
+    : mode === 'raw'
+      ? 'raw.githubusercontent.com/' + REPO + '/' + REF + '  (cdn=raw)'
+      : 'cdn.jsdelivr.net/gh/' + REPO + '@' + REF + '  (fallback: raw.github)';
+
+  footLeft.textContent = mode === 'local'
+    ? 'src: ./Build/'
+    : mode === 'raw'
+      ? 'src: raw.githubusercontent.com'
+      : 'src: jsdelivr \u2192 raw.github';
+  footClock.textContent = totalParts + ' chunks \u00b7 gzip';
+
+  // Per-asset progress rows inside the terminal progress block.
+  var assetRows = {};
+  SPECS.forEach(function (spec) {
+    var row = document.createElement('div');
+    row.className = 'arow';
+    var label = document.createElement('span');
+    label.className = 'alabel';
+    label.textContent = spec.outName;
+    var barEl = document.createElement('span');
+    barEl.className = 'abar';
+    var valEl = document.createElement('span');
+    valEl.className = 'aval';
+    row.appendChild(label);
+    row.appendChild(barEl);
+    row.appendChild(valEl);
+    assetsEl.appendChild(row);
+    assetRows[spec.key] = { bar: barEl, val: valEl };
+  });
 
   function fmt(n) {
     var mb = n / 1e6;
     return mb >= 1000 ? (mb / 1000).toFixed(2) + ' GB' : mb.toFixed(1) + ' MB';
   }
   function partKey(spec, i) { return spec.name + '#' + i; }
-  function partSize(spec, i) { return Math.min(spec.chunk, spec.size - i * spec.chunk); }
+  function partSize(spec, i) { return Math.min(CHUNK, spec.size - i * CHUNK); }
+  function partFile(spec, i) { return spec.name + '.part' + String(i).padStart(2, '0'); }
+
+  var EIGHTHS = ['', '\u258f', '\u258e', '\u258d', '\u258c', '\u258b', '\u258a', '\u2589'];
+  function barText(p, cells) {
+    p = Math.max(0, Math.min(1, p || 0));
+    var filled = p * cells;
+    var full = Math.floor(filled);
+    var partial = Math.floor((filled - full) * 8);
+    var s = '';
+    for (var i = 0; i < full && i < cells; i++) s += '\u2588';
+    if (full < cells && partial > 0) { s += EIGHTHS[partial]; full++; }
+    for (var j = full; j < cells; j++) s += '\u2591';
+    return s;
+  }
+
+  function log(tag, text, cls) {
+    var line = document.createElement('div');
+    line.className = 'line' + (cls ? ' ' + cls : '');
+    var t = document.createElement('span');
+    t.className = 'tag';
+    t.textContent = tag;
+    line.appendChild(t);
+    line.appendChild(document.createTextNode(text));
+    logEl.appendChild(line);
+    while (logEl.children.length > 6) logEl.removeChild(logEl.firstChild);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function sumSpec(spec) {
+    var s = 0;
+    for (var i = 0; i < spec.parts; i++) s += partProgress.get(partKey(spec, i)) || 0;
+    return s;
+  }
 
   function paint(force) {
     var now = performance.now();
     if (!force && now - lastPaint < 80) return;
     lastPaint = now;
+
+    if (phase === 'boot') {
+      var bp = Math.max(0, Math.min(1, bootProgress));
+      phaseEl.textContent = 'unity';
+      pctEl.textContent = Math.floor(bp * 100) + '%';
+      pBar.textContent = '[' + barText(bp, 34) + ']';
+      detailEl.textContent = 'Initializing runtime\u2026 ' + (bp * 100).toFixed(0) + '%';
+      return;
+    }
+
+    var isDecompress = phase === 'decompress';
     var got = 0;
-    partProgress.forEach(function (v) { got += v; });
-    var p = Math.min(1, got / totalBytes);
-    bar.style.width = (p * 100).toFixed(2) + '%';
-    detailEl.textContent = fmt(got) + ' / ' + fmt(totalBytes) + ' \u00b7 ' + Math.floor(p * 100) + '%';
+    if (isDecompress) {
+      got = rawCounts.data + rawCounts.wasm + rawCounts.framework;
+    } else {
+      partProgress.forEach(function (v) { got += v; });
+    }
+    var total = isDecompress ? rawTotal : downloadTotal;
+    var p = Math.min(1, got / total);
+
+    phaseEl.textContent = isDecompress ? 'gunzip' : 'download';
+    pctEl.textContent = Math.floor(p * 100) + '%';
+    pBar.textContent = '[' + barText(p, 34) + ']';
+
+    if (isDecompress) {
+      detailEl.textContent = fmt(got) + ' / ' + fmt(total) + '  \u00b7  unpacking to raw game data';
+    } else {
+      var secs = Math.max(0.05, (now - runT0) / 1000);
+      var speed = got / secs / 1e6;
+      detailEl.textContent = fmt(got) + ' / ' + fmt(total) + '  \u00b7  ' + speed.toFixed(1) + ' MB/s';
+    }
+
+    SPECS.forEach(function (spec) {
+      var g, size;
+      if (isDecompress) {
+        g = rawCounts[spec.key];
+        size = spec.rawSize;
+      } else {
+        g = sumSpec(spec);
+        size = spec.size;
+      }
+      var ap = Math.min(1, g / size);
+      assetRows[spec.key].bar.textContent = '[' + barText(ap, 16) + ']';
+      assetRows[spec.key].val.textContent = Math.floor(ap * 100) + '%';
+    });
+  }
+
+  function startClock() {
+    runT0 = performance.now();
+    if (clockTimer) clearInterval(clockTimer);
+    footClock.textContent = 't+0.0s';
+    clockTimer = setInterval(function () {
+      footClock.textContent = 't+' + ((performance.now() - runT0) / 1000).toFixed(1) + 's';
+    }, 100);
+  }
+  function stopClock() {
+    if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
+    var secs = (performance.now() - runT0) / 1000;
+    footClock.textContent = 'done \u00b7 ' + secs.toFixed(1) + 's';
+    return secs;
   }
 
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
   async function fetchPart(spec, i) {
     var expected = partSize(spec, i);
-    var fileName = spec.parts === 1 ? spec.name : spec.name + '.part' + String(i).padStart(2, '0');
+    var fileName = partFile(spec, i);
     var k = partKey(spec, i);
     var lastErr = null;
     partProgress.set(k, 0);
@@ -239,7 +496,7 @@ function createUnityInstance(t,n,c){function d(e,t){if(!d.aborted&&n.showBanner)
             var ab = await res.arrayBuffer();
             partProgress.set(k, ab.byteLength);
             paint(true);
-            blob = new Blob([ab], { type: spec.type });
+            blob = new Blob([ab], { type: 'application/octet-stream' });
           } else {
             var reader = res.body.getReader();
             var chunks = [];
@@ -256,7 +513,7 @@ function createUnityInstance(t,n,c){function d(e,t){if(!d.aborted&&n.showBanner)
                 paint(false);
               }
             }
-            blob = new Blob(chunks, { type: spec.type });
+            blob = new Blob(chunks, { type: 'application/octet-stream' });
           }
 
           if (blob.size !== expected) throw new Error('size mismatch (' + blob.size + ' != ' + expected + ')');
@@ -299,27 +556,59 @@ function createUnityInstance(t,n,c){function d(e,t){if(!d.aborted&&n.showBanner)
     }
 
     var workers = [];
-    for (var i = 0; i < Math.min(5, queue.length); i++) workers.push(worker());
+    for (var i = 0; i < Math.min(WORKERS, queue.length); i++) workers.push(worker());
     await Promise.all(workers);
     if (failure) throw failure;
 
-    var fwBlob = new Blob([results.get(partKey(FRAMEWORK, 0))], { type: FRAMEWORK.type });
-    var wasmBlobs = [];
-    for (var j = 0; j < WASM.parts; j++) wasmBlobs.push(results.get(partKey(WASM, j)));
-    var dataBlobs = [];
-    for (var k = 0; k < DATA.parts; k++) dataBlobs.push(results.get(partKey(DATA, k)));
-    var wasmBlob = new Blob(wasmBlobs, { type: WASM.type });
-    var dataBlob = new Blob(dataBlobs, { type: DATA.type });
+    function join(spec) {
+      if (spec.parts === 1) return results.get(partKey(spec, 0));
+      var parts = [];
+      for (var j = 0; j < spec.parts; j++) parts.push(results.get(partKey(spec, j)));
+      var blob = new Blob(parts, { type: 'application/octet-stream' });
+      if (blob.size !== spec.size) throw new Error(spec.name + ' size mismatch');
+      return blob;
+    }
+    var out = { framework: join(FRAMEWORK), wasm: join(WASM), data: join(DATA) };
+    results = null;
+    return out;
+  }
 
-    if (fwBlob.size !== FRAMEWORK.size) throw new Error('Framework size mismatch');
-    if (wasmBlob.size !== WASM.size) throw new Error('WebAssembly size mismatch');
-    if (dataBlob.size !== DATA.size) throw new Error('Game data size mismatch');
+  function canDecompressGzip() {
+    if (typeof DecompressionStream === 'undefined' || typeof TransformStream === 'undefined') return false;
+    try { new DecompressionStream('gzip'); return true; } catch (e) { return false; }
+  }
 
-    return {
-      frameworkUrl: URL.createObjectURL(fwBlob),
-      codeUrl: URL.createObjectURL(wasmBlob),
-      dataUrl: URL.createObjectURL(dataBlob)
-    };
+  function decompressAll(compressed) {
+    function decompressOne(blob, spec) {
+      var key = spec.key;
+      var counted = new TransformStream({
+        transform: function (chunk, controller) {
+          rawCounts[key] += chunk.byteLength;
+          paint(false);
+          controller.enqueue(chunk);
+        }
+      });
+      var stream = blob.stream()
+        .pipeThrough(new DecompressionStream('gzip'))
+        .pipeThrough(counted);
+      return new Response(stream, { headers: { 'Content-Type': spec.type } }).blob().then(function (out) {
+        if (out.size !== spec.rawSize) {
+          throw new Error('Decompressed ' + spec.outName + ' size mismatch (' + out.size + ' != ' + spec.rawSize + ')');
+        }
+        rawCounts[key] = spec.rawSize;
+        log('[ ok ]', 'gunzip ' + spec.name + ' \u2192 ' + spec.outName + ' (' + fmt(spec.rawSize) + ')', 'ok');
+        paint(true);
+        return out;
+      });
+    }
+
+    return Promise.all([
+      decompressOne(compressed.framework, FRAMEWORK),
+      decompressOne(compressed.wasm, WASM),
+      decompressOne(compressed.data, DATA)
+    ]).then(function (out) {
+      return { framework: out[0], wasm: out[1], data: out[2] };
+    });
   }
 
   function showBanner(msg, type) {
@@ -338,32 +627,77 @@ function createUnityInstance(t,n,c){function d(e,t){if(!d.aborted&&n.showBanner)
 
   function fail(e) {
     console.error(e);
+    running = false;
+    if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
+    var msg = String((e && e.message) || e);
     prog.hidden = true;
+    log('[fail]', msg, 'fail');
+    errorHint.textContent = /webgl/i.test(msg)
+      ? 'WebGL 2 is unavailable in this browser. Enable hardware acceleration or try another browser.'
+      : /decompress|gzip/i.test(msg)
+        ? 'Native gzip decompression is unavailable here. Update Chrome, Edge, Firefox, or Safari, then retry.'
+        : 'The CDN or your connection may be having trouble. Check your internet and retry.';
     errorBox.hidden = false;
-    errorMsg.textContent = String((e && e.message) || e);
-    var hint = document.createElement('span');
-    hint.className = 'hint';
-    hint.textContent = 'The CDN or your connection may be having trouble. Check your internet and retry.';
-    errorMsg.appendChild(hint);
     retry.hidden = false;
+    retry.focus();
+    footClock.textContent = 'failed';
   }
 
   function start() {
+    if (running) return;
+    running = true;
     play.disabled = true;
-    play.hidden = true;
+    promptEl.hidden = true;
     note.hidden = true;
     errorBox.hidden = true;
-    retry.hidden = true;
     prog.hidden = false;
-    statusEl.textContent = 'Downloading game data\u2026';
+    phase = 'download';
+    startClock();
+
+    log('$', './play', 'cmd');
+    log('[info]', 'source  ' + sourceLabel, 'info');
+    log('[info]', 'plan    ' + totalParts + ' chunks \u00b7 ' + fmt(downloadTotal) + ' gzip \u2192 ' + fmt(rawTotal) + ' raw \u00b7 ' + WORKERS + ' workers', 'info');
     paint(true);
 
     var urls;
-    downloadAll().then(function (u) {
-      urls = u;
-      statusEl.textContent = 'Starting game\u2026';
-      detailEl.textContent = 'Loading engine and assets. The first launch can take a minute.';
-      bar.style.width = '100%';
+    var compressed;
+    downloadAll().then(function (c) {
+      compressed = c;
+      log('[ ok ]', 'downloaded ' + totalParts + ' chunks \u00b7 ' + fmt(downloadTotal), 'ok');
+      if (canDecompressGzip()) {
+        phase = 'decompress';
+        paint(true);
+        return decompressAll(compressed).then(function (raw) {
+          compressed = null;
+          return raw;
+        });
+      }
+      // No native gzip support: hand the UnityWeb .unityweb blobs straight to
+      // Unity's loader, which detects the UnityWeb gzip marker and unpacks
+      // them with its built-in decoder.
+      if (!UNITY_GZ_FALLBACK) {
+        throw new Error('This browser cannot decompress the gzip-packed game data. Please update to a recent version of Chrome, Edge, Firefox, or Safari.');
+      }
+      log('[warn]', 'native gzip unavailable; letting the Unity loader unpack the .unityweb files', 'warn');
+      rawCounts.framework = FRAMEWORK.rawSize;
+      rawCounts.wasm = WASM.rawSize;
+      rawCounts.data = DATA.rawSize;
+      paint(true);
+      return compressed;
+    }).then(function (raw) {
+      compressed = null;
+      phase = 'boot';
+      bootProgress = 0;
+      assetsEl.hidden = true;
+      paint(true);
+      log('[ ok ]', 'launching unity runtime \u2026', 'ok');
+
+      urls = {
+        frameworkUrl: URL.createObjectURL(raw.framework),
+        codeUrl: URL.createObjectURL(raw.wasm),
+        dataUrl: URL.createObjectURL(raw.data)
+      };
+      raw = null;
 
       var config = {
         dataUrl: urls.dataUrl,
@@ -382,27 +716,31 @@ function createUnityInstance(t,n,c){function d(e,t){if(!d.aborted&&n.showBanner)
       }
 
       return createUnityInstance(canvas, config, function (progress) {
-        detailEl.textContent = 'Initializing\u2026 ' + (Math.max(0, Math.min(1, progress)) * 100).toFixed(0) + '%';
+        bootProgress = Math.max(0, Math.min(1, progress));
+        paint(false);
       });
     }).then(function (instance) {
-      statusEl.textContent = 'Ready';
-      detailEl.textContent = '';
-      boot.classList.add('hidden');
+      bootProgress = 1;
+      paint(true);
+      var totalSecs = stopClock();
+      log('[ ok ]', 'ready \u2014 booted in ' + totalSecs.toFixed(1) + 's', 'ok');
       fs.hidden = false;
       fs.addEventListener('click', function () { instance.SetFullscreen(1); });
-      canvas.focus();
       setTimeout(function () {
+        term.classList.add('hidden');
+        canvas.focus();
         try {
           URL.revokeObjectURL(urls.dataUrl);
           URL.revokeObjectURL(urls.codeUrl);
           URL.revokeObjectURL(urls.frameworkUrl);
         } catch (e) { /* ignore */ }
-      }, 8000);
+      }, 700);
     }).catch(fail);
   }
 
   play.addEventListener('click', start);
   retry.addEventListener('click', function () { location.reload(); });
+  play.focus({ preventScroll: true });
 })();
 </script>
 </body>
