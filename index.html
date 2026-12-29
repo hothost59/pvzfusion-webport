@@ -116,7 +116,9 @@ body{
 .aval{text-align:right;font-variant-numeric:tabular-nums;color:var(--green-dim)}
 
 .error{flex:0 0 auto;margin-top:.35em}
-.error .hint{color:var(--green-dim);font-size:.9em;line-height:1.55;margin-bottom:.2em}
+.error .etitle{color:var(--red);font-weight:700;letter-spacing:.02em;margin-bottom:.3em;text-shadow:0 0 8px rgba(255,122,104,.35)}
+.error .detail{color:var(--green-hi);font-size:.86em;line-height:1.5;margin-bottom:.3em;word-break:break-word;white-space:pre-wrap}
+.error .hint{color:var(--green-dim);font-size:.9em;line-height:1.55;margin-bottom:.2em;white-space:pre-wrap}
 
 /* ---- in-game overlays ---- */
 #fs{
@@ -181,7 +183,9 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
           <div class="assets" id="p-assets" aria-hidden="true"></div>
         </div>
 
-        <div class="error" id="error" hidden>
+        <div class="error" id="error" role="alert" hidden>
+          <div class="etitle" id="error-title"></div>
+          <div class="detail" id="error-detail"></div>
           <div class="hint" id="error-hint"></div>
           <button id="retry" type="button">Retry</button>
         </div>
@@ -231,6 +235,7 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
   var home = $('home'), startBtn = $('start'), loadEl = $('load'), logEl = $('log'), prog = $('prog'),
       phaseEl = $('p-phase'), elapsedEl = $('p-elapsed'), pctEl = $('p-pct'), pBar = $('p-bar'), detailEl = $('detail'),
       assetsEl = $('p-assets'), errorBox = $('error'), errorHint = $('error-hint'),
+      errorTitle = $('error-title'), errorDetail = $('error-detail'),
       retry = $('retry'), warn = $('warn'), fs = $('fs'), canvas = $('unity-canvas');
 
   var downloadTotal = DATA.size + WASM.size + FRAMEWORK.size;
@@ -372,6 +377,12 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
 
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
+  function mkErr(kind, message) {
+    var e = new Error(message);
+    e.kind = kind;
+    return e;
+  }
+
   async function fetchPart(spec, i) {
     var expected = partSize(spec, i);
     var fileName = partFile(spec, i);
@@ -391,7 +402,7 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
           arm(45000);
           var res = await fetch(bases[b] + fileName, { cache: 'force-cache', signal: controller.signal });
           clearTimeout(stallTimer);
-          if (!res.ok) throw new Error('HTTP ' + res.status + ' ' + res.statusText);
+          if (!res.ok) throw new Error('server returned HTTP ' + res.status + (res.statusText ? ' ' + res.statusText : ''));
 
           var blob;
           partProgress.set(k, 0);
@@ -419,7 +430,7 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
             blob = new Blob(chunks, { type: 'application/octet-stream' });
           }
 
-          if (blob.size !== expected) throw new Error('size mismatch (' + blob.size + ' != ' + expected + ')');
+          if (blob.size !== expected) throw mkErr('incomplete', 'only received ' + blob.size + ' of ' + expected + ' bytes');
           partProgress.set(k, expected);
           paint(true);
           return blob;
@@ -432,7 +443,14 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
       }
       await sleep(400 * (attemptNo + 1));
     }
-    throw new Error('Could not download ' + fileName + (lastErr ? ' (' + (lastErr.message || lastErr) + ')' : ''));
+    var reason = 'unknown error';
+    if (lastErr) {
+      reason = lastErr.name === 'AbortError'
+        ? 'the connection stalled (no data for 45 seconds)'
+        : (lastErr.message || String(lastErr));
+    }
+    var kind = lastErr && lastErr.kind === 'incomplete' ? 'incomplete' : 'download';
+    throw mkErr(kind, 'Could not download ' + fileName + ': ' + reason);
   }
 
   async function downloadAll() {
@@ -473,7 +491,9 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
       var parts = [];
       for (var j = 0; j < spec.parts; j++) parts.push(results.get(partKey(spec, j)));
       var blob = new Blob(parts, { type: type });
-      if (blob.size !== spec.size) throw new Error(spec.name + ' size mismatch');
+      if (blob.size !== spec.size) {
+        throw mkErr('incomplete', spec.outName + ' is incomplete after joining its chunks: got ' + blob.size + ' of ' + spec.size + ' bytes');
+      }
       return blob;
     }
     var out = { framework: join(FRAMEWORK), wasm: join(WASM), data: join(DATA) };
@@ -502,7 +522,7 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
         .pipeThrough(counted);
       return new Response(stream, { headers: { 'Content-Type': spec.type } }).blob().then(function (out) {
         if (out.size !== spec.rawSize) {
-          throw new Error('Decompressed ' + spec.outName + ' size mismatch (' + out.size + ' != ' + spec.rawSize + ')');
+          throw mkErr('decompress', 'Unpacked ' + spec.outName + ' has the wrong size: got ' + out.size + ' bytes, expected ' + spec.rawSize + ' bytes.');
         }
         rawCounts[key] = spec.rawSize;
         log('[ ok ]', 'gunzip ' + spec.name + ' \u2192 ' + spec.outName + ' (' + fmt(spec.rawSize) + ')', 'ok');
@@ -534,18 +554,54 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
     }
   }
 
+  function describeError(e) {
+    var msg = String((e && e.message) || e || 'Unknown error');
+    var kind = (e && e.kind) || (/webgl/i.test(msg) ? 'webgl'
+      : /decompress|gzip/i.test(msg) ? 'decompress'
+      : /out of memory|could not allocate memory/i.test(msg) ? 'memory'
+      : /webassembly|wasm/i.test(msg) ? 'wasm'
+      : /loader/i.test(msg) ? 'loader'
+      : /failed to download|download/i.test(msg) ? 'download'
+      : 'startup');
+    switch (kind) {
+      case 'download':
+        return { title: 'Download failed', detail: msg,
+          hint: 'Check your internet connection, then press Retry. If it keeps failing, wait a moment and try again.' };
+      case 'incomplete':
+        return { title: 'Download incomplete', detail: msg,
+          hint: 'The file did not arrive completely. Press Retry to download it again.' };
+      case 'decompress':
+        return { title: "Couldn't unpack the game data", detail: msg,
+          hint: "This browser can't decompress gzip-packed game files. Update to a recent version of Chrome, Edge, Firefox or Safari, then press Retry." };
+      case 'loader':
+        return { title: "Couldn't start the Unity loader", detail: msg,
+          hint: "The game's loader script failed to run. Press Retry; if it keeps happening, try another browser." };
+      case 'webgl':
+        return { title: 'WebGL 2 is not available', detail: msg,
+          hint: 'The game needs WebGL 2 with hardware acceleration. Enable hardware acceleration in your browser settings, update your graphics drivers, or try another browser.' };
+      case 'wasm':
+        return { title: "Couldn't compile the game engine", detail: msg,
+          hint: "Your browser failed to compile the game's WebAssembly code. Update your browser or try another one, then press Retry." };
+      case 'memory':
+        return { title: 'Out of memory', detail: msg,
+          hint: 'This device ran out of memory while starting the game. Close other tabs or apps, then press Retry.' };
+      default:
+        return { title: 'The game failed to start', detail: msg,
+          hint: 'Press Retry to try again. If it keeps failing, reload the page or try another browser.' };
+    }
+  }
+
   function fail(e) {
     console.error(e);
     running = false;
     if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
     var msg = String((e && e.message) || e);
+    var info = describeError(e);
     prog.hidden = true;
     log('[fail]', msg, 'fail');
-    errorHint.textContent = /webgl/i.test(msg)
-      ? 'WebGL 2 is unavailable in this browser. Enable hardware acceleration or try another browser.'
-      : /decompress|gzip/i.test(msg)
-        ? 'Native gzip decompression is unavailable here. Update Chrome, Edge, Firefox, or Safari, then retry.'
-        : 'Your connection may be having trouble. Check your internet and retry.';
+    errorTitle.textContent = info.title;
+    errorDetail.textContent = info.detail;
+    errorHint.textContent = info.hint;
     errorBox.hidden = false;
     retry.hidden = false;
     retry.focus();
@@ -591,7 +647,7 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
       // Unity's loader, which detects the UnityWeb gzip marker and unpacks
       // them with its built-in decoder.
       if (!UNITY_GZ_FALLBACK) {
-        throw new Error('This browser cannot decompress the gzip-packed game data. Please update to a recent version of Chrome, Edge, Firefox, or Safari.');
+        throw mkErr('decompress', "This browser can't decompress the gzip-packed game data (gzip decompression is unavailable).");
       }
       log('[warn]', 'native gzip unavailable; letting the Unity loader unpack the .unityweb files', 'warn');
       rawCounts.framework = FRAMEWORK.rawSize;
@@ -613,7 +669,7 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
         try {
           (0, eval)(raw.loaderText);
         } catch (e) {
-          throw new Error('Unity loader failed to start: ' + ((e && e.message) || e));
+          throw mkErr('loader', 'The Unity loader script failed to run: ' + ((e && e.message) || e));
         }
       }
       raw.loaderText = null;
