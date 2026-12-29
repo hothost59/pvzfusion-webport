@@ -235,7 +235,7 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
 
   var downloadTotal = DATA.size + WASM.size + FRAMEWORK.size;
   var rawTotal = DATA.rawSize + WASM.rawSize + FRAMEWORK.rawSize;
-  var totalParts = DATA.parts + WASM.parts + FRAMEWORK.parts;
+  var totalParts = LOADER.parts + DATA.parts + WASM.parts + FRAMEWORK.parts;
   var phase = 'idle';
   var running = false;
   var partProgress = new Map();
@@ -244,12 +244,6 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
   var lastPaint = 0;
   var runT0 = 0;
   var clockTimer = null;
-
-  var sourceLabel = mode === 'local'
-    ? './Build/  (cdn=local)'
-    : mode === 'raw'
-      ? 'raw.githubusercontent.com/' + REPO + '/' + REF + '  (cdn=raw)'
-      : 'cdn.jsdelivr.net/gh/' + REPO + '@' + REF + '  (fallback: raw.github)';
 
   // Per-asset progress rows inside the loading readout.
   var assetRows = {};
@@ -551,7 +545,7 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
       ? 'WebGL 2 is unavailable in this browser. Enable hardware acceleration or try another browser.'
       : /decompress|gzip/i.test(msg)
         ? 'Native gzip decompression is unavailable here. Update Chrome, Edge, Firefox, or Safari, then retry.'
-        : 'The CDN or your connection may be having trouble. Check your internet and retry.';
+        : 'Your connection may be having trouble. Check your internet and retry.';
     errorBox.hidden = false;
     retry.hidden = false;
     retry.focus();
@@ -570,10 +564,9 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
     startClock();
 
     log('$', './play', 'cmd');
-    log('[info]', 'source  ' + sourceLabel, 'info');
     log('[info]', GZIP
-      ? 'plan    ' + totalParts + ' chunks \u00b7 ' + fmt(downloadTotal) + ' gzip \u2192 ' + fmt(rawTotal) + ' raw \u00b7 ' + WORKERS + ' workers'
-      : 'plan    ' + totalParts + ' chunks \u00b7 ' + fmt(downloadTotal) + ' uncompressed \u00b7 ' + WORKERS + ' workers', 'info');
+      ? 'plan    ' + totalParts + ' chunks \u00b7 ' + fmt(downloadTotal) + ' gzip \u2192 ' + fmt(rawTotal) + ' raw'
+      : 'plan    ' + totalParts + ' chunks \u00b7 ' + fmt(downloadTotal) + ' uncompressed', 'info');
     paint(true);
 
     var urls;
