@@ -4,11 +4,11 @@ A webport of Plants vs Zombies Fusion (RH). Not translated, still in chinese. sa
 
 A single-file web player for the recovered **Plants vs. Zombies RH** Unity WebGL build.
 
-Download **[index.html](https://raw.githubusercontent.com/hothost59/pvzrh-webgl/main/index.html)** and open it in a browser, or use the copy in this repository. Click the glowing **`./play`** button on the terminal boot screen; the game assets in `Build/` are streamed in 15 MB chunks and handed straight to Unity.
+Download **[index.html](https://raw.githubusercontent.com/hothost59/pvzrh-webgl/main/index.html)** and open it in a browser, or use the copy in this repository. The start screen is just ASCII art and a **Start Game** button; clicking it switches to a terminal-style loading screen while the game assets in `Build/` are streamed in 15 MB chunks and handed straight to Unity.
 
 ## How it works
 
-- `index.html` is fully self-contained: CRT-terminal boot UI, styles, favicon, and the Unity loader are inlined.
+- `index.html` is fully self-contained: start screen, terminal loading UI, styles, favicon, and the Unity loader are inlined.
 - The Unity build is **uncompressed** (Unity Compression Format: Disabled) and split so every file stays under jsDelivr's 20 MB per-file limit:
   - `build1.data.part00` … `part39` (593,679,751 bytes total)
   - `build1.wasm.part00` … `part02` (33,233,094 bytes total)
