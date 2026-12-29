@@ -8,13 +8,13 @@ Download **[index.html](https://raw.githubusercontent.com/hothost59/pvzrh-webgl/
 
 ## How it works
 
-- `index.html` is fully self-contained: start screen, loading readout, styles, favicon, and the Unity loader are inlined.
+- `index.html` is fully self-contained: start screen, loading readout, styles and favicon are inlined. The Unity loader is fetched as a chunk like the rest of the build.
 - The Unity build is **uncompressed** (Unity Compression Format: Disabled) and split so every file stays under jsDelivr's 20 MB per-file limit:
   - `build1.data.part00` … `part39` (593,679,751 bytes total)
   - `build1.wasm.part00` … `part02` (33,233,094 bytes total)
   - `build1.framework.js.part00` (440,528 bytes)
-  - `build1.loader.js` (inlined into `index.html`, not fetched)
-- At runtime the player fetches the chunks (5 parallel workers), joins them into typed `Blob`s (`application/octet-stream`, `application/wasm`, `application/javascript`), and passes them to Unity as `Blob` URLs for `dataUrl` / `codeUrl` / `frameworkUrl`. No decompression step is needed.
+  - `build1.loader.js.part00` (22,267 bytes)
+- At runtime the player fetches the chunks (5 parallel workers), evaluates the loader, joins the rest into typed `Blob`s (`application/octet-stream`, `application/wasm`, `application/javascript`), and passes them to Unity as `Blob` URLs for `dataUrl` / `codeUrl` / `frameworkUrl`. No decompression step is needed.
 - Assets are fetched from **jsDelivr** (`cdn.jsdelivr.net/gh/hothost59/pvzrh-webgl@main/...`) with automatic fallback to **raw.githubusercontent.com**. No tags or releases are used; `@main` is canonical.
 
 The first launch downloads ~627 MB. jsDelivr caches `@main` files for about a week, so repeat visits are much faster.
@@ -36,6 +36,7 @@ The chunks are exact byte-for-byte splits of the Unity uncompressed output (15,0
 cat Build/build1.data.part* > build1.data
 cat Build/build1.wasm.part* > build1.wasm
 cat Build/build1.framework.js.part* > build1.framework.js
+cat Build/build1.loader.js.part* > build1.loader.js
 ```
 
 ## Notes
