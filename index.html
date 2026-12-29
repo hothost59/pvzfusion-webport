@@ -35,17 +35,28 @@ body{
 }
 #unity-canvas{display:block;width:100%;height:100%;background:#000;outline:none}
 
-/* ---- minimal start screen: centered ASCII banner + Start Game button ---- */
-#intro{
+/* ---- single minimal screen: ASCII banner, Start button, loading under it ---- */
+#home{
   position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:clamp(18px,4.6vh,50px);
-  padding:4vh 4vw;text-align:center;
+  align-items:center;padding:3vh 5vw;text-align:center;
+  overflow-y:auto;scrollbar-width:none;
+  transition:opacity .55s ease;
 }
+#home::-webkit-scrollbar{display:none}
+#home.hidden{opacity:0;pointer-events:none}
+#home-inner{
+  margin:auto;display:flex;flex-direction:column;align-items:center;
+  gap:clamp(16px,4.2vh,46px);width:100%;
+  transition:gap .35s ease;
+}
+#home.running #home-inner{gap:clamp(10px,2.2vh,22px)}
 .intro-banner{
   display:flex;align-items:flex-start;justify-content:center;gap:2.2em;
-  font-weight:700;line-height:1.03;user-select:none;
+  font-weight:700;line-height:1.03;user-select:none;flex:0 0 auto;
   font-size:clamp(7px,min(3.1vw,5.5vh),54px);
+  transition:font-size .35s ease;
 }
+#home.running .intro-banner{font-size:clamp(6px,min(1.55vw,2.7vh),24px)}
 .intro-banner pre{margin:0;font:inherit;font-size:1em}
 .intro-banner .pvz{color:var(--green);text-shadow:0 0 10px rgba(125,255,110,.5),0 0 30px rgba(125,255,110,.22)}
 .intro-banner .rh{color:var(--amber);text-shadow:0 0 10px rgba(255,209,102,.42),0 0 30px rgba(255,209,102,.18)}
@@ -56,7 +67,7 @@ body{
   transition:filter .12s ease,box-shadow .12s ease,transform .08s ease;
 }
 #start{
-  padding:.72em 1.55em;font-size:clamp(13px,min(1.75vw,3vh),22px);
+  padding:.72em 1.55em;font-size:clamp(13px,min(1.6vw,2.8vh),21px);
   letter-spacing:.14em;text-transform:uppercase;
 }
 #retry{
@@ -69,46 +80,16 @@ body{
 }
 #start:active,#retry:active{transform:translateY(1px)}
 
-/* ---- terminal loading screen (shown after Start Game) ---- */
-#term{
-  position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;
-  background:radial-gradient(120% 115% at 50% 0%,#0a1a0f 0%,#050d08 52%,#020503 100%);
-  transition:opacity .55s ease;
-}
-#term.hidden{opacity:0;pointer-events:none}
-#term::before{
-  content:"";position:absolute;inset:0;z-index:6;pointer-events:none;
-  background:
-    repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.24) 2px 3px),
-    radial-gradient(125% 135% at 50% 50%,rgba(0,0,0,0) 52%,rgba(0,0,0,.58) 100%);
-}
-
-.term-bar{
-  flex:0 0 auto;display:flex;align-items:center;gap:1ch;z-index:2;
-  padding:clamp(5px,.85vh,10px) clamp(12px,1.5vw,20px);
-  border-bottom:1px solid var(--line);background:rgba(8,22,13,.78);
-  font-size:clamp(9px,min(1.05vw,1.9vh),14px);letter-spacing:.04em;color:var(--green-dim);
-  user-select:none;white-space:nowrap;
-}
-.dots{display:flex;gap:.5em;margin-right:.6ch}
-.dots i{display:block;width:.72em;height:.72em;border-radius:50%;background:#5c2c27}
-.dots i:nth-child(2){background:#5c4c1e}
-.dots i:nth-child(3){background:#2a5a33}
-.term-title{flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis}
-.term-tag{color:var(--green-faint)}
-
-.term-body{
-  position:relative;z-index:2;flex:1;min-height:0;display:flex;flex-direction:column;
-  padding:clamp(10px,2.4vh,30px) clamp(16px,2.8vw,44px) clamp(8px,1.9vh,24px);
-  overflow-y:auto;scrollbar-width:none;
-  font-size:clamp(10px,min(1.42vw,2.5vh),19px);line-height:1.5;
+/* ---- loading readout shown under the banner after Start Game ---- */
+#load{
+  display:flex;flex-direction:column;align-items:stretch;text-align:left;
+  width:min(90vw, 720px);max-width:100%;flex:0 0 auto;
+  font-size:clamp(10px,min(1.2vw,2.05vh),16px);line-height:1.5;
   text-shadow:var(--glow);
 }
-.term-body::-webkit-scrollbar{display:none}
-
 .log{
   display:flex;flex-direction:column;gap:.16em;flex:0 0 auto;
-  max-height:9.8em;overflow-y:auto;scrollbar-width:none;margin:0 0 .5em;
+  max-height:10.5em;overflow-y:auto;scrollbar-width:none;margin:0 0 .55em;
 }
 .log::-webkit-scrollbar{display:none}
 .log:empty{display:none}
@@ -126,6 +107,7 @@ body{
 .progress{flex:0 0 auto;display:flex;flex-direction:column;gap:.3em;margin:.15em 0 .3em}
 .phead{display:flex;align-items:baseline;gap:1.2ch;font-size:.95em}
 .phase{color:var(--amber);letter-spacing:.06em}
+.elapsed{color:var(--green-dim);font-size:.86em;font-variant-numeric:tabular-nums}
 .phead .pct{margin-left:auto;color:var(--green-hi);font-variant-numeric:tabular-nums}
 .pbar{
   display:block;white-space:pre;color:var(--green);
@@ -141,16 +123,6 @@ body{
 
 .error{flex:0 0 auto;margin-top:.35em}
 .error .hint{color:var(--green-dim);font-size:.9em;line-height:1.55;margin-bottom:.2em}
-
-.term-foot{
-  flex:0 0 auto;display:flex;justify-content:space-between;gap:2ch;z-index:2;
-  padding:clamp(6px,.85vh,9px) clamp(12px,1.5vw,20px);
-  border-top:1px solid var(--line);background:rgba(8,22,13,.78);
-  font-size:clamp(9px,min(1.02vw,1.85vh),13px);letter-spacing:.04em;color:var(--green-dim);
-  user-select:none;white-space:nowrap;overflow:hidden;
-}
-#foot-left{overflow:hidden;text-overflow:ellipsis}
-#foot-clock{font-variant-numeric:tabular-nums;flex:0 0 auto}
 
 /* ---- in-game overlays ---- */
 #fs{
@@ -176,14 +148,17 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
 
 @media (max-aspect-ratio: 4/3){
   #stage{width:100vw;height:100vh;aspect-ratio:auto}
-  .term-body{font-size:clamp(10px,min(2.35vw,2.5vh),19px)}
+  #home.running .intro-banner{font-size:clamp(7px,min(2.6vw,2.7vh),24px)}
+  #load{font-size:clamp(10px,min(2.2vw,2.3vh),16px);width:min(92vw,720px)}
 }
 @media (max-width:640px){
-  .term-tag{display:none}
   .intro-banner{gap:1.5em}
 }
-@media (max-height:480px){
-  #intro{gap:14px;padding:2vh 4vw}
+@media (max-height:520px){
+  #home{padding:2.5vh 5vw}
+  #home-inner{gap:12px}
+  #home.running #home-inner{gap:8px}
+  #load{font-size:clamp(9px,min(1.9vh,1.2vw),16px)}
 }
 </style>
 </head>
@@ -197,8 +172,9 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
     </svg>
   </button>
 
-  <div id="intro">
-    <div class="intro-banner" aria-hidden="true"><pre class="pvz">██████╗ ██╗   ██╗███████╗
+  <div id="home">
+    <div id="home-inner">
+      <div class="intro-banner" aria-hidden="true"><pre class="pvz">██████╗ ██╗   ██╗███████╗
 ██╔══██╗██║   ██║╚══███╔╝
 ██████╔╝██║   ██║  ███╔╝
 ██╔═══╝ ╚██╗ ██╔╝ ███╔╝
@@ -209,35 +185,23 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
 ██╔══██╗██╔══██║
 ██║  ██║██║  ██║
 ╚═╝  ╚═╝╚═╝  ╚═╝</pre></div>
-    <button id="start" type="button">Start Game</button>
-  </div>
+      <button id="start" type="button">Start Game</button>
 
-  <div id="term" hidden>
-    <div class="term-bar">
-      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="term-title">guest@pvz-rh: ~/pvz-rh</span>
-      <span class="term-tag">tty1</span>
-    </div>
+      <div id="load" hidden>
+        <div class="log" id="log" role="log" aria-live="polite"></div>
 
-    <div class="term-body">
-      <div class="log" id="log" role="log" aria-live="polite"></div>
+        <div class="progress" id="prog">
+          <div class="phead"><span class="phase" id="p-phase">download</span><span class="elapsed" id="p-elapsed">t+0.0s</span><span class="pct" id="p-pct">0%</span></div>
+          <span class="pbar" id="p-bar" aria-hidden="true"></span>
+          <div class="pdetail" id="detail"></div>
+          <div class="assets" id="p-assets" aria-hidden="true"></div>
+        </div>
 
-      <div class="progress" id="prog" hidden>
-        <div class="phead"><span class="phase" id="p-phase">download</span><span class="pct" id="p-pct">0%</span></div>
-        <span class="pbar" id="p-bar" aria-hidden="true"></span>
-        <div class="pdetail" id="detail"></div>
-        <div class="assets" id="p-assets" aria-hidden="true"></div>
+        <div class="error" id="error" hidden>
+          <div class="hint" id="error-hint"></div>
+          <button id="retry" type="button">Retry</button>
+        </div>
       </div>
-
-      <div class="error" id="error" hidden>
-        <div class="hint" id="error-hint"></div>
-        <button id="retry" type="button">Retry</button>
-      </div>
-    </div>
-
-    <div class="term-foot">
-      <span id="foot-left"></span>
-      <span id="foot-clock"></span>
     </div>
   </div>
 
@@ -282,11 +246,10 @@ function createUnityInstance(t,n,c){function d(e,t){if(!d.aborted&&n.showBanner)
         ];
 
   var $ = function (id) { return document.getElementById(id); };
-  var intro = $('intro'), startBtn = $('start'), term = $('term'), logEl = $('log'), prog = $('prog'),
-      phaseEl = $('p-phase'), pctEl = $('p-pct'), pBar = $('p-bar'), detailEl = $('detail'),
+  var home = $('home'), startBtn = $('start'), loadEl = $('load'), logEl = $('log'), prog = $('prog'),
+      phaseEl = $('p-phase'), elapsedEl = $('p-elapsed'), pctEl = $('p-pct'), pBar = $('p-bar'), detailEl = $('detail'),
       assetsEl = $('p-assets'), errorBox = $('error'), errorHint = $('error-hint'),
-      retry = $('retry'), warn = $('warn'), fs = $('fs'), canvas = $('unity-canvas'),
-      footLeft = $('foot-left'), footClock = $('foot-clock');
+      retry = $('retry'), warn = $('warn'), fs = $('fs'), canvas = $('unity-canvas');
 
   var downloadTotal = DATA.size + WASM.size + FRAMEWORK.size;
   var rawTotal = DATA.rawSize + WASM.rawSize + FRAMEWORK.rawSize;
@@ -306,14 +269,7 @@ function createUnityInstance(t,n,c){function d(e,t){if(!d.aborted&&n.showBanner)
       ? 'raw.githubusercontent.com/' + REPO + '/' + REF + '  (cdn=raw)'
       : 'cdn.jsdelivr.net/gh/' + REPO + '@' + REF + '  (fallback: raw.github)';
 
-  footLeft.textContent = mode === 'local'
-    ? 'src: ./Build/'
-    : mode === 'raw'
-      ? 'src: raw.githubusercontent.com'
-      : 'src: jsdelivr \u2192 raw.github';
-  footClock.textContent = totalParts + ' chunks \u00b7 ' + (GZIP ? 'gzip' : 'raw');
-
-  // Per-asset progress rows inside the terminal progress block.
+  // Per-asset progress rows inside the loading readout.
   var assetRows = {};
   SPECS.forEach(function (spec) {
     var row = document.createElement('div');
@@ -426,15 +382,15 @@ function createUnityInstance(t,n,c){function d(e,t){if(!d.aborted&&n.showBanner)
   function startClock() {
     runT0 = performance.now();
     if (clockTimer) clearInterval(clockTimer);
-    footClock.textContent = 't+0.0s';
+    elapsedEl.textContent = 't+0.0s';
     clockTimer = setInterval(function () {
-      footClock.textContent = 't+' + ((performance.now() - runT0) / 1000).toFixed(1) + 's';
+      elapsedEl.textContent = 't+' + ((performance.now() - runT0) / 1000).toFixed(1) + 's';
     }, 100);
   }
   function stopClock() {
     if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
     var secs = (performance.now() - runT0) / 1000;
-    footClock.textContent = 'done \u00b7 ' + secs.toFixed(1) + 's';
+    elapsedEl.textContent = 't+' + secs.toFixed(1) + 's';
     return secs;
   }
 
@@ -614,15 +570,15 @@ function createUnityInstance(t,n,c){function d(e,t){if(!d.aborted&&n.showBanner)
     errorBox.hidden = false;
     retry.hidden = false;
     retry.focus();
-    footClock.textContent = 'failed';
   }
 
   function start() {
     if (running) return;
     running = true;
     startBtn.disabled = true;
-    intro.hidden = true;
-    term.hidden = false;
+    startBtn.hidden = true;
+    home.classList.add('running');
+    loadEl.hidden = false;
     errorBox.hidden = true;
     prog.hidden = false;
     phase = 'download';
@@ -707,7 +663,8 @@ function createUnityInstance(t,n,c){function d(e,t){if(!d.aborted&&n.showBanner)
       fs.hidden = false;
       fs.addEventListener('click', function () { instance.SetFullscreen(1); });
       setTimeout(function () {
-        term.classList.add('hidden');
+        home.classList.add('hidden');
+        home.setAttribute('aria-hidden', 'true');
         canvas.focus();
         try {
           URL.revokeObjectURL(urls.dataUrl);
