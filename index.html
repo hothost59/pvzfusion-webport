@@ -51,8 +51,8 @@ body{
 }
 #home.running #home-inner{gap:clamp(10px,2.2vh,22px)}
 .intro-banner{
-  display:flex;align-items:flex-start;justify-content:center;gap:2.2em;
-  font-weight:700;line-height:1.03;user-select:none;flex:0 0 auto;
+  display:flex;align-items:flex-start;justify-content:center;gap:2.6em;
+  font-weight:400;line-height:1;letter-spacing:0;user-select:none;flex:0 0 auto;
   font-size:clamp(6px,min(1.55vw,2.7vh),24px);
 }
 .intro-banner pre{margin:0;font:inherit;font-size:1em}
@@ -172,17 +172,19 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
 
   <div id="home">
     <div id="home-inner">
-      <div class="intro-banner" aria-hidden="true"><pre class="pvz">██████╗ ██╗   ██╗███████╗
-██╔══██╗██║   ██║╚══███╔╝
-██████╔╝██║   ██║  ███╔╝
-██╔═══╝ ╚██╗ ██╔╝ ███╔╝
-██║      ╚████╔╝ ███████╗
-╚═╝       ╚═══╝  ╚══════╝</pre><pre class="rh">██████╗ ██╗  ██╗
-██╔══██╗██║  ██║
-██████╔╝███████║
-██╔══██╗██╔══██║
-██║  ██║██║  ██║
-╚═╝  ╚═╝╚═╝  ╚═╝</pre></div>
+      <div class="intro-banner" aria-hidden="true"><pre class="pvz">████   █   █  █████
+█   █  █   █      █
+█   █  █   █     █ 
+████   █   █    █  
+█      █   █   █   
+█       █ █   █    
+█        █    █████</pre><pre class="rh">████   █   █
+█   █  █   █
+█   █  █   █
+████   █████
+█ █    █   █
+█  █   █   █
+█   █  █   █</pre></div>
       <button id="start" type="button">Start Game</button>
 
       <div id="load" hidden>
