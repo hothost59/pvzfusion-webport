@@ -249,6 +249,7 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
   var lastPaint = 0;
   var runT0 = 0;
   var clockTimer = null;
+  var urls = null;
 
   // Per-asset progress rows inside the loading readout.
   var assetRows = {};
@@ -595,6 +596,14 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
     console.error(e);
     running = false;
     if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
+    if (urls) {
+      try {
+        URL.revokeObjectURL(urls.dataUrl);
+        URL.revokeObjectURL(urls.codeUrl);
+        URL.revokeObjectURL(urls.frameworkUrl);
+      } catch (e2) { /* ignore */ }
+      urls = null;
+    }
     var msg = String((e && e.message) || e);
     var info = describeError(e);
     prog.hidden = true;
@@ -616,6 +625,13 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
     loadEl.hidden = false;
     errorBox.hidden = true;
     prog.hidden = false;
+    assetsEl.hidden = false;
+    partProgress = new Map();
+    rawCounts = { loader: LOADER.size, framework: 0, wasm: 0, data: 0 };
+    bootProgress = 0;
+    logEl.innerHTML = '';
+    warn.innerHTML = '';
+    warn.style.display = 'none';
     phase = 'download';
     startClock();
 
@@ -625,7 +641,6 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
       : 'plan    ' + totalParts + ' chunks \u00b7 ' + fmt(downloadTotal) + ' uncompressed', 'info');
     paint(true);
 
-    var urls;
     var compressed;
     downloadAll().then(function (c) {
       compressed = c;
@@ -717,12 +732,13 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
           URL.revokeObjectURL(urls.codeUrl);
           URL.revokeObjectURL(urls.frameworkUrl);
         } catch (e) { /* ignore */ }
+        urls = null;
       }, 700);
     }).catch(fail);
   }
 
   startBtn.addEventListener('click', start);
-  retry.addEventListener('click', function () { location.reload(); });
+  retry.addEventListener('click', start);
   startBtn.focus({ preventScroll: true });
 })();
 </script>
