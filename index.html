@@ -54,9 +54,7 @@ body{
   display:flex;align-items:flex-start;justify-content:center;gap:2.2em;
   font-weight:700;line-height:1.03;user-select:none;flex:0 0 auto;
   font-size:clamp(7px,min(3.1vw,5.5vh),54px);
-  transition:font-size .35s ease;
 }
-#home.running .intro-banner{font-size:clamp(6px,min(1.55vw,2.7vh),24px)}
 .intro-banner pre{margin:0;font:inherit;font-size:1em}
 .intro-banner .pvz{color:var(--green);text-shadow:0 0 10px rgba(125,255,110,.5),0 0 30px rgba(125,255,110,.22)}
 .intro-banner .rh{color:var(--amber);text-shadow:0 0 10px rgba(255,209,102,.42),0 0 30px rgba(255,209,102,.18)}
@@ -148,7 +146,6 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
 
 @media (max-aspect-ratio: 4/3){
   #stage{width:100vw;height:100vh;aspect-ratio:auto}
-  #home.running .intro-banner{font-size:clamp(7px,min(2.6vw,2.7vh),24px)}
   #load{font-size:clamp(10px,min(2.2vw,2.3vh),16px);width:min(92vw,780px)}
 }
 @media (max-width:640px){

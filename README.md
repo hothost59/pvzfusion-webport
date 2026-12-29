@@ -4,7 +4,7 @@ A webport of Plants vs Zombies Fusion (RH). Not translated, still in chinese. sa
 
 A single-file web player for the recovered **Plants vs. Zombies RH** Unity WebGL build.
 
-Download **[index.html](https://raw.githubusercontent.com/hothost59/pvzrh-webgl/main/index.html)** and open it in a browser, or use the copy in this repository. The start screen is just centered ASCII art and a **Start Game** button. Clicking it shrinks the banner and shows the loading readout underneath it (log, block-character progress bars, per-asset bars, timer) while the game assets in `Build/` are streamed in 15 MB chunks and handed straight to Unity.
+Download **[index.html](https://raw.githubusercontent.com/hothost59/pvzrh-webgl/main/index.html)** and open it in a browser, or use the copy in this repository. The start screen is just centered ASCII art and a **Start Game** button. Clicking it shows the loading readout underneath the banner (log, block-character progress bars, per-asset bars, timer) while the game assets in `Build/` are streamed in 15 MB chunks and handed straight to Unity.
 
 ## How it works
 
