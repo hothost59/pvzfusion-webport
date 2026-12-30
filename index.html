@@ -404,14 +404,21 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
     } catch (e) { return null; }
   }
 
+  // Saves the chunk and gives back the saved copy, which lies on disk: the one in memory can then go. Holding all
+  // chunks in memory until the last one is there cost about as much memory as the whole game.
   async function storePart(spec, i, blob) {
-    if (!store) return;
+    if (!store) return blob;
     try {
       await store.put(storeUrl(spec, i), new Response(blob, { headers: { 'Content-Type': 'application/octet-stream' } }));
     } catch (e) {
       if (store) log('[info]', 'the browser has no room to keep the game; next time it downloads again', 'info');
       store = null;
+      return blob;
     }
+    try {
+      var saved = await (await store.match(storeUrl(spec, i))).blob();
+      return saved.size === blob.size ? saved : blob;
+    } catch (e) { return blob; }
   }
 
   async function fetchPart(spec, i) {
@@ -469,10 +476,10 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
           var blob = await checked(spec, i, new Blob(chunks, { type: 'application/octet-stream' }));
           chunks = null;
           goodBase = which;
-          finished.set(k, blob);
           partProgress.set(k, expected);
           paint(false);
-          await storePart(spec, i, blob);
+          blob = await storePart(spec, i, blob);
+          finished.set(k, blob);
           return blob;
         } catch (e) {
           clearTimeout(stallTimer);
