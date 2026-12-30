@@ -151,7 +151,8 @@ body{
 noscript{position:absolute;inset:0;display:grid;place-items:center;background:#020503;font-size:18px}
 
 @media (max-aspect-ratio: 4/3){
-  #stage{width:100vw;height:100vh;aspect-ratio:auto}
+  /* the game stays 16:9 with black bars; the start and loading screen may use the whole window */
+  #home{position:fixed}
   .intro-banner{width:443px}
   #load{font-size:13px;width:min(92vw,780px)}
 }
@@ -663,6 +664,22 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
     retry.focus();
   }
 
+  // The game's keys G (small window) and F (full screen) ask for a fixed picture size. In a browser Unity then goes on drawing at
+  // the size of the window, and only a corner of the picture is seen. So the canvas only takes sizes that fit the window.
+  function keepCanvasSize(ratio) {
+    ['width', 'height'].forEach(function (side) {
+      var real = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, side);
+      Object.defineProperty(canvas, side, {
+        configurable: true,
+        get: function () { return real.get.call(canvas); },
+        set: function (value) {
+          var fits = canvas.getBoundingClientRect()[side] * (ratio || window.devicePixelRatio || 1);
+          if (Math.abs(value - fits) <= 2) real.set.call(canvas, value);
+        }
+      });
+    });
+  }
+
   function start() {
     if (running) return;
     running = true;
@@ -760,6 +777,7 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
         config.devicePixelRatio = 1;
       }
 
+      keepCanvasSize(config.devicePixelRatio);
       return createUnityInstance(canvas, config, function () { /* the pulsing bar is enough */ });
     }).then(function (instance) {
       stopClock();
