@@ -255,12 +255,12 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
   //  - Uncompressed build (Compression Format: Disabled): plain build1.data /
   //    build1.wasm / build1.framework.js; reassembled Blobs are handed straight
   //    to Unity with their proper MIME types (no decompression step).
-  var LOADER = { sums: ["5784e2492b63082a"], key: 'loader', name: 'build7.loader.js', outName: 'build7.loader.js', size: 22267, rawSize: 22267, parts: 1, type: 'application/javascript' };
-  var DATA = { sums: ["382d98bb1df7c4d6", "cb9d5e5d2dac7901", "321ac1d66d4a7d1e", "67cf6ccc8fce853a", "dca48249a34a7bb7", "19aceb914582201a", "953eda87d11b7d50", "e6a7da963b255bc6", "f1c4db9c1bf3062d", "3ad2514f8689bc9b", "be6697f2e423cbc9", "812f13e203b39866", "a90b0311d5c8e7eb", "34a68a1e7b5b0668", "a7a02542c69c437b", "74524ae5c7752cb9", "2b1eff718c00539e", "cf966502b7b15c6c", "e970cb87faeedf74", "f05e27fae0ad1055", "b603917079d683f7", "7d3e17e5e764064d", "bcec1d736f6f4331", "6d0403725b233d7d", "9c751a6516f64f76", "5fd6f63a765eba89", "20ae96342edcab9b", "dbc949010a1ddd8b", "e48d22dde6db5632", "df812e9516629690", "a50607379092e226", "1a5b644d75d6e9b6", "40ebeaab3ee7685b", "04c0898d3d56d0ab", "775890aae3eb8838", "5efac69412c3844d", "cbc0bf396d16579d", "92c385c82766b39b", "e75fe800c5deef85", "5ba318213f7341a4", "3ea32a86a2be6a22", "2d826e3f228f561b"], key: 'data', name: 'build7.data', outName: 'build7.data', size: 617766168, rawSize: 617766168, parts: 42, type: 'application/octet-stream' };
-  var WASM = { sums: ["2f4429b56c61502a", "decc698ed5054c0a", "436ad05e33a3fc7e"], key: 'wasm', name: 'build7.wasm', outName: 'build7.wasm', size: 33319689, rawSize: 33319689, parts: 3, type: 'application/wasm' };
-  var FRAMEWORK = { sums: ["a585b84d5ee8e480"], key: 'framework', name: 'build7.framework.js', outName: 'build7.framework.js', size: 440151, rawSize: 440151, parts: 1, type: 'application/javascript' };
+  var LOADER = { sums: ["5784e2492b63082a"], key: 'loader', name: 'build8.loader.js', outName: 'build8.loader.js', size: 22267, rawSize: 22267, parts: 1, type: 'application/javascript' };
+  var DATA = { sums: ["8ee5e101cba1d782", "cb9d5e5d2dac7901", "321ac1d66d4a7d1e", "67cf6ccc8fce853a", "dca48249a34a7bb7", "19aceb914582201a", "953eda87d11b7d50", "e6a7da963b255bc6", "f1c4db9c1bf3062d", "3ad2514f8689bc9b", "be6697f2e423cbc9", "812f13e203b39866", "a90b0311d5c8e7eb", "34a68a1e7b5b0668", "a7a02542c69c437b", "74524ae5c7752cb9", "2b1eff718c00539e", "cf966502b7b15c6c", "e970cb87faeedf74", "f05e27fae0ad1055", "b603917079d683f7", "7d3e17e5e764064d", "bcec1d736f6f4331", "6d0403725b233d7d", "9c751a6516f64f76", "5fd6f63a765eba89", "20ae96342edcab9b", "dbc949010a1ddd8b", "e48d22dde6db5632", "df812e9516629690", "a50607379092e226", "1a5b644d75d6e9b6", "40ebeaab3ee7685b", "04c0898d3d56d0ab", "775890aae3eb8838", "5efac69412c3844d", "cbc0bf396d16579d", "92c385c82766b39b", "e75fe800c5deef85", "5ba318213f7341a4", "6fc6dd38a9d881dc", "f78d6f9c0ee20e95"], key: 'data', name: 'build8.data', outName: 'build8.data', size: 617766713, rawSize: 617766713, parts: 42, type: 'application/octet-stream' };
+  var WASM = { sums: ["13b34aacec264a5a", "a88521d99ba95ce6", "03c0749ac3d2e56a"], key: 'wasm', name: 'build8.wasm', outName: 'build8.wasm', size: 33319760, rawSize: 33319760, parts: 3, type: 'application/wasm' };
+  var FRAMEWORK = { sums: ["2a8d665f0ed75c7c"], key: 'framework', name: 'build8.framework.js', outName: 'build8.framework.js', size: 440238, rawSize: 440238, parts: 1, type: 'application/javascript' };
   var SPECS = [LOADER, DATA, WASM, FRAMEWORK];
-  var BUILD_ID = '9cce48562821';
+  var BUILD_ID = '20807143aa31';
 
   var params = new URLSearchParams(location.search);
   var mode = params.get('cdn');
@@ -774,7 +774,8 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
       if (gpu || !game) return gpu;
       try {
         var gl = canvas.getContext('webgl2'), info = gl.getExtension('WEBGL_debug_renderer_info');
-        gpu = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+        gpu = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) +
+          '\n' + 'compressed pictures: ' + (gl.getExtension('WEBGL_compressed_texture_s3tc') ? 'yes' : 'NO (needs much more memory)');
       } catch (e) { gpu = 'unknown'; }
       return gpu;
     }
@@ -842,14 +843,14 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
 
   // Optimized version, for weak computers: the game loads its pictures at half size (Assets/WebOptimized in the Unity project reads
   // window.pvzOptimized), draws at most 1280 pixels wide, and, if wanted, only 30 times a second. The choice is remembered.
-  var CAN_OPTIMIZE = false;
+  var CAN_OPTIMIZE = true;
   function saved(name) { try { return localStorage.getItem(name) === '1'; } catch (e) { return false; } }
   function remember(name, on) { try { localStorage.setItem(name, on ? '1' : '0'); } catch (e) { /* private window */ } }
   var optimized = CAN_OPTIMIZE && saved('pvz-optimized'), slow = saved('pvz-30fps');
   function showSpeed() {
     $('speed').hidden = !CAN_OPTIMIZE;
-    $('speed-text').textContent = optimized ? 'Optimized version is on.' : 'Low performance?';
-    $('speed-switch').textContent = optimized ? 'Use the normal version' : 'Click here to use the optimized version';
+    $('speed-text').textContent = optimized ? 'optimized version is on.' : 'low performance?';
+    $('speed-switch').textContent = optimized ? 'click here to use normal version' : 'click here to use optimized version';
     $('fps30-row').hidden = !optimized;
     $('fps30').checked = slow;
   }
