@@ -4,9 +4,9 @@ A webport of Plants vs. Zombies Fusion 3.8.1. Uses Unity WebGL.
 
 ![Title screen](title.jpg)
 
-**To play:** open **[hothost59.github.io/pvzrh-webgl](https://hothost59.github.io/pvzrh-webgl/)** in a browser on a computer. The first start downloads about 651 MB.
+**To play:** open **[hothost59.github.io/pvzfusion-webport](https://hothost59.github.io/pvzfusion-webport/)** in a browser on a computer. The first start downloads about 651 MB.
 
-Alternatively, download [index.html](https://raw.githubusercontent.com/hothost59/pvzrh-webgl/main/index.html) and open it in a browser.
+Alternatively, download [index.html](https://raw.githubusercontent.com/hothost59/pvzfusion-webport/main/index.html) and open it in a browser.
 
 - Your progress is saved in the browser.
 - The options menu has switches for the mod's pictures and music and the language.
