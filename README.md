@@ -12,7 +12,7 @@ New in this build:
 
 A single-file web player for the recovered **Plants vs. Zombies RH** Unity WebGL build.
 
-Download **[index.html](https://raw.githubusercontent.com/hothost59/pvzrh-webgl/main/index.html)** and open it in a browser, or use the copy in this repository. The start screen is just centered ASCII art and a **Start Game** button. Clicking it shows the loading readout underneath the banner (log, block-character progress bars, per-asset bars, timer) while the game assets in `Build/` are streamed in 15 MB chunks and handed straight to Unity.
+Download **[index.html](https://raw.githubusercontent.com/hothost59/pvzrh-webgl/main/index.html)** and open it in a browser, or use the copy in this repository. The start screen is just centered ASCII art and a **Start Game** button. Clicking it shows the loading readout underneath the banner (log, one progress bar with MB, speed and time left) while the game assets in `Build/` are streamed in 15 MB chunks and handed straight to Unity.
 
 ## How it works
 
@@ -25,7 +25,9 @@ Download **[index.html](https://raw.githubusercontent.com/hothost59/pvzrh-webgl/
 - At runtime the player fetches the chunks (5 parallel workers), evaluates the loader, joins the rest into typed `Blob`s (`application/octet-stream`, `application/wasm`, `application/javascript`), and passes them to Unity as `Blob` URLs for `dataUrl` / `codeUrl` / `frameworkUrl`. No decompression step is needed.
 - Assets are fetched from **jsDelivr** (`cdn.jsdelivr.net/gh/hothost59/pvzrh-webgl@main/...`) with automatic fallback to **raw.githubusercontent.com**. No tags or releases are used; `@main` is canonical.
 
-The first launch downloads ~651 MB. jsDelivr caches `@main` files for about a week, so repeat visits are much faster.
+The first launch downloads ~651 MB. The page then keeps the game in the browser (Cache storage), so the next visit starts without downloading it again; a new build replaces the old copy. Every chunk is checked against its SHA-256, a damaged or outdated one is fetched again, and **Retry** goes on where the download stopped.
+
+The game is made for computers. On a phone or tablet held upright, the page asks you to turn it sideways.
 
 ## URL options
 
