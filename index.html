@@ -702,9 +702,9 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
     canvas.requestFullscreen = canvas.webkitRequestFullscreen = asked(true);
     document.exitFullscreen = document.webkitExitFullscreen = asked(false);
     window.addEventListener('keydown', function (e) {
-      if (e.code !== 'KeyF' && e.code !== 'KeyG') return;
-      pressed = performance.now(); // G (small window) does nothing here
-      if (e.code === 'KeyF' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) set(!on());
+      if (e.code !== 'KeyF' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      pressed = performance.now();
+      set(!on());
     }, true);
   }
 
