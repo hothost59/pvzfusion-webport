@@ -1,6 +1,6 @@
-# Plants vs. Zombies RH — WebGL
+# Plants vs. Zombies Fusion Webport
 
-Plants vs. Zombies Fusion 3.8.1 webport
+A webport of Plants vs. Zombies Fusion 3.8.1. Uses Unity WebGL.
 
 ![Title screen](title.jpg)
 
