@@ -4,7 +4,7 @@ A webport of Plants vs. Zombies Fusion (RH) 3.8.1, in English or Chinese.
 
 ![Title screen](title.jpg)
 
-**To play:** download [index.html](https://raw.githubusercontent.com/hothost59/pvzrh-webgl/main/index.html) and open it in a browser on a computer. The first start downloads about 651 MB.
+**To play:** open **[hothost59.github.io/pvzrh-webgl](https://hothost59.github.io/pvzrh-webgl/)** in a browser on a computer. The first start downloads about 651 MB.
 
 - Your progress is saved in the browser.
 - The options menu has switches for the mod's pictures and music and the language.
