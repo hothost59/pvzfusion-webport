@@ -1,6 +1,6 @@
 # Plants vs. Zombies RH — WebGL
 
-A webport of Plants vs. Zombies Fusion (RH) 3.8.1, in English or Chinese.
+A webport of Plants vs. Zombies Fusion 3.8.1, in English or Chinese.
 
 ![Title screen](title.jpg)
 
