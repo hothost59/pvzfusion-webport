@@ -7,7 +7,7 @@ New in this build:
 - English text and pictures (a few texts are still in Chinese)
 - Switches in the options menu for the mod's pictures and music
 - Small extras: Left Shift / Left Alt while planting fuses with the pumpkin / the pot, F10 hides fallen metal
-- Lots of bug fixes
+- Lots of bug fixes. Newest: complete synergy descriptions, the "final wave" banner in English, a picture on the crater card in Beghouled, the Unity logo only once at the start
 - Online levels are turned off. Your own custom levels still work.
 
 A single-file web player for the recovered **Plants vs. Zombies RH** Unity WebGL build.
@@ -18,10 +18,10 @@ Download **[index.html](https://raw.githubusercontent.com/hothost59/pvzrh-webgl/
 
 - `index.html` is fully self-contained: start screen, loading readout, styles and favicon are inlined. The Unity loader is fetched as a chunk like the rest of the build.
 - The Unity build is **uncompressed** (Unity Compression Format: Disabled) and split so every file stays under jsDelivr's 20 MB per-file limit:
-  - `build2.data.part00` … `part41` (617,512,514 bytes total)
-  - `build2.wasm.part00` … `part02` (33,304,230 bytes total)
-  - `build2.framework.js.part00` (440,151 bytes)
-  - `build2.loader.js.part00` (22,267 bytes)
+  - `build4.data.part00` … `part41` (616,788,197 bytes total)
+  - `build4.wasm.part00` … `part02` (33,312,667 bytes total)
+  - `build4.framework.js.part00` (440,151 bytes)
+  - `build4.loader.js.part00` (22,267 bytes)
 - At runtime the player fetches the chunks (5 parallel workers), evaluates the loader, joins the rest into typed `Blob`s (`application/octet-stream`, `application/wasm`, `application/javascript`), and passes them to Unity as `Blob` URLs for `dataUrl` / `codeUrl` / `frameworkUrl`. No decompression step is needed.
 - Assets are fetched from **jsDelivr** (`cdn.jsdelivr.net/gh/hothost59/pvzrh-webgl@main/...`) with automatic fallback to **raw.githubusercontent.com**. No tags or releases are used; `@main` is canonical.
 
@@ -43,10 +43,10 @@ Append a query string to `index.html`:
 The chunks are exact byte-for-byte splits of the Unity uncompressed output (15,000,000 bytes each). Reassemble with:
 
 ```sh
-cat Build/build2.data.part* > build2.data
-cat Build/build2.wasm.part* > build2.wasm
-cat Build/build2.framework.js.part* > build2.framework.js
-cat Build/build2.loader.js.part* > build2.loader.js
+cat Build/build4.data.part* > build4.data
+cat Build/build4.wasm.part* > build4.wasm
+cat Build/build4.framework.js.part* > build4.framework.js
+cat Build/build4.loader.js.part* > build4.loader.js
 ```
 
 ## Notes
