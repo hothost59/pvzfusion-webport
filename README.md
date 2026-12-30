@@ -1,6 +1,14 @@
 # Plants vs. Zombies RH — WebGL
 
-A webport of Plants vs Zombies Fusion (RH). Not translated, still in chinese. sadness for those of you who can't read. not done yet.
+A webport of Plants vs Zombies Fusion (RH) 3.8.1. Now in English! You can switch back to 中文 in the options menu.
+
+New in this build:
+
+- English text and pictures (a few texts are still in Chinese)
+- Switches in the options menu for the mod's pictures and music
+- Small extras: Left Shift / Left Alt while planting fuses with the pumpkin / the pot, F10 hides fallen metal
+- Lots of bug fixes
+- Online levels are turned off. Your own custom levels still work.
 
 A single-file web player for the recovered **Plants vs. Zombies RH** Unity WebGL build.
 
@@ -10,14 +18,14 @@ Download **[index.html](https://raw.githubusercontent.com/hothost59/pvzrh-webgl/
 
 - `index.html` is fully self-contained: start screen, loading readout, styles and favicon are inlined. The Unity loader is fetched as a chunk like the rest of the build.
 - The Unity build is **uncompressed** (Unity Compression Format: Disabled) and split so every file stays under jsDelivr's 20 MB per-file limit:
-  - `build1.data.part00` … `part39` (593,679,751 bytes total)
-  - `build1.wasm.part00` … `part02` (33,233,094 bytes total)
-  - `build1.framework.js.part00` (440,528 bytes)
-  - `build1.loader.js.part00` (22,267 bytes)
+  - `build2.data.part00` … `part41` (617,512,514 bytes total)
+  - `build2.wasm.part00` … `part02` (33,304,230 bytes total)
+  - `build2.framework.js.part00` (440,151 bytes)
+  - `build2.loader.js.part00` (22,267 bytes)
 - At runtime the player fetches the chunks (5 parallel workers), evaluates the loader, joins the rest into typed `Blob`s (`application/octet-stream`, `application/wasm`, `application/javascript`), and passes them to Unity as `Blob` URLs for `dataUrl` / `codeUrl` / `frameworkUrl`. No decompression step is needed.
 - Assets are fetched from **jsDelivr** (`cdn.jsdelivr.net/gh/hothost59/pvzrh-webgl@main/...`) with automatic fallback to **raw.githubusercontent.com**. No tags or releases are used; `@main` is canonical.
 
-The first launch downloads ~627 MB. jsDelivr caches `@main` files for about a week, so repeat visits are much faster.
+The first launch downloads ~651 MB. jsDelivr caches `@main` files for about a week, so repeat visits are much faster.
 
 ## URL options
 
@@ -33,10 +41,10 @@ Append a query string to `index.html`:
 The chunks are exact byte-for-byte splits of the Unity uncompressed output (15,000,000 bytes each). Reassemble with:
 
 ```sh
-cat Build/build1.data.part* > build1.data
-cat Build/build1.wasm.part* > build1.wasm
-cat Build/build1.framework.js.part* > build1.framework.js
-cat Build/build1.loader.js.part* > build1.loader.js
+cat Build/build2.data.part* > build2.data
+cat Build/build2.wasm.part* > build2.wasm
+cat Build/build2.framework.js.part* > build2.framework.js
+cat Build/build2.loader.js.part* > build2.loader.js
 ```
 
 ## Notes
@@ -44,6 +52,8 @@ cat Build/build1.loader.js.part* > build1.loader.js
 - Unity WebGL requires a modern browser with WebGL 2 (Chrome, Edge, Firefox, Safari 15+).
 - Progress/saves are kept in the browser's IndexedDB for this site.
 - This repository only hosts the playable build; it is not affiliated with PopCap, EA, the developers of PVZ Fusion, or Unity
+- English translation by the PvZ Fusion translation team @ https://github.com/Teyliu/PVZF-Translation (Mamoru-kun, NaKune, Climeron, Teyliu, Cassidy, JustNull, Dakosha), licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) (no commercial use). Changes: the text files were merged into one and the mod's behaviour was rewritten for this port.
+- Extra features based on Blooms QOL by cassidy
 - Music attributed to Rollerlhite, Xabdi, and Laura Shigihara
 
   Main Menu, Zen Garden - Starry Ceiling, GarZen Flora by Rollerlhite @ https://www.youtube.com/watch?v=aBj1MfvnHPE
