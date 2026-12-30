@@ -680,6 +680,34 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
     });
   }
 
+  // F = full screen, as in the game. The game believes it starts in full screen, so its own first press did nothing; and it would
+  // stretch the canvas alone. So the page does it, for the whole page, and passes on what the game's settings button asks for.
+  function fullScreenKey() {
+    var root = document.documentElement, pressed = -9999;
+    var enter = root.requestFullscreen || root.webkitRequestFullscreen;
+    var leave = document.exitFullscreen || document.webkitExitFullscreen;
+    if (!enter || !leave) return;
+    function on() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+    function set(want) {
+      if (want === on()) return;
+      var done = want ? enter.call(root) : leave.call(document);
+      if (done && done.catch) done.catch(function () { /* the browser said no */ });
+    }
+    function asked(want) {
+      return function () {
+        if (performance.now() - pressed > 1000) set(want); // else it is the game's answer to the same key
+        return Promise.resolve();
+      };
+    }
+    canvas.requestFullscreen = canvas.webkitRequestFullscreen = asked(true);
+    document.exitFullscreen = document.webkitExitFullscreen = asked(false);
+    window.addEventListener('keydown', function (e) {
+      if (e.code !== 'KeyF' && e.code !== 'KeyG') return;
+      pressed = performance.now(); // G (small window) does nothing here
+      if (e.code === 'KeyF' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) set(!on());
+    }, true);
+  }
+
   function start() {
     if (running) return;
     running = true;
@@ -781,6 +809,7 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
       return createUnityInstance(canvas, config, function () { /* the pulsing bar is enough */ });
     }).then(function (instance) {
       stopClock();
+      fullScreenKey();
       setTimeout(function () {
         home.classList.add('hidden');
         home.setAttribute('aria-hidden', 'true');
