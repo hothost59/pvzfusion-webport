@@ -150,6 +150,22 @@ body{
 /* opacity runs outside the page's main thread, so this keeps moving while Unity blocks the page */
 .pbar.busy{animation:busy 1.2s ease-in-out infinite;will-change:opacity}
 @keyframes busy{50%{opacity:.35}}
+/* ---- secret debug panel: five clicks on the title, or ?debug=1 ---- */
+#debug{
+  position:fixed;left:8px;bottom:8px;z-index:50;max-width:min(440px,60vw);padding:8px 10px;
+  background:rgba(0,0,0,.72);border:1px solid var(--green-faint);border-radius:6px;
+  color:var(--green);font-size:12px;line-height:1.45;pointer-events:none;
+}
+#debug pre{margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+#debug button{
+  pointer-events:auto;margin-top:6px;padding:.25em .9em;border:0;border-radius:4px;cursor:pointer;
+  font:inherit;font-weight:700;background:var(--green);color:#031007;
+}
+#debug-show{
+  position:fixed;left:4px;bottom:4px;z-index:50;padding:1px 6px;border:0;border-radius:4px;cursor:pointer;
+  font:inherit;font-size:11px;background:rgba(0,0,0,.6);color:var(--green);opacity:.6;
+}
+#debug-show:hover{opacity:1}
 noscript{position:absolute;inset:0;display:grid;place-items:center;background:#020503;font-size:18px}
 
 @media (max-aspect-ratio: 4/3){
@@ -208,6 +224,9 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
   <noscript>JavaScript is required to play.</noscript>
 </div>
 
+<div id="debug" hidden><pre id="debug-text"></pre><button id="debug-copy" type="button" tabindex="-1">Copy report</button> <button id="debug-hide" type="button" tabindex="-1">Hide</button></div>
+<button id="debug-show" type="button" tabindex="-1" hidden>debug</button>
+
 <script>
 (function () {
   'use strict';
@@ -226,12 +245,12 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
   //  - Uncompressed build (Compression Format: Disabled): plain build1.data /
   //    build1.wasm / build1.framework.js; reassembled Blobs are handed straight
   //    to Unity with their proper MIME types (no decompression step).
-  var LOADER = { sums: ["5784e2492b63082a"], key: 'loader', name: 'build6.loader.js', outName: 'build6.loader.js', size: 22267, rawSize: 22267, parts: 1, type: 'application/javascript' };
-  var DATA = { sums: ["78702c0330416313", "cb9d5e5d2dac7901", "321ac1d66d4a7d1e", "67cf6ccc8fce853a", "dca48249a34a7bb7", "19aceb914582201a", "953eda87d11b7d50", "e6a7da963b255bc6", "f1c4db9c1bf3062d", "3ad2514f8689bc9b", "be6697f2e423cbc9", "812f13e203b39866", "a90b0311d5c8e7eb", "34a68a1e7b5b0668", "a7a02542c69c437b", "74524ae5c7752cb9", "2b1eff718c00539e", "cf966502b7b15c6c", "e970cb87faeedf74", "f05e27fae0ad1055", "b603917079d683f7", "7d3e17e5e764064d", "bcec1d736f6f4331", "6d0403725b233d7d", "9c751a6516f64f76", "5fd6f63a765eba89", "20ae96342edcab9b", "dbc949010a1ddd8b", "e48d22dde6db5632", "df812e9516629690", "a50607379092e226", "1a5b644d75d6e9b6", "40ebeaab3ee7685b", "04c0898d3d56d0ab", "775890aae3eb8838", "5efac69412c3844d", "cbc0bf396d16579d", "92c385c82766b39b", "e75fe800c5deef85", "5ba318213f7341a4", "e7ec25ad951e9bf5", "d3981e7b424283cd"], key: 'data', name: 'build6.data', outName: 'build6.data', size: 617765728, rawSize: 617765728, parts: 42, type: 'application/octet-stream' };
-  var WASM = { sums: ["73c853a79841691f", "367daf050d8626d7", "11923865e088a26c"], key: 'wasm', name: 'build6.wasm', outName: 'build6.wasm', size: 33318235, rawSize: 33318235, parts: 3, type: 'application/wasm' };
-  var FRAMEWORK = { sums: ["4d91e0121fa1210e"], key: 'framework', name: 'build6.framework.js', outName: 'build6.framework.js', size: 440151, rawSize: 440151, parts: 1, type: 'application/javascript' };
+  var LOADER = { sums: ["5784e2492b63082a"], key: 'loader', name: 'build7.loader.js', outName: 'build7.loader.js', size: 22267, rawSize: 22267, parts: 1, type: 'application/javascript' };
+  var DATA = { sums: ["382d98bb1df7c4d6", "cb9d5e5d2dac7901", "321ac1d66d4a7d1e", "67cf6ccc8fce853a", "dca48249a34a7bb7", "19aceb914582201a", "953eda87d11b7d50", "e6a7da963b255bc6", "f1c4db9c1bf3062d", "3ad2514f8689bc9b", "be6697f2e423cbc9", "812f13e203b39866", "a90b0311d5c8e7eb", "34a68a1e7b5b0668", "a7a02542c69c437b", "74524ae5c7752cb9", "2b1eff718c00539e", "cf966502b7b15c6c", "e970cb87faeedf74", "f05e27fae0ad1055", "b603917079d683f7", "7d3e17e5e764064d", "bcec1d736f6f4331", "6d0403725b233d7d", "9c751a6516f64f76", "5fd6f63a765eba89", "20ae96342edcab9b", "dbc949010a1ddd8b", "e48d22dde6db5632", "df812e9516629690", "a50607379092e226", "1a5b644d75d6e9b6", "40ebeaab3ee7685b", "04c0898d3d56d0ab", "775890aae3eb8838", "5efac69412c3844d", "cbc0bf396d16579d", "92c385c82766b39b", "e75fe800c5deef85", "5ba318213f7341a4", "3ea32a86a2be6a22", "2d826e3f228f561b"], key: 'data', name: 'build7.data', outName: 'build7.data', size: 617766168, rawSize: 617766168, parts: 42, type: 'application/octet-stream' };
+  var WASM = { sums: ["2f4429b56c61502a", "decc698ed5054c0a", "436ad05e33a3fc7e"], key: 'wasm', name: 'build7.wasm', outName: 'build7.wasm', size: 33319689, rawSize: 33319689, parts: 3, type: 'application/wasm' };
+  var FRAMEWORK = { sums: ["a585b84d5ee8e480"], key: 'framework', name: 'build7.framework.js', outName: 'build7.framework.js', size: 440151, rawSize: 440151, parts: 1, type: 'application/javascript' };
   var SPECS = [LOADER, DATA, WASM, FRAMEWORK];
-  var BUILD_ID = '52acd7d8cca5';
+  var BUILD_ID = '9cce48562821';
 
   var params = new URLSearchParams(location.search);
   var mode = params.get('cdn');
@@ -716,6 +735,95 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
     }, true);
   }
 
+  // Secret debug mode: five quick clicks on the title before the start, or ?debug=1. Everything stays on this computer; the button
+  // copies it as text for a bug report.
+  var game = null, debugOn = false, problems = [];
+  function problem(text) {
+    text = String(text).replace(/\s+/g, ' ').slice(0, 300);
+    var last = problems[problems.length - 1];
+    if (last && last.text === text) { last.count++; return; }
+    problems.push({ text: text, count: 1, at: Math.round(performance.now() / 1000) });
+    if (problems.length > 30) problems.shift();
+  }
+  window.addEventListener('error', function (e) { problem(e.message || 'error'); });
+  window.addEventListener('unhandledrejection', function (e) { problem((e.reason && e.reason.message) || e.reason); });
+  var consoleError = console.error;
+  console.error = function () {
+    problem(Array.prototype.map.call(arguments, function (a) { return (a && a.message) || a; }).join(' '));
+    consoleError.apply(console, arguments);
+  };
+
+  function debugMode() {
+    if (debugOn) return;
+    debugOn = true;
+    var box = $('debug'), text = $('debug-text'), copy = $('debug-copy');
+    var frames = 0, slowest = 0, before = performance.now(), since = before, fps = 0, worst = 0, gpu = '';
+    box.hidden = false;
+    function mb(n) { return Math.round(n / 1048576) + ' MB'; }
+    function card() {
+      if (gpu || !game) return gpu;
+      try {
+        var gl = canvas.getContext('webgl2'), info = gl.getExtension('WEBGL_debug_renderer_info');
+        gpu = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+      } catch (e) { gpu = 'unknown'; }
+      return gpu;
+    }
+    function report(all) {
+      var lines = [
+        'build ' + BUILD_ID + ' \u00b7 ' + (game ? 'running' : phase),
+        fps + ' fps \u00b7 slowest frame ' + worst + ' ms',
+        'picture ' + canvas.width + 'x' + canvas.height + ' \u00b7 window ' + innerWidth + 'x' + innerHeight + ' \u00b7 scale ' + (window.devicePixelRatio || 1)
+      ];
+      var memory = [];
+      if (game && game.Module && game.Module.HEAPU8) memory.push('game ' + mb(game.Module.HEAPU8.length));
+      if (performance.memory) memory.push('page ' + mb(performance.memory.usedJSHeapSize));
+      if (navigator.deviceMemory) memory.push('computer ' + navigator.deviceMemory + (navigator.deviceMemory >= 8 ? '+' : '') + ' GB');
+      if (memory.length) lines.push('memory: ' + memory.join(' \u00b7 '));
+      if (card()) lines.push('graphics: ' + gpu);
+      if (all) lines.push('browser: ' + navigator.userAgent, 'processor threads: ' + (navigator.hardwareConcurrency || '?'));
+      var errors = all ? problems : problems.slice(-3);
+      lines.push('errors: ' + problems.reduce(function (n, p) { return n + p.count; }, 0));
+      errors.forEach(function (p) { lines.push('  ' + p.at + 's' + (p.count > 1 ? ' x' + p.count : '') + ' ' + (all ? p.text : p.text.slice(0, 110))); });
+      return lines.join('\n');
+    }
+    function tick(now) {
+      frames++;
+      slowest = Math.max(slowest, now - before);
+      before = now;
+      if (now - since >= 1000) {
+        fps = Math.round(frames * 1000 / (now - since));
+        worst = Math.round(slowest);
+        frames = 0; slowest = 0; since = now;
+        text.textContent = report(false);
+      }
+      requestAnimationFrame(tick);
+    }
+    text.textContent = report(false);
+    requestAnimationFrame(tick);
+    function show(open) {
+      box.hidden = !open;
+      $('debug-show').hidden = open;
+      if (game) canvas.focus();
+    }
+    $('debug-hide').addEventListener('click', function () { show(false); });
+    $('debug-show').addEventListener('click', function () { show(true); });
+    copy.addEventListener('click', function () {
+      var said = function (word) { copy.textContent = word; setTimeout(function () { copy.textContent = 'Copy report'; }, 1500); };
+      if (!navigator.clipboard) { said('Not possible here'); return; }
+      navigator.clipboard.writeText(report(true)).then(function () { said('Copied'); }, function () { said('Not possible here'); });
+      if (game) canvas.focus();
+    });
+  }
+
+  var titleClicks = [];
+  document.querySelector('.intro-banner').addEventListener('click', function () {
+    var now = performance.now();
+    titleClicks = titleClicks.filter(function (at) { return now - at < 3000; });
+    titleClicks.push(now);
+    if (titleClicks.length >= 5) debugMode();
+  });
+  if (params.get('debug') === '1') debugMode();
+
   function start() {
     if (running) return;
     running = true;
@@ -816,6 +924,7 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
       keepCanvasSize(config.devicePixelRatio);
       return createUnityInstance(canvas, config, function () { /* the pulsing bar is enough */ });
     }).then(function (instance) {
+      game = instance;
       stopClock();
       fullScreenKey();
       setTimeout(function () {
