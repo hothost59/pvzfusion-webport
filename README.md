@@ -2,7 +2,7 @@
 
 A webport of Plants vs. Zombies Fusion (RH) 3.8.1, in English or 中文 (options menu).
 
-![Fused plants against a crowd of zombies](screenshot.jpg)
+![Title screen](title.jpg)
 
 **To play:** download [index.html](https://raw.githubusercontent.com/hothost59/pvzrh-webgl/main/index.html) and open it in a browser on a computer. The first start downloads about 651 MB.
 
