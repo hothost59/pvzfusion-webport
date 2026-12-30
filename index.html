@@ -155,6 +155,7 @@ body{
 #speed button{padding:0;border:0;background:none;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 #speed button:hover{color:#fff}
 #speed label{display:block;cursor:pointer}
+#low-row{font-size:9px;opacity:.8}
 #speed input{vertical-align:middle;accent-color:var(--green)}
 /* ---- secret debug panel: five clicks on the title, or ?debug=1 ---- */
 #debug{
@@ -210,6 +211,7 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
       <div id="speed" hidden>
         <span id="speed-text"></span> <button id="speed-switch" type="button"></button>
         <label id="fps30-row" hidden><input id="fps30" type="checkbox"> limit to 30 fps</label>
+        <div id="low-row" hidden><span id="low-text"></span> <button id="low-switch" type="button"></button></div>
       </div>
 
       <div id="load" hidden>
@@ -781,7 +783,7 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
     }
     function report(all) {
       var lines = [
-        'build ' + BUILD_ID + ' \u00b7 ' + (game ? 'running' : phase) + (optimized ? ' \u00b7 optimized' : ''),
+        'build ' + BUILD_ID + ' \u00b7 ' + (game ? 'running' : phase) + (optimized ? ' \u00b7 ' + (lowEnd ? 'low-end mode' : 'optimized') : ''),
         fps + ' fps \u00b7 slowest frame ' + worst + ' ms',
         'picture ' + canvas.width + 'x' + canvas.height + ' \u00b7 window ' + innerWidth + 'x' + innerHeight + ' \u00b7 scale ' + (window.devicePixelRatio || 1)
       ];
@@ -842,26 +844,36 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
   }, true);
 
   // Optimized version, for weak computers: the game loads its pictures at half size (Assets/WebOptimized in the Unity project reads
-  // window.pvzOptimized), draws at most 1280 pixels wide, and, if wanted, only 30 times a second. The choice is remembered.
+  // window.pvzOptimized), draws at most 1280 pixels wide, and, if wanted, only 30 times a second. Low-end mode, inside it: 960 pixels wide and the
+  // 30 fps limit switched on (smaller pictures were tried and looked too bad). The choices are remembered.
   var CAN_OPTIMIZE = true;
   function saved(name) { try { return localStorage.getItem(name) === '1'; } catch (e) { return false; } }
   function remember(name, on) { try { localStorage.setItem(name, on ? '1' : '0'); } catch (e) { /* private window */ } }
-  var optimized = CAN_OPTIMIZE && saved('pvz-optimized'), slow = saved('pvz-30fps');
+  var optimized = CAN_OPTIMIZE && saved('pvz-optimized'), slow = saved('pvz-30fps'), lowEnd = saved('pvz-low-end');
   function showSpeed() {
     $('speed').hidden = !CAN_OPTIMIZE;
     $('speed-text').textContent = optimized ? 'optimized version is on.' : 'low performance?';
     $('speed-switch').textContent = optimized ? 'click here to use normal version' : 'click here to use optimized version';
     $('fps30-row').hidden = !optimized;
     $('fps30').checked = slow;
+    $('low-row').hidden = !optimized;
+    $('low-text').textContent = lowEnd ? 'low-end mode is on.' : 'my computer is really bad.';
+    $('low-switch').textContent = lowEnd ? 'turn it off' : 'use low-end mode';
   }
   $('speed-switch').addEventListener('click', function () { optimized = !optimized; remember('pvz-optimized', optimized); showSpeed(); });
   $('fps30').addEventListener('change', function () { slow = this.checked; remember('pvz-30fps', slow); });
+  $('low-switch').addEventListener('click', function () {
+    lowEnd = slow = !lowEnd;
+    remember('pvz-low-end', lowEnd);
+    remember('pvz-30fps', slow);
+    showSpeed();
+  });
   showSpeed();
 
   function pixelRatio() {
     var ratio = window.devicePixelRatio || 1;
     if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) ratio = 1;
-    if (optimized) ratio = Math.min(ratio, 1280 / Math.max(1, canvas.getBoundingClientRect().width));
+    if (optimized) ratio = Math.min(ratio, (lowEnd ? 960 : 1280) / Math.max(1, canvas.getBoundingClientRect().width));
     return ratio;
   }
 
