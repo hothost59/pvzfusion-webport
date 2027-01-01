@@ -255,12 +255,12 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
   //  - Uncompressed build (Compression Format: Disabled): plain build1.data /
   //    build1.wasm / build1.framework.js; reassembled Blobs are handed straight
   //    to Unity with their proper MIME types (no decompression step).
-  var LOADER = { sums: ["5784e2492b63082a"], key: 'loader', name: 'build8.loader.js', outName: 'build8.loader.js', size: 22267, rawSize: 22267, parts: 1, type: 'application/javascript' };
-  var DATA = { sums: ["8ee5e101cba1d782", "cb9d5e5d2dac7901", "321ac1d66d4a7d1e", "67cf6ccc8fce853a", "dca48249a34a7bb7", "19aceb914582201a", "953eda87d11b7d50", "e6a7da963b255bc6", "f1c4db9c1bf3062d", "3ad2514f8689bc9b", "be6697f2e423cbc9", "812f13e203b39866", "a90b0311d5c8e7eb", "34a68a1e7b5b0668", "a7a02542c69c437b", "74524ae5c7752cb9", "2b1eff718c00539e", "cf966502b7b15c6c", "e970cb87faeedf74", "f05e27fae0ad1055", "b603917079d683f7", "7d3e17e5e764064d", "bcec1d736f6f4331", "6d0403725b233d7d", "9c751a6516f64f76", "5fd6f63a765eba89", "20ae96342edcab9b", "dbc949010a1ddd8b", "e48d22dde6db5632", "df812e9516629690", "a50607379092e226", "1a5b644d75d6e9b6", "40ebeaab3ee7685b", "04c0898d3d56d0ab", "775890aae3eb8838", "5efac69412c3844d", "cbc0bf396d16579d", "92c385c82766b39b", "e75fe800c5deef85", "5ba318213f7341a4", "6fc6dd38a9d881dc", "f78d6f9c0ee20e95"], key: 'data', name: 'build8.data', outName: 'build8.data', size: 617766713, rawSize: 617766713, parts: 42, type: 'application/octet-stream' };
-  var WASM = { sums: ["13b34aacec264a5a", "a88521d99ba95ce6", "03c0749ac3d2e56a"], key: 'wasm', name: 'build8.wasm', outName: 'build8.wasm', size: 33319760, rawSize: 33319760, parts: 3, type: 'application/wasm' };
-  var FRAMEWORK = { sums: ["2a8d665f0ed75c7c"], key: 'framework', name: 'build8.framework.js', outName: 'build8.framework.js', size: 440238, rawSize: 440238, parts: 1, type: 'application/javascript' };
+  var LOADER = { sums: ["5784e2492b63082a"], key: 'loader', name: 'build11.loader.js', outName: 'build11.loader.js', size: 22267, rawSize: 22267, parts: 1, type: 'application/javascript' };
+  var DATA = { sums: ["fd66aa153b9983db", "a26b1b144be0bb8c", "f50b69b6006ede04", "cfb88b816963307f", "82a836993adcee50", "ffb0e96d39834ce2", "f52071d433f16c12", "3b5f65e4a751567a", "7799e84881f8c464", "e9d2a14051c277b9", "5b24d974bd152896", "c5998d0bf74b1001", "368ea039788d38f1", "4b50f04d7e7d0e80", "0913222fc9db938b", "6cb69864d872d167", "7dde724d86fb0c18", "c7af3a8e309f2c50", "0cb070e5ce77bf37", "c877bc04e6749e41", "d30f7a2b8fa0e381", "8191599abb4e3135", "e9a0db9373b52fee", "792f21e886df48d4", "6b84b17c5f5def02", "a82bba34fff7a367", "0da0880c598fe32d", "31b96c96f918e4c6", "4256c3cbb82ee495", "aab90a59a81b1b33", "03829dda76f03322", "a63d064e14f25bb5", "514992110745766a", "9133904b77c4590b", "e5071fe69028ab74", "62f7ad301693fb0e", "3b434b7a6a49533e", "c540309b88ed5ba2", "ab3fbac510571b9a", "97e6bafd7f641b23", "912824c9eed00268", "5f03a78f52b2a2ed", "3e2d58996477f5d3", "e22c8899c7cdbafe", "8474788e977d4e3f"], key: 'data', name: 'build11.data', outName: 'build11.data', size: 661668651, rawSize: 661668651, parts: 45, type: 'application/octet-stream' };
+  var WASM = { sums: ["a9e6763edd10e1a2", "2be34451218a3a67", "dc41a6166f27aa77"], key: 'wasm', name: 'build11.wasm', outName: 'build11.wasm', size: 34638383, rawSize: 34638383, parts: 3, type: 'application/wasm' };
+  var FRAMEWORK = { sums: ["a498f17e08451adb"], key: 'framework', name: 'build11.framework.js', outName: 'build11.framework.js', size: 442846, rawSize: 442846, parts: 1, type: 'application/javascript' };
   var SPECS = [LOADER, DATA, WASM, FRAMEWORK];
-  var BUILD_ID = '20807143aa31';
+  var BUILD_ID = 'f156a4b737d5';
 
   var params = new URLSearchParams(location.search);
   var mode = params.get('cdn');
@@ -736,6 +736,11 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
         return Promise.resolve();
       };
     }
+    // the game's "Screen Mode" button (Assets/WebPage/, since 4.0.5.2)
+    window.pvzToggleFullScreen = function () {
+      stage.classList.remove('small');
+      set(!on());
+    };
     canvas.requestFullscreen = canvas.webkitRequestFullscreen = asked(true);
     document.exitFullscreen = document.webkitExitFullscreen = asked(false);
     window.addEventListener('keydown', function (e) {
@@ -743,6 +748,131 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
       pressed = performance.now();
       set(!on());
     }, true);
+  }
+
+  // 4.0.5 calls the won puzzle levels of the save IZLevelCompleted, 3.8.1 gameLevelCompleted: without this a player coming from 3.8.1 loses
+  // them (in the original game too). Only that name is changed, only in a save of 3.8.1. Any problem: the save stays as it is.
+  function keepPuzzleWins() {
+    return new Promise(function (done) {
+      setTimeout(done, 5000);
+      try {
+        var open = indexedDB.open('/idbfs');
+        open.onupgradeneeded = function () { open.transaction.abort(); }; // no save yet: make nothing
+        open.onerror = open.onblocked = function (e) { if (e.preventDefault) e.preventDefault(); done(); };
+        open.onsuccess = function () {
+          var db = open.result, end = function () { db.close(); done(); };
+          if (!db.objectStoreNames.contains('FILE_DATA')) return end();
+          var work = db.transaction('FILE_DATA', 'readwrite');
+          work.oncomplete = work.onerror = work.onabort = end;
+          work.objectStore('FILE_DATA').openCursor().onsuccess = function (e) {
+            var at = e.target.result;
+            if (!at) return;
+            if (/\/playerData\.json$/.test(at.key) && at.value && at.value.contents) {
+              var text = new TextDecoder().decode(at.value.contents);
+              if (text.indexOf('"gameLevelCompleted"') >= 0 && text.indexOf('"IZLevelCompleted"') < 0) {
+                at.value.contents = new TextEncoder().encode(text.replace('"gameLevelCompleted"', '"IZLevelCompleted"'));
+                at.update(at.value);
+              }
+            }
+            at.continue();
+          };
+        };
+      } catch (e) { done(); }
+    });
+  }
+
+  // The drawing level of 4.0.5 (Challenge 197) asks a recognizer on the player's own computer (127.0.0.1:17861). Here the page answers itself
+  // (Brush/, tools-4.0.5/maliang/web/): the files are downloaded when the first drawing is checked, kept by the browser, and worked with in
+  // the background. No drawing leaves the computer.
+  var BRUSH = {"id": "1c63c09e971f", "files": [{"name": "brush.js", "size": 21755, "parts": 1, "sums": ["01815917e4abf836"]}, {"name": "clip.wasm", "size": 9807, "parts": 1, "sums": ["94207899f1d7f502"]}, {"name": "meta.json", "size": 62569, "parts": 1, "sums": ["decc587664788f82"]}, {"name": "index.bin", "size": 15416448, "parts": 2, "sums": ["69b92eea7f0135d4", "cfd180e280266697"]}, {"name": "model.bin", "size": 176022528, "parts": 12, "sums": ["899ac6ed21a911dd", "0ee09e9bd3903dcb", "1ae7969c41fcf20b", "beb683f3722a16f0", "d661f685cfe86470", "fc8d9a43c2335cec", "8618811889949640", "4dddfc5241268758", "b1465af1a6344a79", "a836665ba54e4339", "ddf8fe0f3d3ce2d3", "3ff956f7b7b51c4a"]}]};
+  function plantbrush() {
+    if (!BRUSH) return;
+    var ADDRESS = 'http://127.0.0.1:17861/', PREFIX = 'pvzrh-brush-', real = window.fetch;
+    var parts = null, loading = null, worker = null, up = null, waiting = {}, next = 1, idle = null, got = 0, total = 0, sign = null;
+    BRUSH.files.forEach(function (f) { total += f.size; });
+
+    function say(text) {
+      if (!sign) {
+        sign = document.createElement('div');
+        sign.style.cssText = 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;padding:6px 14px;border-radius:8px;background:rgba(0,0,0,.75);color:#fff;font:14px sans-serif;pointer-events:none';
+        document.body.appendChild(sign);
+      }
+      sign.textContent = text || '';
+      sign.style.display = text ? 'block' : 'none';
+    }
+    function percent() { return Math.min(99, Math.floor(got / total * 100)) + '%'; }
+
+    async function part(cache, f, i) {
+      var url = new URL('stored/brush-' + BRUSH.id + '/' + partFile(f, i), location.href).href, hit = null, last = null;
+      if (cache) { try { hit = await cache.match(url); if (hit) hit = await checked(f, i, await hit.blob()); } catch (e) { hit = null; } }
+      for (var n = 0; !hit && n < 3 * bases.length; n++) {
+        try {
+          var res = await real.call(window, bases[n % bases.length].replace(/Build\/$/, 'Brush/') + partFile(f, i), { cache: n ? 'reload' : 'default' });
+          if (!res.ok) throw new Error('server returned HTTP ' + res.status);
+          hit = await checked(f, i, await res.blob());
+          if (cache) {
+            try { await cache.put(url, new Response(hit)); hit = await (await cache.match(url)).blob(); } catch (e) { /* no room: it stays in memory */ }
+          }
+        } catch (e) { last = e; await sleep(500); }
+      }
+      if (!hit) throw last;
+      got += hit.size;
+      say('Downloading the plant recognizer: ' + percent());
+      return hit;
+    }
+    async function download() {
+      var cache = null, files = {}, jobs = [];
+      try {
+        (await caches.keys()).forEach(function (n) { if (n.indexOf(PREFIX) === 0 && n !== PREFIX + BRUSH.id) caches.delete(n); });
+        cache = await caches.open(PREFIX + BRUSH.id);
+      } catch (e) { cache = null; }
+      got = 0;
+      BRUSH.files.forEach(function (f) { files[f.name] = []; for (var i = 0; i < f.parts; i++) jobs.push([f, i]); });
+      async function some() { for (var j; (j = jobs.shift());) files[j[0].name][j[1]] = await part(cache, j[0], j[1]); }
+      await Promise.all([some(), some(), some()]);
+      return files;
+    }
+    function begin() {
+      if (up) return up;
+      loading = loading || download().then(function (f) { parts = f; }).catch(function (e) { loading = null; throw e; });
+      up = loading.then(function () {
+        say('Starting the plant recognizer');
+        return new Promise(function (ok, no) {
+          var code = URL.createObjectURL(new Blob(parts['brush.js'], { type: 'application/javascript' }));
+          worker = new Worker(code);
+          worker.onerror = function (e) { no(new Error(e.message || 'the worker stopped')); };
+          worker.onmessage = function (m) {
+            if (m.data.ready) { URL.revokeObjectURL(code); ok(); }
+            else if (m.data.failed) no(new Error(m.data.failed));
+            else { waiting[m.data.id](m.data.answer); delete waiting[m.data.id]; }
+          };
+          worker.postMessage({ files: parts });
+        });
+      });
+      up.then(function () { say(''); }, function () { say(''); stop(); });
+      return up;
+    }
+    // five minutes without a drawing: give the memory back
+    function stop() { if (worker) worker.terminate(); worker = null; up = null; }
+
+    async function answer(init) {
+      var target = null;
+      new Headers(init && init.headers).forEach(function (v, k) { if (k === 'x-maliang-plant-type') target = parseInt(v, 10); });
+      var png = await new Response(init && init.body).arrayBuffer();
+      clearTimeout(idle);
+      // the game gives up after 30 seconds
+      var ready = await Promise.race([begin().then(function () { return true; }), sleep(20000).then(function () { return false; })]);
+      if (!ready) return { success: false, message: 'The plant recognizer is still loading (' + percent() + '). Please try again in a moment.' };
+      var id = next++;
+      var result = await new Promise(function (ok) { waiting[id] = ok; worker.postMessage({ id: id, png: png, target: target }, [png]); });
+      idle = setTimeout(stop, 300000);
+      return result;
+    }
+    window.fetch = function (url, init) {
+      if (String(url && url.url || url).indexOf(ADDRESS) !== 0) return real.apply(window, arguments);
+      return answer(init).catch(function (e) { return { success: false, message: 'The plant recognizer could not be loaded: ' + (e && e.message || e) }; })
+        .then(function (value) { return new Response(JSON.stringify(value), { headers: { 'Content-Type': 'application/json; charset=utf-8' } }); });
+    };
   }
 
   // Secret debug mode: five quick clicks on the title before the start, the key above Tab, or ?debug=1. Everything stays on this computer; the button
@@ -938,7 +1068,7 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
       rawCounts.data = DATA.rawSize;
       paint(true);
       return compressed;
-    }).then(function (raw) {
+    }).then(async function (raw) {
       compressed = null;
       phase = 'boot';
       paint(true);
@@ -969,7 +1099,7 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
         streamingAssetsUrl: 'StreamingAssets',
         companyName: 'LanPiaoPiao',
         productName: 'PlantsVsZombiesRH',
-        productVersion: '3.8.1',
+        productVersion: '4.0.5.2',
         autoSyncPersistentDataPath: true,
         showBanner: showBanner
       };
@@ -978,6 +1108,7 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
       config.devicePixelRatio = pixelRatio();
       if (optimized && slow) limitTo30();
       keepCanvasSize();
+      await keepPuzzleWins();
       return createUnityInstance(canvas, config, function () { /* the pulsing bar is enough */ });
     }).then(function (instance) {
       game = instance;
@@ -987,6 +1118,7 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
       if (window.ResizeObserver) new ResizeObserver(follow).observe(canvas);
       stopClock();
       fullScreenKey();
+      plantbrush();
       setTimeout(function () {
         home.classList.add('hidden');
         home.setAttribute('aria-hidden', 'true');

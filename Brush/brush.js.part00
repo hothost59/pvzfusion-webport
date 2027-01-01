@@ -1,0 +1,319 @@
+// Plant recognizer of the drawing level in the browser: the same steps as recognizer.py (see there), with Pillow's own arithmetic.
+// Runs as a Web Worker and in node (test.js). Nothing is sent anywhere.
+'use strict';
+var Brush = (function () {
+  var REVISION = 3;
+  function Picture(w, h, channels, data) { return { w: w, h: h, c: channels, d: data || new Uint8ClampedArray(w * h * channels) }; }
+
+  async function inflate(parts) {
+    return new Uint8Array(await new Response(new Blob(parts).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+  }
+  // PNG with 8 bits per colour, not interlaced (what Unity writes) -> RGBA
+  async function readPng(bytes) {
+    var v = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), at = 8, parts = [], w, h, type;
+    if (bytes.length < 33 || v.getUint32(0) !== 0x89504e47) throw new Error('Not a PNG picture.');
+    while (at + 8 <= bytes.length) {
+      var size = v.getUint32(at), name = v.getUint32(at + 4);
+      if (name === 0x49484452) {
+        w = v.getUint32(at + 8); h = v.getUint32(at + 12); type = bytes[at + 17];
+        if (bytes[at + 16] !== 8 || (type !== 6 && type !== 2) || bytes[at + 20]) throw new Error('This kind of PNG is not supported.');
+        if (w > 700 || h > 700) throw new Error('The picture is too large.');
+      } else if (name === 0x49444154) parts.push(bytes.subarray(at + 8, at + 8 + size));
+      at += size + 12;
+    }
+    var raw = await inflate(parts), n = type === 6 ? 4 : 3, line = w * n, out = new Uint8Array(w * h * 4), old = new Uint8Array(line), now;
+    for (var y = 0, p = 0; y < h; y++, p += line) {
+      var filter = raw[p++]; now = raw.slice(p, p + line);
+      for (var i = 0; i < line; i++) {
+        var a = i >= n ? now[i - n] : 0, b = old[i], c = i >= n ? old[i - n] : 0, add = 0;
+        if (filter === 1) add = a; else if (filter === 2) add = b; else if (filter === 3) add = (a + b) >> 1;
+        else if (filter === 4) { var e = a + b - c, pa = Math.abs(e - a), pb = Math.abs(e - b), pc = Math.abs(e - c); add = pa <= pb && pa <= pc ? a : pb <= pc ? b : c; }
+        now[i] += add;
+      }
+      for (var x = 0; x < w; x++) for (var k = 0; k < 4; k++) out[(y * w + x) * 4 + k] = k < n ? now[x * n + k] : 255;
+      old = now;
+    }
+    return Picture(w, h, 4, out);
+  }
+
+  function composite(im) { // over white, as Image.alpha_composite
+    var out = Picture(im.w, im.h, 3);
+    for (var i = 0, j = 0; i < im.d.length; i += 4, j += 3) {
+      var a = im.d[i + 3], c1, all = a * 255 + 255 * (255 - a);
+      c1 = Math.floor(a * 255 * 255 * 128 / all);
+      var c2 = 255 * 128 - c1;
+      for (var k = 0; k < 3; k++) {
+        if (!a) { out.d[j + k] = 255; continue; }
+        var t = im.d[i + k] * c1 + 255 * c2 + (128 << 7);
+        out.d[j + k] = ((t >> 8) + t) >> 8 >> 7;
+      }
+    }
+    return out;
+  }
+
+  var FILTERS = {
+    box: [0.5, function (x) { return x > -0.5 && x <= 0.5 ? 1 : 0; }],
+    bilinear: [1, function (x) { x = Math.abs(x); return x < 1 ? 1 - x : 0; }],
+    bicubic: [2, function (x) { x = Math.abs(x); return x < 1 ? (1.5 * x - 2.5) * x * x + 1 : x < 2 ? (((x - 5) * x + 8) * x - 4) * -0.5 : 0; }]
+  };
+  function weights(from, to, filter) {
+    var scale = from / to, f = Math.max(scale, 1), support = filter[0] * f, ss = 1 / f, out = [];
+    for (var i = 0; i < to; i++) {
+      var centre = (i + 0.5) * scale, lo = Math.max(0, Math.trunc(centre - support + 0.5)), hi = Math.min(from, Math.trunc(centre + support + 0.5)), k = [], sum = 0;
+      for (var x = lo; x < hi; x++) { var w = filter[1]((x - centre + 0.5) * ss); k.push(w); sum += w; }
+      out.push([lo, k.map(function (w) { w /= sum; return Math.trunc((w < 0 ? -0.5 : 0.5) + w * 4194304); })]);
+    }
+    return out;
+  }
+  function resize(im, w, h, name) {
+    if (im.w === w && im.h === h) return im;
+    var pass = function (im, size, across) {
+      var table = weights(across ? im.w : im.h, size, FILTERS[name]), out = across ? Picture(size, im.h, im.c) : Picture(im.w, size, im.c);
+      for (var y = 0; y < out.h; y++) for (var x = 0; x < out.w; x++) {
+        var t = table[across ? x : y], k = t[1];
+        for (var c = 0; c < im.c; c++) {
+          var s = 2097152, at = (across ? y * im.w + t[0] : t[0] * im.w + x) * im.c + c, step = across ? im.c : im.w * im.c;
+          for (var i = 0; i < k.length; i++, at += step) s += im.d[at] * k[i];
+          out.d[(y * out.w + x) * im.c + c] = Math.min(255, Math.max(0, s >> 22));
+        }
+      }
+      return out;
+    };
+    if (im.w !== w) im = pass(im, w, true);
+    if (im.h !== h) im = pass(im, h, false);
+    return im;
+  }
+
+  function least(im) { var o = new Uint8Array(im.w * im.h); for (var i = 0, j = 0; i < o.length; i++, j += 3) o[i] = Math.min(im.d[j], im.d[j + 1], im.d[j + 2]); return o; }
+  function bounds(mask, w, h) {
+    var x0 = w, x1 = -1, y0 = h, y1 = -1, n = 0;
+    for (var y = 0, i = 0; y < h; y++) for (var x = 0; x < w; x++, i++) if (mask[i]) { n++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    return { n: n, x0: x0, x1: x1, y0: y0, y1: y1 };
+  }
+  function quantile(sorted, q) {
+    var at = q * (sorted.length - 1), i = Math.floor(at), t = at - i, a = sorted[i], b = sorted[Math.min(i + 1, sorted.length - 1)];
+    return t >= 0.5 ? b - (b - a) * (1 - t) : a + (b - a) * t;
+  }
+  function round(x, n) { // as Python: an exact half goes to the even digit
+    var p = Math.pow(10, n), y = x * p, low = Math.floor(y);
+    return y - low === 0.5 && Number.isInteger(x * 1048576) ? (low % 2 ? low + 1 : low) / p : Number(x.toFixed(n));
+  }
+
+  function appearance(rgb) {
+    rgb = resize(rgb, 256, 256, 'bilinear');
+    var low = least(rgb), xs = [], ys = [], cells = new Uint8Array(256), strong = 0;
+    for (var i = 0; i < 65536; i++) if (low[i] < 235) {
+      xs.push(i & 255); ys.push(i >> 8); cells[(i >> 12) * 16 + ((i & 255) >> 4)] = 1;
+      if (Math.max(rgb.d[i * 3], rgb.d[i * 3 + 1], rgb.d[i * 3 + 2]) - low[i] > 65) strong++;
+    }
+    if (xs.length < 180) return { valid: false, message: '请先画出植物的主体，再点击解析。' };
+    var n = xs.length, order = function (a, b) { return a - b; }; xs.sort(order); ys.sort(order);
+    var width = (quantile(xs, 0.98) - quantile(xs, 0.02) + 1) / 256, height = (quantile(ys, 0.98) - quantile(ys, 0.02) + 1) / 256, coverage = n / 65536;
+    if (Math.min(width, height) < 0.04) return { valid: false, message: '轮廓太窄，请补上身体、叶子或其他结构。' };
+    if (coverage > 0.7) return { valid: false, message: '画面几乎被涂满了，请留出空白，让轮廓清晰一些。' };
+    var body = Math.sqrt(width * height), density = Math.min(1, coverage / Math.max(0.04, width * height) / 0.45);
+    var structure = Math.min(1, cells.reduce(function (a, b) { return a + b; }, 0) / 256 / 0.6), colored = strong / n;
+    var power = round(Math.min(5, 1 + 1.8 * body + 0.8 * density + 0.8 * structure + 0.4 * colored), 2);
+    return { valid: true, strength: power, body: round(body, 3), structure: round(structure, 3), density: round(density, 3), colorPresence: round(colored, 3),
+      healthMultiplier: round(1 + (power - 1) * 0.7, 2), damageMultiplier: round(1 + (power - 1) * 0.5, 2), speedMultiplier: round(1 + (power - 1) * 0.1, 2),
+      message: '强度依据：体型、结构覆盖、厚实程度和色彩表现。' };
+  }
+
+  function aspectRound(x, key) { var a = Math.floor(x), b = Math.ceil(x); return Math.max(key(b) < key(a) ? b : a, 1); }
+  function normalized(rgb) {
+    var b = bounds(least(rgb).map(function (v) { return v < 235 ? 1 : 0; }), rgb.w, rgb.h);
+    if (b.n) {
+      var cut = Picture(b.x1 - b.x0 + 1, b.y1 - b.y0 + 1, 3);
+      for (var y = 0; y < cut.h; y++) cut.d.set(rgb.d.subarray(((y + b.y0) * rgb.w + b.x0) * 3, ((y + b.y0) * rgb.w + b.x1 + 1) * 3), y * cut.w * 3);
+      rgb = cut;
+    }
+    if (rgb.w > 190 || rgb.h > 190) {
+      var w = 190, h = 190, aspect = rgb.w / rgb.h;
+      if (1 >= aspect) w = aspectRound(h * aspect, function (n) { return Math.abs(aspect - n / h); });
+      else h = aspectRound(w / aspect, function (n) { return n === 0 ? 0 : Math.abs(aspect - w / n); });
+      rgb = resize(rgb, w, h, 'bicubic');
+    }
+    var out = Picture(224, 224, 3), left = (224 - rgb.w) >> 1, top = (224 - rgb.h) >> 1; out.d.fill(255);
+    for (y = 0; y < rgb.h; y++) out.d.set(rgb.d.subarray(y * rgb.w * 3, (y + 1) * rgb.w * 3), ((y + top) * 224 + left) * 3);
+    return out;
+  }
+
+  function hueAndRest(r, g, b) { // Pillow's rgb2hsv, which works in 4-byte numbers
+    var f = Math.fround, max = Math.max(r, g, b), min = Math.min(r, g, b);
+    if (max === min) return [0, 0, max];
+    var cr = f(max - min), s = f(cr / max), rc = f((max - r) / cr), gc = f((max - g) / cr), bc = f((max - b) / cr);
+    var h = r === max ? f(bc - gc) : g === max ? f(2 + rc - bc) : f(4 + gc - rc);
+    h = f((h / 6 + 1) % 1);
+    return [Math.min(255, Math.max(0, Math.trunc(h * 255))), Math.min(255, Math.trunc(s * 255)), max];
+  }
+  function colours(normal) {
+    var out = new Float32Array(16), edges = [12, 27, 40, 115, 190, 222, 243];
+    for (var half = 0; half < 2; half++) {
+      var count = new Float32Array(8);
+      for (var i = half ? 142 * 224 : 0, end = half ? 224 * 224 : 142 * 224; i < end; i++) {
+        var p = hueAndRest(normal.d[i * 3], normal.d[i * 3 + 1], normal.d[i * 3 + 2]);
+        if (p[1] <= 65 || p[2] <= 65) continue;
+        var k = 0; while (k < 7 && p[0] >= edges[k]) k++;
+        count[k === 7 ? 0 : k]++;
+      }
+      var size = Math.max(1, length(count, 0, 8));
+      for (k = 0; k < 8; k++) out[half * 8 + k] = count[k] / size;
+    }
+    return out;
+  }
+  function length(a, from, to) { var s = 0; for (var i = from; i < to; i++) s += a[i] * a[i]; return Math.sqrt(s); }
+
+  function shape(normal) {
+    var low = least(normal), W = 226, mark = new Uint8Array(W * W), y, x, i; // one free pixel around it
+    for (y = 0; y < 224; y++) for (x = 0; x < 224; x++) {
+      var on = 0;
+      for (var dy = Math.max(0, y - 1); dy <= Math.min(223, y + 1); dy++) for (var dx = Math.max(0, x - 1); dx <= Math.min(223, x + 1); dx++) if (low[dy * 224 + dx] < 235) on = 1;
+      mark[(y + 1) * W + x + 1] = on;
+    }
+    var stack = [0]; mark[0] = 2;
+    while (stack.length) {
+      i = stack.pop(); x = i % W; y = (i - x) / W;
+      if (x > 0 && !mark[i - 1]) { mark[i - 1] = 2; stack.push(i - 1); }
+      if (x < W - 1 && !mark[i + 1]) { mark[i + 1] = 2; stack.push(i + 1); }
+      if (y > 0 && !mark[i - W]) { mark[i - W] = 2; stack.push(i - W); }
+      if (y < W - 1 && !mark[i + W]) { mark[i + W] = 2; stack.push(i + W); }
+    }
+    var full = Picture(224, 224, 1);
+    for (y = 0; y < 224; y++) for (x = 0; x < 224; x++) full.d[y * 224 + x] = mark[(y + 1) * W + x + 1] === 2 ? 0 : 255;
+    return resize(full, 32, 32, 'box').d;
+  }
+  // both agreements work with the stored whole numbers 0..255 instead of parts of one
+  function shapeAgreement(query, refs, count) {
+    var out = new Float64Array(count), moved = new Uint8Array(1024), y, x, i, r;
+    var area = new Float64Array(count); for (r = 0; r < count; r++) for (i = 0; i < 1024; i++) area[r] += refs[r * 1024 + i];
+    [0, 3, 6].forEach(function (oy) { [0, 3, 6].forEach(function (ox) {
+      var sum = 0;
+      for (y = 0; y < 32; y++) for (x = 0; x < 32; x++) { var sy = y + oy - 3, sx = x + ox - 3, v = sy >= 0 && sy < 32 && sx >= 0 && sx < 32 ? query[sy * 32 + sx] : 0; moved[y * 32 + x] = v; sum += v; }
+      for (r = 0; r < count; r++) { var common = 0, at = r * 1024; for (i = 0; i < 1024; i++) { var a = refs[at + i], b = moved[i]; common += a < b ? a : b; }
+        out[r] = Math.max(out[r], 2 * common / (area[r] + sum + 255e-6)); }
+    }); });
+    return out;
+  }
+  function spatialAgreement(normal, refs, count) {
+    var small = resize(normal, 24, 24, 'box').d, N = 1728, out = new Float64Array(count), moved = new Uint8Array(N), c, y, x, i, r, area = new Float64Array(count);
+    for (r = 0; r < count; r++) for (i = 0; i < N; i++) area[r] += refs[r * N + i];
+    for (var oy = -1; oy < 2; oy++) for (var ox = -1; ox < 2; ox++) {
+      var sum = 0;
+      for (c = 0, i = 0; c < 3; c++) for (y = 0; y < 24; y++) for (x = 0; x < 24; x++, i++) { var sy = y + oy, sx = x + ox; sum += moved[i] = sy >= 0 && sy < 24 && sx >= 0 && sx < 24 ? 255 - small[(sy * 24 + sx) * 3 + c] : 0; }
+      for (r = 0; r < count; r++) { var error = 0, at = r * N; for (i = 0; i < N; i++) error += Math.abs(refs[at + i] - moved[i]); out[r] = Math.max(out[r], 1 - error / Math.max(area[r] + sum, 255e-6)); }
+    }
+    return out;
+  }
+
+  function simple(normal) { // only the outline of a rectangle or an ellipse
+    var mask = least(normal).map(function (v) { return v < 230 ? 1 : 0; }), b = bounds(mask, 224, 224);
+    if (b.n < 10) return true;
+    var w = b.x1 - b.x0 + 1, h = b.y1 - b.y0 + 1, n = 0, edge = 0, middle = 0, ring = 0, core = 0;
+    for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) if (mask[(y + b.y0) * 224 + x + b.x0]) {
+      var nx = (x + 0.5 - w / 2) / (w / 2), ny = (y + 0.5 - h / 2) / (h / 2), disk = nx * nx + ny * ny; n++;
+      if (Math.abs(nx) > 0.7 || Math.abs(ny) > 0.7) edge++;
+      if (Math.abs(nx) < 0.6 && Math.abs(ny) < 0.6) middle++;
+      if (disk > 0.5 && disk < 1.18) ring++;
+      if (disk < 0.4) core++;
+    }
+    var mean = n / (w * h);
+    return middle / n < 0.008 && edge / n > 0.985 && mean > 0.035 || core / n < 0.008 && ring / n > 0.985 && mean > 0.025;
+  }
+
+  // ---- files: model.bin (list of Blobs, copied one after the other), index.bin (ArrayBuffer), meta.json, clip.wasm
+  async function create(model, index, meta, wasm) {
+    var e = null, copy = function (to, from, n) { new Uint8Array(e.memory.buffer).copyWithin(to, from, from + n); return to; };
+    e = (await WebAssembly.instantiate(wasm, { env: { emscripten_memcpy_big: copy } })).instance.exports;
+    if (e.model_size() !== model.reduce(function (n, b) { return n + b.size; }, 0)) throw new Error('The model file has the wrong size.');
+    for (var part = 0, to = e.model_at(); part < model.length; to += model[part++].size) new Uint8Array(e.memory.buffer).set(new Uint8Array(await model[part].arrayBuffer()), to);
+    var kinds = { float32: Float32Array, uint8: Uint8Array, uint16: Uint16Array }, I = {}, refs = meta.references, R = refs.length, V = meta.variants.length, twins = {}, sameLook = {};
+    Object.keys(meta.parts).forEach(function (name) { var p = meta.parts[name]; I[name] = new kinds[p[1]](index, p[0], p[2].reduce(function (a, b) { return a * b; }, 1)); });
+    refs.forEach(function (r, i) { (twins[r[5]] = twins[r[5]] || []).push(i); (sameLook[r[5]] = sameLook[r[5]] || new Set()).add(r[0]); });
+
+    function encode(normal) {
+      var to = new Float32Array(e.memory.buffer, e.picture_at(), 3 * 224 * 224), mean = [0.48145466, 0.4578275, 0.40821073], std = [0.26862954, 0.26130258, 0.27577711];
+      for (var c = 0; c < 3; c++) for (var i = 0; i < 50176; i++) to[c * 50176 + i] = (normal.d[i * 3 + c] / 255 - mean[c]) / std[c];
+      e.encode();
+      return new Float32Array(e.memory.buffer, e.result_at(), 512).slice();
+    }
+    function compare(table, query) { var n = table.length / 512, out = new Float64Array(n); for (var r = 0, at = 0; r < n; r++) { var s = 0; for (var i = 0; i < 512; i++) s += table[at++] * query[i]; out[r] = s; } return out; }
+    function most(a) { var m = -Infinity; for (var i = 0; i < a.length; i++) if (a[i] > m) m = a[i]; return m; }
+
+    async function recognize(png, target) {
+      if (target === undefined) target = null;
+      var rgb = composite(await readPng(png)), strength = appearance(rgb);
+      var result = { success: true, recognized: false, plantType: -1, candidates: [], strength: 0, needsConfirmation: false, appearance: strength,
+        model: 'CLIP ViT-B/32 · preview retrieval', recognitionRevision: REVISION };
+      if (target !== null) {
+        if (!refs.some(function (r) { return r[0] === target; })) throw new Error('Target plant is not in the preview catalog.');
+        result.targetPlantType = target;
+      }
+      if (!strength.valid) { result.message = strength.message; return result; }
+      var normal = normalized(rgb);
+      if (target === null && simple(normal)) { result.message = '只有简单几何轮廓，无法识别植物；请补充主体和内部特征。'; result.rejectionReason = 'simple_geometry'; return result; }
+      var query = encode(normal), scores = compare(I.features, query), negatives = compare(I.negative_features, query);
+      var positive = most(scores), negative = most(negatives), margin = positive - negative, i, r, v;
+      var evidence = result.evidence = { plantSimilarity: round(positive, 5), nonPlantSimilarity: round(negative, 5), margin: round(margin, 5) };
+      var outline = shape(normal), ink = 0, area = 0, low = least(normal);
+      for (i = 0; i < 50176; i++) if (low[i] < 235) ink++;
+      for (i = 0; i < 1024; i++) area += outline[i];
+      var fill = ink / 50176 / Math.max(0.01, area / 255 / 1024), shapes = shapeAgreement(outline, I.shapes, R), supported = false;
+      if (-0.015 <= margin && margin < 0.003) {
+        var others = shapeAgreement(outline, I.negative_shapes, negatives.length);
+        var plant = most(scores.map(function (s, i) { return 0.65 * s + 0.35 * shapes[I.records[i]]; })), other = most(negatives.map(function (s, i) { return 0.65 * s + 0.35 * others[i]; }));
+        evidence.structureMargin = round(plant - other, 5); evidence.inkFillRatio = round(fill, 5);
+        supported = plant - other >= 0.018 && fill < 0.4;
+      }
+      if (target === null && (positive < 0.72 || (margin < 0.003 && !supported))) { result.message = '未识别到足够明确的植物结构，请补充特征后重试。'; result.rejectionReason = 'non_plant_or_insufficient_evidence'; return result; }
+
+      var soft = meta.variants.indexOf('soft_outline'), plain = meta.variants.indexOf('color');
+      if (soft >= 0) for (r = 0; r < R; r++) scores[r * V + soft] = 0.5 * scores[r * V + plain] + 0.5 * scores[r * V + soft];
+      var sure = positive >= 0.9, a = sure ? 0.5 : 0.35, b = fill > 0.55 ? (sure ? 0.3 : 0.15) : 0, layout = spatialAgreement(normal, I.spatial, R), paint = colours(normal);
+      for (i = 0; i < scores.length; i++) scores[i] = (1 - a - b) * scores[i] + a * shapes[I.records[i]] + b * layout[I.records[i]];
+      [[0, 0.3], [8, 0.08]].forEach(function (part) {
+        if (length(paint, part[0], part[0] + 8) <= 0.1) return;
+        for (var i = 0; i < scores.length; i++) { var s = 0; for (var k = part[0]; k < part[0] + 8; k++) s += I.variant_colors[i * 16 + k] * paint[k]; scores[i] -= part[1] * (1 - s); }
+      });
+      Object.keys(twins).forEach(function (key) {
+        var rows = twins[key], top = -Infinity; if (rows.length < 2) return;
+        rows.forEach(function (r) { for (v = 0; v < V; v++) top = Math.max(top, scores[r * V + v]); });
+        rows.forEach(function (r) { for (v = 0; v < V; v++) scores[r * V + v] = top; });
+      });
+      var order = Array.from(scores.keys()).sort(function (x, y) { return scores[y] - scores[x] || x - y; }), best = new Map();
+      for (i = 0; i < order.length; i++) {
+        r = I.records[order[i]]; var ref = refs[r]; if (best.has(ref[0])) continue;
+        best.set(ref[0], { plantType: ref[0], enumName: ref[1], displayName: ref[2], similarity: round(scores[order[i]], 5), referenceImage: ref[3], skinIndex: ref[4] });
+        if (best.size >= 5 && (target === null || best.has(target))) break;
+      }
+      var candidates = Array.from(best.values()).slice(0, 5), first = target === null ? candidates[0] : best.get(target);
+      var lead = candidates.length > 1 ? first.similarity - candidates[1].similarity : 0, unsure = first.similarity < 0.78 || lead < 0.04;
+      var look = Array.from(sameLook[refs.find(function (r) { return r[3] === first.referenceImage; })[5]]).sort(function (x, y) { return x - y; });
+      if (look.length > 1) { unsure = true; result.ambiguousPlantTypes = look; }
+      Object.assign(result, { recognized: true, plantType: first.plantType, enumName: first.enumName, displayName: first.displayName, similarity: first.similarity,
+        needsConfirmation: unsure, strength: strength.strength, candidates: candidates, message: unsure ? '请选择最符合你画意的候选植物。' : '已找到最接近的植物。' });
+      if (look.length > 1) result.message = '此轮廓对应多个外观相同的植物，请确认具体种类。';
+      if (target !== null) { result.needsConfirmation = false; result.message = '已计算指定植物的相似度与画作强度。'; }
+      return result;
+    }
+    return { recognize: recognize, encode: encode };
+  }
+  return { create: create, readPng: readPng, composite: composite, normalized: normalized, shape: shape, hueAndRest: hueAndRest };
+})();
+if (typeof module !== 'undefined') module.exports = Brush;
+else {
+  // the page sends { files } once, then { id, png, target }
+  var ready = null;
+  self.onmessage = function (m) {
+    var q = m.data;
+    if (q.files) {
+      var f = q.files;
+      ready = Promise.all([new Blob(f['index.bin']).arrayBuffer(), new Blob(f['meta.json']).text(), new Blob(f['clip.wasm']).arrayBuffer()])
+        .then(function (r) { return Brush.create(f['model.bin'], r[0], JSON.parse(r[1]), r[2]); });
+      ready.then(function () { self.postMessage({ ready: true }); }, function (e) { self.postMessage({ failed: String(e && e.message || e) }); });
+      return;
+    }
+    ready.then(function (b) { return b.recognize(new Uint8Array(q.png), q.target); })
+      .catch(function (e) { return { success: false, message: String(e && e.message || e) }; })
+      .then(function (answer) { self.postMessage({ id: q.id, answer: answer }); });
+  };
+}
