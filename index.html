@@ -244,6 +244,7 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
   var FRAMEWORK = { sums: ["45b491d5915c36c4"], key: 'framework', name: 'build13.framework.js', outName: 'build13.framework.js', size: 442846, rawSize: 442846, parts: 1, type: 'application/javascript' };
   var SPECS = [LOADER, DATA, WASM, FRAMEWORK];
   var BUILD_ID = 'd39c24df2b2a';
+  var PAGE_VERSION = 1798904682;
 
   var params = new URLSearchParams(location.search);
   var mode = params.get('cdn');
@@ -645,7 +646,32 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
     }
   }
 
+  var NEWEST = 'https://raw.githubusercontent.com/' + REPO + '/' + REF + '/index.html';
+  var replaced = false;
+  async function newerPage() {
+    if (mode === 'local') return null;
+    var controller = new AbortController(), timer = setTimeout(function () { controller.abort(); }, 8000);
+    try {
+      var answer = await fetch(NEWEST, { cache: 'no-cache', signal: controller.signal });
+      var text = answer.ok ? await answer.text() : '';
+      var found = /var PAGE_VERSION = (\d+);/.exec(text);
+      return found && Number(found[1]) > PAGE_VERSION && /<\/html>\s*$/.test(text) ? text : null;
+    } catch (e) {
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  function showPage(text, go) {
+    replaced = true;
+    window.pvzStartNow = go;
+    document.open();
+    document.write(text);
+    document.close();
+  }
+
   function fail(e) {
+    if (phase === 'download') newerPage().then(function (text) { if (text && !running && !replaced) showPage(text, true); });
     console.error(e);
     running = false;
     if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
@@ -888,6 +914,7 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
       return lines.join('\n');
     }
     function tick(now) {
+      if (replaced) return;
       frames++;
       slowest = Math.max(slowest, now - before);
       before = now;
@@ -1083,9 +1110,16 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
   }
 
   $('rotate-skip').addEventListener('click', function () { document.body.classList.add('upright-ok'); });
-  startBtn.addEventListener('click', start);
+  var wanted = false;
+  var looked = newerPage().then(function (text) { if (text && !running) showPage(text, wanted); });
+  startBtn.addEventListener('click', function () {
+    if (wanted) return;
+    wanted = true;
+    Promise.race([looked, sleep(3000)]).then(function () { if (!replaced) start(); });
+  });
   retry.addEventListener('click', start);
   startBtn.focus({ preventScroll: true });
+  if (window.pvzStartNow) { window.pvzStartNow = false; startBtn.click(); }
 })();
 </script>
 </body>
