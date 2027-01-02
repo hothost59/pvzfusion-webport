@@ -6,7 +6,7 @@ A webport of Plants vs. Zombies Fusion 4.0.5.2. Uses Unity WebGL.
 
 **To play:** open **[hothost59.github.io/pvzfusion-webport](https://hothost59.github.io/pvzfusion-webport/)** in a browser on a computer. The first start downloads about 700 MB.
 
-Alternatively, download [index.html](https://raw.githubusercontent.com/hothost59/pvzfusion-webport/main/index.html) and open it in a browser.
+Alternatively, download [index.html](https://raw.githubusercontent.com/hothost59/pvzfusion-webport/main/index.html) and open it in a browser. [index.min.html](https://raw.githubusercontent.com/hothost59/pvzfusion-webport/main/index.min.html) is the same page, only smaller. Both update themselves.
 
 - Your progress is saved in the browser.
 - The options menu has switches for the mod's pictures and music and the language.
