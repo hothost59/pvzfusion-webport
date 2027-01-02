@@ -1,0 +1,46 @@
+English translation of PvZ Fusion
+=================================
+Text and pictures: the PvZ Fusion translation team, https://github.com/Teyliu/PVZF-Translation (Discord: discord.gg/DPAC5ZVJ8T)
+Licence: Creative Commons Attribution-NonCommercial 4.0, https://creativecommons.org/licenses/by-nc/4.0/ (no commercial use)
+
+Mamoru-kun: main translator. NaKune: original translation mod. Climeron: coding help, fonts. Teyliu, Cassidy, JustNull, Dakosha: coding.
+The special-thanks levels of the game also name cassidy and revo as English translators.
+
+Changes made for this project: the text files were merged into one (english.json), keyed by the game's Chinese text; the mod itself is not
+used, its behaviour was rewritten. The text is that of commit f7e8b59 (2026-11-07, for game version 4.0.5.2), plus the few texts
+that only their release commit da0af13 has. Of the drawing level (Magic Plantbrush), which can be played here, "(Untranslated)" was taken out of
+the title, and the note that the level is left untranslated was replaced by a text of the second table.
+
+Second table (extra.json), used for texts the team above has no English for, and for one tip of the almanac: Pvz-Fusion-Translation-Lite,
+https://github.com/Tproplay/Pvz-Fusion-Translation-Lite (credits: Tproplay, AmirHosein). Its repository is under the MIT License,
+Copyright notice and text below; parts of it build on the translation above and stay under that licence (no commercial use).
+Texts taken at commit d578c8f (2027-01-01), and from its tags v4.0.5 and v4.1.
+Changes made to their texts for this project:
+- plant and zombie names were replaced by those of the translation team above, so that each has one name in the whole game;
+- "Magic Brush" was changed to "Magic Plantbrush", the team's name for that level;
+- their files were merged into one, and texts with blanks such as {0} were turned into patterns.
+The rest of the wording is theirs. Mistakes that came in through these changes are ours, not theirs.
+
+Used unchanged: their picture of the Night Snow book pages (剧情文本.png).
+
+MIT License
+
+Copyright (c) 2026 silvershadowkat
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

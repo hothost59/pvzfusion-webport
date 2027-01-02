@@ -33,11 +33,9 @@ body{
   position:relative;width:min(100vw,calc(100vh * 16 / 9));aspect-ratio:16/9;
   background:#000;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.9);
 }
-/* the G key: a 1280 x 720 picture, as the game's small window */
 #stage.small{width:min(1280px,100vw,177.778vh);height:auto;aspect-ratio:16/9}
 #unity-canvas{display:block;width:100%;height:100%;background:#000;outline:none}
 
-/* ---- single minimal screen: ASCII banner, Start button, loading under it ---- */
 #home{
   position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;
   align-items:center;padding:3vh 5vw;text-align:center;
@@ -45,7 +43,6 @@ body{
   transition:opacity .7s ease .3s,visibility 0s linear 1s;
 }
 #home::-webkit-scrollbar{display:none}
-/* the text goes first, then the black: Unity never shows through the letters */
 #home.hidden{opacity:0;visibility:hidden;pointer-events:none}
 #home.hidden #home-inner{opacity:0}
 #home-inner{
@@ -78,7 +75,6 @@ body{
 }
 #start:active,#retry:active{transform:translateY(1px)}
 
-/* ---- loading readout shown under the banner after Start Game ---- */
 #load{
   display:flex;flex-direction:column;align-items:stretch;text-align:left;
   width:min(90vw, 780px);max-width:100%;flex:0 0 auto;
@@ -119,7 +115,6 @@ body{
 .error .detail{color:var(--green-hi);font-size:.86em;line-height:1.5;margin-bottom:.3em;word-break:break-word;white-space:pre-wrap}
 .error .hint{color:var(--green-dim);font-size:.9em;line-height:1.55;margin-bottom:.2em;white-space:pre-wrap}
 
-/* ---- in-game overlays ---- */
 #warn{
   position:absolute;top:0;left:0;right:0;z-index:30;display:none;padding:6px 10px;pointer-events:none;
   font-family:inherit;
@@ -130,7 +125,6 @@ body{
   box-shadow:0 6px 18px rgba(0,0,0,.45);
 }
 #warn .msg.error{background:var(--red);color:#2b0b06}
-/* ---- phones and tablets held upright ---- */
 #rotate{
   position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;
   gap:20px;padding:8vw;text-align:center;background:#020503;
@@ -147,16 +141,13 @@ body{
   body:not(.upright-ok) #rotate{display:flex}
 }
 @media (prefers-reduced-motion:reduce){#rotate svg,.pbar.busy{animation:none}}
-/* opacity runs outside the page's main thread, so this keeps moving while Unity blocks the page */
 .pbar.busy{animation:busy 1.2s ease-in-out infinite;will-change:opacity}
 @keyframes busy{50%{opacity:.35}}
-/* ---- optimized version ---- */
 #speed{position:fixed;right:14px;bottom:12px;font-size:12px;line-height:1.7;text-align:right;color:var(--green);opacity:.75}
 #speed button{padding:0;border:0;background:none;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 #speed button:hover{color:#fff}
 #speed label{display:block;cursor:pointer}
 #speed input{vertical-align:middle;accent-color:var(--green)}
-/* ---- secret debug panel: five clicks on the title, or ?debug=1 ---- */
 #debug{
   position:fixed;left:8px;bottom:8px;z-index:50;max-width:min(440px,60vw);padding:8px 10px;
   background:rgba(0,0,0,.72);border:1px solid var(--green-faint);border-radius:6px;
@@ -175,7 +166,6 @@ body{
 noscript{position:absolute;inset:0;display:grid;place-items:center;background:#020503;font-size:18px}
 
 @media (max-aspect-ratio: 4/3){
-  /* the game stays 16:9 with black bars; the start and loading screen may use the whole window */
   #home{position:fixed}
   .intro-banner{width:640px}
   #load{font-size:13px;width:min(92vw,780px)}
@@ -248,19 +238,12 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
   var UNITY_GZ_FALLBACK = false;
   var WORKERS = 5;
 
-  // Assets are split into CHUNK-byte parts: <name>.partNN.
-  //  - Gzip build (Unity Compression Format: Gzip): *.unityweb are gzip streams;
-  //    they are reassembled, decompressed with the browser's native
-  //    DecompressionStream('gzip') and passed to Unity under their raw names.
-  //  - Uncompressed build (Compression Format: Disabled): plain build1.data /
-  //    build1.wasm / build1.framework.js; reassembled Blobs are handed straight
-  //    to Unity with their proper MIME types (no decompression step).
-  var LOADER = { sums: ["5784e2492b63082a"], key: 'loader', name: 'build11.loader.js', outName: 'build11.loader.js', size: 22267, rawSize: 22267, parts: 1, type: 'application/javascript' };
-  var DATA = { sums: ["fd66aa153b9983db", "a26b1b144be0bb8c", "f50b69b6006ede04", "cfb88b816963307f", "82a836993adcee50", "ffb0e96d39834ce2", "f52071d433f16c12", "3b5f65e4a751567a", "7799e84881f8c464", "e9d2a14051c277b9", "5b24d974bd152896", "c5998d0bf74b1001", "368ea039788d38f1", "4b50f04d7e7d0e80", "0913222fc9db938b", "6cb69864d872d167", "7dde724d86fb0c18", "c7af3a8e309f2c50", "0cb070e5ce77bf37", "c877bc04e6749e41", "d30f7a2b8fa0e381", "8191599abb4e3135", "e9a0db9373b52fee", "792f21e886df48d4", "6b84b17c5f5def02", "a82bba34fff7a367", "0da0880c598fe32d", "31b96c96f918e4c6", "4256c3cbb82ee495", "aab90a59a81b1b33", "03829dda76f03322", "a63d064e14f25bb5", "514992110745766a", "9133904b77c4590b", "e5071fe69028ab74", "62f7ad301693fb0e", "3b434b7a6a49533e", "c540309b88ed5ba2", "ab3fbac510571b9a", "97e6bafd7f641b23", "912824c9eed00268", "5f03a78f52b2a2ed", "3e2d58996477f5d3", "e22c8899c7cdbafe", "8474788e977d4e3f"], key: 'data', name: 'build11.data', outName: 'build11.data', size: 661668651, rawSize: 661668651, parts: 45, type: 'application/octet-stream' };
-  var WASM = { sums: ["a9e6763edd10e1a2", "2be34451218a3a67", "dc41a6166f27aa77"], key: 'wasm', name: 'build11.wasm', outName: 'build11.wasm', size: 34638383, rawSize: 34638383, parts: 3, type: 'application/wasm' };
-  var FRAMEWORK = { sums: ["a498f17e08451adb"], key: 'framework', name: 'build11.framework.js', outName: 'build11.framework.js', size: 442846, rawSize: 442846, parts: 1, type: 'application/javascript' };
+  var LOADER = { sums: ["5784e2492b63082a"], key: 'loader', name: 'build13.loader.js', outName: 'build13.loader.js', size: 22267, rawSize: 22267, parts: 1, type: 'application/javascript' };
+  var DATA = { sums: ["c7502f398f92225b", "2ba8bfd4f03d82ca", "57bc9e7e682a6ad1", "bbfe6627c0647a5b", "06cc7125652057f4", "f99080552c5c3a39", "d49d801b27e2883a", "305ff736de65c6e7", "f329b255f8f9ca84", "299f00cd4a335f14", "6dffc6695e885a2d", "9546fa361c5f79f7", "d96a1e96ca299e0e", "4272c64586ceca93", "e00c79faf9a6e782", "e2cf3e8ab11d783e", "ca0c872777081e1c", "26f9939c0ad33f97", "fe799abb9456d090", "895408cf5267a0a3", "c948094db6064285", "40e552c1e220f833", "cb106a273086e064", "59938bde352e0bd9", "3c098223000a87dc", "ece186519e10aa8a", "ee863044615f9a8f", "42e01de71adfd764", "025a6d360c80f373", "619d7ac18b4381d0", "e920208498141751", "3825b0fe1e0830ca", "f5549e365257afd5", "9c48f097b975edb6", "79a44b19dad7de8d", "21ef6a099245b074", "c4f971962b31f96f", "b25c9e2795f20ca4", "e03e1ee21d6043f5", "bf661bb0de04ffa7", "47632d6ab393dcde", "d2e04de840db7690", "cc5da0439dadf56e", "73044d057d5fc4d6", "cac1e717fcaed922"], key: 'data', name: 'build13.data', outName: 'build13.data', size: 665147002, rawSize: 665147002, parts: 45, type: 'application/octet-stream' };
+  var WASM = { sums: ["94e0721d8f56fb14", "916900e5d305668c", "7a5289f5ad15654e"], key: 'wasm', name: 'build13.wasm', outName: 'build13.wasm', size: 34647878, rawSize: 34647878, parts: 3, type: 'application/wasm' };
+  var FRAMEWORK = { sums: ["45b491d5915c36c4"], key: 'framework', name: 'build13.framework.js', outName: 'build13.framework.js', size: 442846, rawSize: 442846, parts: 1, type: 'application/javascript' };
   var SPECS = [LOADER, DATA, WASM, FRAMEWORK];
-  var BUILD_ID = 'f156a4b737d5';
+  var BUILD_ID = 'd39c24df2b2a';
 
   var params = new URLSearchParams(location.search);
   var mode = params.get('cdn');
@@ -291,13 +274,13 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
   var runT0 = 0;
   var clockTimer = null;
   var urls = null;
-  var finished = new Map();     // chunks already here; kept after an error so Retry goes on where it stopped
-  var fromStore = 0;            // bytes that came from the browser's stored copy
-  var store = null;             // Cache storage of this build, or null when it cannot be used
-  var shown = 0;                // bytes on display
-  var samples = [];             // recent [time, bytes], for the current speed
+  var finished = new Map();
+  var fromStore = 0;
+  var store = null;
+  var shown = 0;
+  var samples = [];
   var lastData = 0;
-  var goodBase = 0;             // the server that answered last is asked first
+  var goodBase = 0;
 
   function fmt(n) {
     var mb = n / 1e6;
@@ -346,8 +329,6 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
       partProgress.forEach(function (v) { got += v; });
     }
     var total = isDecompress ? rawTotal : downloadTotal;
-    // Percentage, bar and MB count all come from this one number. It never goes back: when a chunk has to be
-    // fetched again, all three wait until it has caught up.
     shown = Math.max(shown, Math.min(total, got));
     pctEl.textContent = Math.floor(shown / total * 100) + '%';
     pFill.style.transform = 'scaleX(' + shown / total + ')';
@@ -392,8 +373,6 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
     return e;
   }
 
-  // The browser keeps a copy of the chunks (Cache storage), so the next visit starts without downloading 650 MB again.
-  // Everything here is optional: private windows, file:// pages and full disks simply go without it.
   var STORE_PREFIX = 'pvzrh-build-';
   function storeUrl(spec, i) { return new URL('stored/' + BUILD_ID + '/' + partFile(spec, i), location.href).href; }
 
@@ -436,8 +415,6 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
     } catch (e) { return null; }
   }
 
-  // Saves the chunk and gives back the saved copy, which lies on disk: the one in memory can then go. Holding all
-  // chunks in memory until the last one is there cost about as much memory as the whole game.
   async function storePart(spec, i, blob) {
     if (!store) return blob;
     try {
@@ -481,7 +458,6 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
         };
         try {
           arm();
-          // after a failure the browser's own cache may hold the bad file: ask the server itself
           var res = await fetch(bases[which] + fileName, { cache: attemptNo === 0 && !lastErr ? 'default' : 'reload', signal: controller.signal });
           if (!res.ok) throw new Error('server returned HTTP ' + res.status + (res.statusText ? ' ' + res.statusText : ''));
 
@@ -563,8 +539,6 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
     if (failure) throw failure;
 
     function join(spec) {
-      // Compressed assets stay application/octet-stream; uncompressed assets
-      // carry their real MIME type (needed for application/wasm streaming).
       var type = GZIP ? 'application/octet-stream' : spec.type;
       if (spec.parts === 1) return new Blob([results.get(partKey(spec, 0))], { type: type });
       var parts = [];
@@ -680,7 +654,7 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
         URL.revokeObjectURL(urls.dataUrl);
         URL.revokeObjectURL(urls.codeUrl);
         URL.revokeObjectURL(urls.frameworkUrl);
-      } catch (e2) { /* ignore */ }
+      } catch (e2) { }
       urls = null;
     }
     var msg = String((e && e.message) || e);
@@ -695,8 +669,6 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
     retry.focus();
   }
 
-  // The game's keys G (small window) and F (full screen) ask for a fixed picture size. In a browser Unity then goes on drawing at
-  // the size of the window, and only a corner of the picture is seen. So the canvas only takes sizes that fit the window.
   function keepCanvasSize() {
     ['width', 'height'].forEach(function (side) {
       var real = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, side);
@@ -711,8 +683,6 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
     });
   }
 
-  // F = full screen, as in the game. The game believes it starts in full screen, so its own first press did nothing; and it would
-  // stretch the canvas alone. So the page does it, for the whole page, and passes on what the game's settings button asks for.
   function fullScreenKey() {
     var root = document.documentElement, pressed = -9999;
     var enter = root.requestFullscreen || root.webkitRequestFullscreen;
@@ -728,15 +698,14 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
     function set(want) {
       if (want === on()) return;
       var done = want ? enter.call(root) : leave.call(document);
-      if (done && done.catch) done.catch(function () { /* the browser said no */ });
+      if (done && done.catch) done.catch(function () { });
     }
     function asked(want) {
       return function () {
-        if (performance.now() - pressed > 1000) set(want); // else it is the game's answer to the same key
+        if (performance.now() - pressed > 1000) set(want);
         return Promise.resolve();
       };
     }
-    // the game's "Screen Mode" button (Assets/WebPage/, since 4.0.5.2)
     window.pvzToggleFullScreen = function () {
       stage.classList.remove('small');
       set(!on());
@@ -750,14 +719,12 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
     }, true);
   }
 
-  // 4.0.5 calls the won puzzle levels of the save IZLevelCompleted, 3.8.1 gameLevelCompleted: without this a player coming from 3.8.1 loses
-  // them (in the original game too). Only that name is changed, only in a save of 3.8.1. Any problem: the save stays as it is.
   function keepPuzzleWins() {
     return new Promise(function (done) {
       setTimeout(done, 5000);
       try {
         var open = indexedDB.open('/idbfs');
-        open.onupgradeneeded = function () { open.transaction.abort(); }; // no save yet: make nothing
+        open.onupgradeneeded = function () { open.transaction.abort(); };
         open.onerror = open.onblocked = function (e) { if (e.preventDefault) e.preventDefault(); done(); };
         open.onsuccess = function () {
           var db = open.result, end = function () { db.close(); done(); };
@@ -781,10 +748,7 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
     });
   }
 
-  // The drawing level of 4.0.5 (Challenge 197) asks a recognizer on the player's own computer (127.0.0.1:17861). Here the page answers itself
-  // (Brush/, tools-4.0.5/maliang/web/): the files are downloaded when the first drawing is checked, kept by the browser, and worked with in
-  // the background. No drawing leaves the computer.
-  var BRUSH = {"id": "1c63c09e971f", "files": [{"name": "brush.js", "size": 21755, "parts": 1, "sums": ["01815917e4abf836"]}, {"name": "clip.wasm", "size": 9807, "parts": 1, "sums": ["94207899f1d7f502"]}, {"name": "meta.json", "size": 62569, "parts": 1, "sums": ["decc587664788f82"]}, {"name": "index.bin", "size": 15416448, "parts": 2, "sums": ["69b92eea7f0135d4", "cfd180e280266697"]}, {"name": "model.bin", "size": 176022528, "parts": 12, "sums": ["899ac6ed21a911dd", "0ee09e9bd3903dcb", "1ae7969c41fcf20b", "beb683f3722a16f0", "d661f685cfe86470", "fc8d9a43c2335cec", "8618811889949640", "4dddfc5241268758", "b1465af1a6344a79", "a836665ba54e4339", "ddf8fe0f3d3ce2d3", "3ff956f7b7b51c4a"]}]};
+  var BRUSH = {"id": "1c63c09e971f", "files": [{"name": "brush.js", "size": 12467, "parts": 1, "sums": ["f0b13b2aed292964"]}, {"name": "clip.wasm", "size": 9807, "parts": 1, "sums": ["94207899f1d7f502"]}, {"name": "meta.json", "size": 62569, "parts": 1, "sums": ["decc587664788f82"]}, {"name": "index.bin", "size": 15416448, "parts": 2, "sums": ["69b92eea7f0135d4", "cfd180e280266697"]}, {"name": "model.bin", "size": 176022528, "parts": 12, "sums": ["899ac6ed21a911dd", "0ee09e9bd3903dcb", "1ae7969c41fcf20b", "beb683f3722a16f0", "d661f685cfe86470", "fc8d9a43c2335cec", "8618811889949640", "4dddfc5241268758", "b1465af1a6344a79", "a836665ba54e4339", "ddf8fe0f3d3ce2d3", "3ff956f7b7b51c4a"]}]};
   function plantbrush() {
     if (!BRUSH) return;
     var ADDRESS = 'http://127.0.0.1:17861/', PREFIX = 'pvzrh-brush-', real = window.fetch;
@@ -811,7 +775,7 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
           if (!res.ok) throw new Error('server returned HTTP ' + res.status);
           hit = await checked(f, i, await res.blob());
           if (cache) {
-            try { await cache.put(url, new Response(hit)); hit = await (await cache.match(url)).blob(); } catch (e) { /* no room: it stays in memory */ }
+            try { await cache.put(url, new Response(hit)); hit = await (await cache.match(url)).blob(); } catch (e) { }
           }
         } catch (e) { last = e; await sleep(500); }
       }
@@ -852,7 +816,6 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
       up.then(function () { say(''); }, function () { say(''); stop(); });
       return up;
     }
-    // five minutes without a drawing: give the memory back
     function stop() { if (worker) worker.terminate(); worker = null; up = null; }
 
     async function answer(init) {
@@ -860,7 +823,6 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
       new Headers(init && init.headers).forEach(function (v, k) { if (k === 'x-maliang-plant-type') target = parseInt(v, 10); });
       var png = await new Response(init && init.body).arrayBuffer();
       clearTimeout(idle);
-      // the game gives up after 30 seconds
       var ready = await Promise.race([begin().then(function () { return true; }), sleep(20000).then(function () { return false; })]);
       if (!ready) return { success: false, message: 'The plant recognizer is still loading (' + percent() + '). Please try again in a moment.' };
       var id = next++;
@@ -875,8 +837,6 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
     };
   }
 
-  // Secret debug mode: five quick clicks on the title before the start, the key above Tab, or ?debug=1. Everything stays on this computer; the button
-  // copies it as text for a bug report.
   var game = null, debugOn = false, problems = [];
   function problem(text) {
     text = String(text).replace(/\s+/g, ' ').slice(0, 300);
@@ -964,22 +924,18 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
     if (titleClicks.length >= 5) debugMode();
   });
   if (params.get('debug') === '1') debugMode();
-  // The key above Tab opens and closes it at any time, also in a running level.
   window.addEventListener('keydown', function (e) {
     if (e.code !== 'Backquote' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     if (!debugOn) debugMode();
     else $($('debug').hidden ? 'debug-show' : 'debug-hide').click();
   }, true);
 
-  // Optimized version, for weak computers: the game loads its pictures at half size (Assets/WebOptimized in the Unity project reads
-  // window.pvzOptimized), draws at most OPTIMIZED_WIDTH pixels wide, and, if wanted, only 30 times a second. The choices are remembered.
-  // At 960 pixels small texts cannot be read; quarter-size pictures looked too bad as well.
   var OPTIMIZED_WIDTH = 1280;
   var CAN_OPTIMIZE = true;
   function saved(name) { try { return localStorage.getItem(name) === '1'; } catch (e) { return false; } }
-  function remember(name, on) { try { localStorage.setItem(name, on ? '1' : '0'); } catch (e) { /* private window */ } }
+  function remember(name, on) { try { localStorage.setItem(name, on ? '1' : '0'); } catch (e) { } }
   var optimized = CAN_OPTIMIZE && saved('pvz-optimized'), slow = saved('pvz-30fps');
-  if (saved('pvz-low-end')) { slow = false; remember('pvz-30fps', false); remember('pvz-low-end', false); } // a mode that is gone
+  if (saved('pvz-low-end')) { slow = false; remember('pvz-30fps', false); remember('pvz-low-end', false); }
   function showSpeed() {
     $('speed').hidden = !CAN_OPTIMIZE;
     $('speed-text').textContent = optimized ? 'optimized version is on.' : 'low performance?';
@@ -998,7 +954,6 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
     return ratio;
   }
 
-  // Lets only every second (or fourth...) picture through. Callbacks of the same moment go together.
   function limitTo30() {
     var real = window.requestAnimationFrame.bind(window), last = -1000;
     window.requestAnimationFrame = function (callback) {
@@ -1043,7 +998,6 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
         ? 'the game was still stored in your browser \u00b7 ' + fmt(downloadTotal)
         : 'downloaded ' + fmt(downloadTotal - fromStore) + (fromStore ? ' \u00b7 ' + fmt(fromStore) + ' was already stored' : ''), 'ok');
       if (!GZIP) {
-        // Uncompressed build: the assembled Blobs are the real assets.
         return compressed;
       }
       if (canDecompressGzip()) {
@@ -1056,9 +1010,6 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
           return raw;
         });
       }
-      // No native gzip support: hand the UnityWeb .unityweb blobs straight to
-      // Unity's loader, which detects the UnityWeb gzip marker and unpacks
-      // them with its built-in decoder.
       if (!UNITY_GZ_FALLBACK) {
         throw mkErr('decompress', "This browser can't decompress the gzip-packed game data (gzip decompression is unavailable).");
       }
@@ -1074,8 +1025,6 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
       paint(true);
       log('[ ok ]', 'launching unity runtime \u2026', 'ok');
 
-      // The Unity loader (build1.loader.js) was fetched as a chunk; evaluate it
-      // globally now so createUnityInstance() is defined.
       if (typeof createUnityInstance !== 'function') {
         try {
           (0, eval)(raw.loaderText);
@@ -1109,7 +1058,7 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
       if (optimized && slow) limitTo30();
       keepCanvasSize();
       await keepPuzzleWins();
-      return createUnityInstance(canvas, config, function () { /* the pulsing bar is enough */ });
+      return createUnityInstance(canvas, config, function () { });
     }).then(function (instance) {
       game = instance;
       var follow = function () { game.Module.devicePixelRatio = pixelRatio(); };
@@ -1127,7 +1076,7 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
           URL.revokeObjectURL(urls.dataUrl);
           URL.revokeObjectURL(urls.codeUrl);
           URL.revokeObjectURL(urls.frameworkUrl);
-        } catch (e) { /* ignore */ }
+        } catch (e) { }
         urls = null;
       }, 250);
     }).catch(fail);
