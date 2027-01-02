@@ -244,7 +244,7 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
   var FRAMEWORK = { sums: ["45b491d5915c36c4"], key: 'framework', name: 'build13.framework.js', outName: 'build13.framework.js', size: 442846, rawSize: 442846, parts: 1, type: 'application/javascript' };
   var SPECS = [LOADER, DATA, WASM, FRAMEWORK];
   var BUILD_ID = 'd39c24df2b2a';
-  var PAGE_VERSION = 1798904682;
+  var PAGE_VERSION = 1798904969;
 
   var params = new URLSearchParams(location.search);
   var mode = params.get('cdn');
@@ -646,13 +646,19 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0
     }
   }
 
-  var NEWEST = 'https://raw.githubusercontent.com/' + REPO + '/' + REF + '/index.html';
+  var NEWEST = [
+    'https://cdn.jsdelivr.net/gh/' + REPO + '@' + REF + '/index.html',
+    'https://raw.githubusercontent.com/' + REPO + '/' + REF + '/index.html'
+  ];
   var replaced = false;
   async function newerPage() {
     if (mode === 'local') return null;
-    var controller = new AbortController(), timer = setTimeout(function () { controller.abort(); }, 8000);
+    return await newerAt(NEWEST[0]) || await newerAt(NEWEST[1]);
+  }
+  async function newerAt(url) {
+    var controller = new AbortController(), timer = setTimeout(function () { controller.abort(); }, 5000);
     try {
-      var answer = await fetch(NEWEST, { cache: 'no-cache', signal: controller.signal });
+      var answer = await fetch(url, { cache: 'no-cache', signal: controller.signal });
       var text = answer.ok ? await answer.text() : '';
       var found = /var PAGE_VERSION = (\d+);/.exec(text);
       return found && Number(found[1]) > PAGE_VERSION && /<\/html>\s*$/.test(text) ? text : null;
